@@ -2514,6 +2514,11 @@
       if (state.final === "pure" && state.pure) {
         var next = (state.pure.index + 7) % PURE.length;
         state.pure = { index: next, births: PURE[next][4] };
+        state.pureCat = "all";
+        state.purePage = Math.floor(next / PURE_PAGE);
+        Array.prototype.forEach.call($("pure-chips").children, function (x, i) {
+          x.setAttribute("aria-pressed", PURE_CATS[i].key === "all" ? "true" : "false");
+        });
         renderWords();
         renderTray();
         renderCompare();
