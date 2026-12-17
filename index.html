@@ -756,6 +756,24 @@
   var ERRORS = [];
   window.addEventListener("error", function (e) { ERRORS.push(String(e.message || e)); });
 
+  /* ================= analytics events (GoatCounter) ================= */
+  /* Sends a custom event once per call. If count.js has not loaded yet the
+     event is queued and flushed on window load; if an adblocker blocks the
+     script it is dropped silently so the page never errors. */
+  var GC_QUEUE = [];
+  function trackEvent(name, title) {
+    var hit = { path: name, title: title || name, event: true };
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count(hit);
+    } else if (GC_QUEUE.length < 30) {
+      GC_QUEUE.push(hit);
+    }
+  }
+  window.addEventListener("load", function () {
+    if (!GC_QUEUE.length || !window.goatcounter || typeof window.goatcounter.count !== "function") { return; }
+    GC_QUEUE.splice(0).forEach(function (hit) { window.goatcounter.count(hit); });
+  });
+
   /* ================= language ================= */
   var I18N = window.KN_I18N || { ui: {}, en: {}, elem: {}, hanja: {}, nums: {}, pure: {}, months: {} };
   var LANGS = ["en", "ja", "es"];
@@ -2241,6 +2259,7 @@
         state.pure = wasMine ? null : { index: idx, births: w[4] };
         renderWords();
         picksChanged("pure");
+        if (!wasMine) { trackEvent("select-pure", "Select pure Korean name"); }
       });
 
       pureButtons.push(b);
@@ -2383,11 +2402,13 @@
   }
 
   function chooseName(kind) {
+    var newlyChosen = state.final !== kind;
     state.final = kind;
     renderTray();
     renderCompare();
     renderResult(buildChart($("dob").value));
     scrollToResult();
+    if (newlyChosen) { trackEvent("keep-final", "Keep final name"); }
   }
 
   /* a pick changed in either track: refresh tray, compare cards and result */
@@ -2443,6 +2464,7 @@
   }
 
   function copyName() {
+    trackEvent("copy-result", "Copy result");
     var text = $("res-ko").textContent + " (" + $("res-ro").textContent + ")";
     var btn = $("btn-copy");
     var done = function () {
@@ -2477,14 +2499,28 @@
     state.dob = $("dob").value || "2003-08-21";
     rebuildCands();
 
+    var dobEventTimer = null;
+    var lastDobTracked = null;
+    function noteSajuGenerated() {
+      var v = $("dob").value;
+      if (!v) { return; }
+      window.clearTimeout(dobEventTimer);
+      dobEventTimer = window.setTimeout(function () {
+        if (v === lastDobTracked) { return; }
+        lastDobTracked = v;
+        trackEvent("generate-saju", "Generate saju names");
+      }, 600);
+    }
     $("dob").addEventListener("change", function () {
       state.dob = $("dob").value;
       rebuildCands();
+      noteSajuGenerated();
     });
     $("dob").addEventListener("input", function () {
       if (!$("dob").value) { return; }
       state.dob = $("dob").value;
       rebuildCands();
+      noteSajuGenerated();
     });
 
     $("tab-saju").addEventListener("click", function () { switchTrack("saju"); });
@@ -2534,6 +2570,13 @@
 
     $("btn-copy").addEventListener("click", copyName);
 
+    var shareBtn = document.querySelector(".share a.btn-primary");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        trackEvent("share-result", "Share result");
+      });
+    }
+
     collectStatic();
     captureHead();
     Array.prototype.forEach.call(document.querySelectorAll(".lang"), function (b) {
@@ -2573,5 +2616,6 @@
   };
 })();
 </script>
+<script data-goatcounter="https://knaming.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
