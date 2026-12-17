@@ -295,7 +295,7 @@ window.KN_I18N = {
       stage3Note: 'Lo que queda cuando se apaga el ruido.',
       arcBad: 'Un tramo que hay que llevar con cuidado. ',
       arcBodyTpl: '{body} Escrito en {el}, este capítulo avanza con {stage}.',
-      arcRel: 'Las relaciones se leen como {n} {title} en {el}: {lower}.',
+      arcRel: 'Las relaciones se leen como {n} {title} en {el}.',
       copyDone: 'Copiado ✓',
       copyManual: 'Mantén pulsado para copiar',
       noCands: 'Ninguna combinación pasó la prueba de trazos para esta fecha. Prueba otro día.'

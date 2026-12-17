@@ -648,7 +648,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <script>
 (function () {
   "use strict";
@@ -733,7 +733,9 @@
   function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   /* Spanish writes "el Agua" inside a sentence, so sentence openings are raised here */
-  function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function capFirst(s) {
+    return s ? s.replace(/[a-zA-Z\u00C0-\u00FF]/, function (m) { return m.toUpperCase(); }) : s;
+  }
 
   /* element name as the subject of a sentence (Spanish needs its article) */
   function elemS(k) {
@@ -1898,6 +1900,7 @@
         n: Math.round(maxVal)
       })
       : T("topOne", { el: elemS(tops[0]), n: Math.round(maxVal) });
+    topPhrase = capFirst(topPhrase);
 
     var s1 = T("shiftS1", {
       dayEl: elemName(ch.dayEl),
