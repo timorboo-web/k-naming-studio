@@ -575,7 +575,7 @@
       </div>
       <p class="legendnote">Before is the five positions you were born with. After is the same chart plus the two syllables of the name, so every share is read against a slightly wider whole.</p>
       <p class="shift-read" id="shift-read"></p>
-      <p class="balanceline"><span>Balance <em>(evenness of the five)</em></span><b id="bal-num">–</b></p>
+      <p class="balanceline"><span>Thinnest element</span><b id="bal-num">–</b></p>
     </div>
 
     <!-- Lifetime arc -->
@@ -1405,7 +1405,7 @@
     p1.appendChild(el("span", "k",
       new Date(ch.y, ch.m - 1, ch.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
       + " · " + ch.dayStem.ko + ch.dayBranch.ko + " day"));
-    p1.appendChild(el("span", "tag warm", ELEM[ch.dayEl].en + " day you"));
+    p1.appendChild(el("span", "tag warm", ELEM[ch.dayEl].en + " · your day"));
 
     var p2 = $("pill-season");
     p2.innerHTML = "";
@@ -1676,9 +1676,8 @@
 
     $("shift-read").textContent = s1 + s2;
 
-    var bBefore = 100 - Math.round(Math.max.apply(null, ORDER.map(function (k) { return before[k]; })) - Math.min.apply(null, ORDER.map(function (k) { return before[k]; })));
-    var bAfter = 100 - Math.round(Math.max.apply(null, ORDER.map(function (k) { return after[k]; })) - Math.min.apply(null, ORDER.map(function (k) { return after[k]; })));
-    $("bal-num").textContent = bBefore + " → " + bAfter + (bAfter > bBefore ? "  ↑" : (bAfter < bBefore ? "  ↓" : "  –"));
+    $("bal-num").textContent = Math.round(before[thin]) + "% → " + Math.round(after[thin]) + "%"
+      + (Math.round(after[thin]) > Math.round(before[thin]) ? "  ↑" : "");
 
     wrap.classList.remove("hidden");
   }
