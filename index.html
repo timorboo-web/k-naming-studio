@@ -123,11 +123,11 @@
   .free-row li:first-child{color:#fff;background:var(--terra);border-color:var(--terra);}
 
   /* ---------- tabs ---------- */
-  .tabs{
-    display:grid;grid-template-columns:1fr 1fr;gap:5px;
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;
     background:var(--card-soft);border:1px solid var(--line-soft);
     padding:4px;border-radius:13px;margin:14px 0 14px;
   }
+  .tabs.in-card{margin:2px 0 12px;}
   .tab{
     appearance:none;border:0;background:transparent;cursor:pointer;
     padding:10px 6px;border-radius:9px;
@@ -295,12 +295,67 @@
   .pick-m{display:block;font-size:10.5px;line-height:1.4;color:#4B4740;margin-top:5px;}
   .pick[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);}
   .pick[aria-pressed="true"] .pick-tag{color:var(--terra);}
+  .pick{min-height:62px;}
+  .pick.is-empty .pick-ko{color:#B6AE9E;font-size:15px;font-weight:700;}
+  .pick.is-empty .pick-ro{display:none;}
 
-  /* ---------- 50 words ---------- */
+  /* ---------- picks tray ---------- */
+  .tray{margin-top:14px;padding:10px;border-radius:14px;background:#FBF7EF;border:1px solid var(--line);}
+  .tray-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .tray .pick-ko{font-size:18px;}
+  .btn-sm{margin-top:9px;padding:10px 12px;font-size:12.5px;border-radius:11px;}
+  .btn-sm[disabled]{background:#E8E0D1;color:#9C9384;box-shadow:none;cursor:default;}
+  .tray-note{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);text-align:center;}
+
+  /* ---------- pager ---------- */
+  .pager{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+  .pg{
+    appearance:none;cursor:pointer;font-family:inherit;padding:5px 9px;border-radius:8px;
+    font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    background:var(--card-soft);border:1px solid var(--line);color:var(--muted);
+  }
+  .pg[aria-pressed="true"]{background:var(--celadon);border-color:var(--celadon);color:#fff;}
+  .count-line{margin:8px 0 0;font-size:10.5px;font-weight:700;color:#8B8578;}
+
+  /* ---------- compare ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .dcard{
+    display:flex;flex-direction:column;
+    background:var(--card-soft);border:1.5px solid var(--line-soft);border-radius:13px;padding:10px 9px;
+    transition:border-color .15s ease,background .15s ease,opacity .15s ease;
+  }
+  .dcard[data-state="chosen"]{background:#FDF3EF;border-color:var(--terra);}
+  .dcard[data-state="idle"]{opacity:.74;}
+  .dcard-tag{font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
+  .dcard[data-state="chosen"] .dcard-tag{color:var(--terra);}
+  .dcard-ko{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere;}
+  .dcard-ro{margin:2px 0 0;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.35;word-break:break-word;}
+  .dcard-hj{margin:5px 0 0;font-family:"Gowun Batang",serif;font-size:10.5px;color:#8B8578;line-height:1.4;}
+  .dcard-m{margin:4px 0 0;font-size:10.5px;line-height:1.45;color:#4B4740;}
+  .dcard-tags{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 0;}
+  .dcard-tags span{font-size:9px;font-weight:700;color:#4C6683;background:#EDF2F7;border-radius:999px;padding:2px 6px;line-height:1.35;}
+  .dcard-btn{
+    appearance:none;cursor:pointer;font-family:inherit;margin-top:auto;width:100%;
+    padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+    font-size:11px;font-weight:800;color:var(--ink);line-height:1.25;
+  }
+  .dcard-m + .dcard-btn{margin-top:8px;}
+  .dcard[data-state="chosen"] .dcard-btn{background:var(--terra);border-color:var(--terra);color:#fff;}
+  .dghost{
+    display:flex;flex-direction:column;justify-content:center;gap:7px;
+    border:1.5px dashed #DCD3C2;border-radius:13px;padding:12px 10px;text-align:center;
+  }
+  .dghost-t{margin:0;font-size:10.5px;line-height:1.5;color:#8B8578;}
+  .dghost-b{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;
+    padding:8px 6px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--terra);
+  }
+  .back-cmp{display:block;margin:9px auto 0;font-size:11px;}
+
+  /* ---------- 100 words ---------- */
   .grid-50{
     display:grid;grid-template-columns:1fr 1fr;gap:6px;
-    max-height:330px;overflow-y:auto;overscroll-behavior:contain;
-    padding:2px;margin:10px -2px 0;
+    padding:1px;margin:8px -1px 0;
   }
   .word{
     appearance:none;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);
@@ -464,6 +519,8 @@
   @media (max-width:359px){
     .two-picks{grid-template-columns:1fr;}
     .grid-50{grid-template-columns:1fr;}
+    .duo{grid-template-columns:1fr;}
+    .tray-row{grid-template-columns:1fr;}
     body{padding-left:12px;padding-right:12px;}
     .mrow{grid-template-columns:50px 1fr 38px;gap:6px;}
     .crow{grid-template-columns:42px 1fr 56px;gap:6px;}
@@ -493,7 +550,7 @@
       <p data-i18n="formula1"><b>Saju &amp; Five Elements</b> = your natural energy map.</p>
       <p data-i18n="formula2"><b>Your Korean name</b><span class="arrow">=</span>the keyword that tunes it.</p>
     </div>
-    <p class="lede" data-i18n="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — and show you what the name does to that balance.</p>
+    <p class="lede" data-i18n="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — or let you pick from 100 pure Korean words. Compare both and see what the name does to that balance.</p>
     <ul class="free-row">
       <li data-i18n="pillFree">100% free</li>
       <li data-i18n="pillNoSignup">No sign-up</li>
@@ -501,17 +558,8 @@
     </ul>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Name tracks" data-i18n-aria="tabsAria">
-    <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" type="button" data-i18n="tab1">
-      <span class="num">1</span>Saju + surname
-    </button>
-    <button class="tab" id="tab-pure" role="tab" aria-selected="false" aria-controls="panel-pure" type="button" data-i18n="tab2">
-      <span class="num">2</span>50 pure Korean words
-    </button>
-  </div>
-
-  <!-- ============ TRACK 1 ============ -->
-  <section class="card" id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
+  <!-- ============ STEP 1 · SURNAME ============ -->
+  <section class="card" id="card-surname">
     <div class="step">
       <span class="step-no" aria-hidden="true">1</span>
       <div>
@@ -521,8 +569,11 @@
     </div>
     <div class="surname-list" id="surname-bars" role="group" aria-label="Korean surnames, top 20 by share of population" data-i18n-aria="ariaSurnames"></div>
     <p class="note" data-i18n="surnameNote">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans. The stroke count beside each hanja is the <b>원획</b> number a naming studio uses, not the number in a pocket dictionary.</p>
+  </section>
 
-    <div class="step block-start">
+  <!-- ============ STEP 2 · BIRTHDAY ============ -->
+  <section class="card" id="card-chart">
+    <div class="step">
       <span class="step-no" aria-hidden="true">2</span>
       <div>
         <h2 data-i18n="step2Title">Your birthday</h2>
@@ -533,38 +584,85 @@
     <input type="date" id="dob" value="2003-08-21" min="1930-01-01" max="2026-12-31" />
     <p class="pill-line" id="pill-day"></p>
     <p class="pill-line" id="pill-season"></p>
-
     <div class="map" id="energy-map" role="img" aria-label="Your five element balance" data-i18n-aria="ariaMap"></div>
     <div class="need" id="need-box"></div>
-
-    <div class="step block-start">
-      <span class="step-no" aria-hidden="true">3</span>
-      <div>
-        <h2 data-i18n="step3Title">Five names for your chart</h2>
-        <p data-i18n="step3Sub">Each one fills the thin elements and passes the classical stroke test</p>
-      </div>
-    </div>
-    <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference" data-i18n-aria="ariaMoods"></div>
-    <div class="cands" id="cands"></div>
-    <p class="note" id="cand-note">Pick one to see what it does to your balance — and how it reads across a lifetime.</p>
+    <p class="note" data-i18n="chartNote">Five positions are read here — year stem, year branch, month branch, day stem (you) and day branch. No birth time is needed. The 100 pure Korean words do not depend on this date.</p>
   </section>
 
-  <!-- ============ TRACK 2 ============ -->
-  <section class="card hidden" id="panel-pure" role="tabpanel" aria-labelledby="tab-pure">
+  <!-- ============ STEP 3 · TWO TRACKS ============ -->
+  <section class="card" id="card-names">
     <div class="step">
-      <span class="step-no" aria-hidden="true">2</span>
+      <span class="step-no" aria-hidden="true">3</span>
       <div>
-        <h2 data-i18n="pureTitle">50 pure Korean words</h2>
-        <p data-i18n="pureSub">Real words used as names, in popularity order (출생신고 2008–2019)</p>
+        <h2 data-i18n="step3Title">Pick one from each track</h2>
+        <p data-i18n="step3Sub">A hanja name built for your chart, a pure Korean word, or both — then compare them.</p>
       </div>
     </div>
-    <div class="chips" id="pure-chips" role="group" aria-label="Filter pure Korean words" data-i18n-aria="ariaPureFilter"></div>
-    <div class="grid-50" id="pure-grid" role="group" aria-label="Pure Korean word names" data-i18n-aria="pureAria"></div>
-    <p class="note" data-i18n="pureNote">A number is the word's rank in registered births. No number means the word sits outside the registered top list and stays <b>rare</b> — often the most interesting pick.</p>
+
+    <div class="tabs in-card" role="tablist" aria-label="Name tracks" data-i18n-aria="tabsAria">
+      <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" type="button" data-i18n="tab1">
+        <span class="num">A</span>5 saju names
+      </button>
+      <button class="tab" id="tab-pure" role="tab" aria-selected="false" aria-controls="panel-pure" type="button" data-i18n="tab2">
+        <span class="num">B</span>100 pure Korean words
+      </button>
+    </div>
+
+    <div id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
+      <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference" data-i18n-aria="ariaMoods"></div>
+      <div class="cands" id="cands"></div>
+      <p class="note" id="cand-note">Pick one to see what it does to your balance — and how it reads across a lifetime.</p>
+    </div>
+
+    <div id="panel-pure" class="hidden" role="tabpanel" aria-labelledby="tab-pure">
+      <div class="chips" id="pure-chips" role="group" aria-label="Filter pure Korean words" data-i18n-aria="ariaPureFilter"></div>
+      <div class="pager" id="pure-pager" role="group" aria-label="Pages of pure Korean names" data-i18n-aria="ariaPager"></div>
+      <div class="grid-50" id="pure-grid" role="group" aria-label="Pure Korean word names" data-i18n-aria="pureAria"></div>
+      <p class="count-line" id="pure-count"></p>
+      <p class="note" data-i18n="pureNote">Names 1–50 carry the number of registered births in Korea (2008–2019, 대법원). 51–100 are words Koreans still name children after that fall outside that published list — kept for their meaning, not their count.</p>
+    </div>
+
+    <div class="tray">
+      <div class="tray-row">
+        <button class="pick" id="slot-saju" type="button" aria-pressed="false">
+          <span class="pick-tag" data-i18n="pickSaju">Saju name</span>
+          <span class="pick-ko" id="slot-saju-ko" lang="ko">—</span>
+          <span class="pick-ro" id="slot-saju-ro"></span>
+        </button>
+        <button class="pick" id="slot-pure" type="button" aria-pressed="false">
+          <span class="pick-tag" data-i18n="pickPure">Pure Korean</span>
+          <span class="pick-ko" id="slot-pure-ko" lang="ko">—</span>
+          <span class="pick-ro" id="slot-pure-ro"></span>
+        </button>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btn-compare" type="button" data-i18n="btnCompare" disabled="disabled">Compare my names</button>
+      <p class="tray-note" id="tray-note"></p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 · COMPARE ============ -->
+  <section class="card hidden" id="compare" aria-live="polite">
+    <div class="step">
+      <span class="step-no" aria-hidden="true">4</span>
+      <div>
+        <h2 data-i18n="cmpTitle">Saju name or pure Korean name?</h2>
+        <p data-i18n="cmpSub">Same surname, same person. Keep the one that sounds like you.</p>
+      </div>
+    </div>
+    <div class="duo" id="duo"></div>
+    <p class="note" id="cmp-note"></p>
   </section>
 
   <!-- ============ RESULT ============ -->
   <section class="card result hidden" id="result" aria-live="polite">
+    <div class="step">
+      <span class="step-no" aria-hidden="true">5</span>
+      <div>
+        <h2 data-i18n="finalTitle">Your name, in five typefaces</h2>
+        <p data-i18n="finalSub">Screenshot it, post it, keep it — nothing is saved here.</p>
+      </div>
+    </div>
+
     <div class="result-head">
       <p class="eyebrow" id="res-source">Saju track</p>
       <span class="badge-free" data-i18n="freeBadge">FREE</span>
@@ -588,6 +686,7 @@
       <button class="btn btn-primary" id="btn-copy" type="button" data-i18n="btnCopy">Copy my name</button>
       <button class="linkbtn" id="btn-again" type="button" data-i18n="btnAnother">Another</button>
     </div>
+    <button class="linkbtn back-cmp" id="btn-back-cmp" type="button" data-i18n="btnBackCmp">← Compare again</button>
 
     <!-- Before → After -->
     <div class="shift hidden" id="shift">
@@ -633,6 +732,7 @@
       <li data-i18n="how6"><b>The element of each syllable</b> follows 음령오행 — the sound, not the meaning: ㄱ·ㅋ wood, ㄴ·ㄷ·ㄹ·ㅌ fire, ㅁ·ㅂ·ㅍ water, ㅅ·ㅈ·ㅊ metal, ㅇ·ㅎ earth. That is why the hanja's own image can differ from its element.</li>
       <li data-i18n="how7"><b>The five fonts</b> are free Google Fonts (OFL). You are previewing a typeface, not downloading a font file — the cover picture you screenshot is yours to post.</li>
       <li data-i18n="how8"><b>Uniqueness is yours to check.</b> Before you claim a handle, search it in the Instagram and TikTok apps — we never promise an ID will be free.</li>
+      <li data-i18n="how9"><b>The 100 pure Korean words</b> are names Koreans actually give. Ranks 1–50 carry the number of registered births for that name from 2008 to 2019 (대법원 전자가족관계등록시스템, two- and three-syllable names with 30 or more registrations). 51–100 sit outside that published list, so no figure is shown; they are old words and coined names still used today. Meanings follow 표준국어대사전, and a pure Korean name has no hanja.</li>
     </ul>
   </details>
 
@@ -648,7 +748,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
 <script>
 (function () {
   "use strict";
@@ -816,6 +916,7 @@
   function renderEverything() {
     if (!$("surname-bars")) { return; }
     var keepPick = state.pick;
+    var keepFinal = state.final;
     var keepTrack = state.track;
     $("surname-bars").innerHTML = "";
     surnameButtons = [];
@@ -830,15 +931,14 @@
     fontButtons = [];
     renderFonts();
     rebuildCands();
-    if (keepPick >= 0 && state.cands[keepPick]) {
-      state.pick = keepPick;
-      var ch = buildChart($("dob").value);
-      renderCands(ch);
-      renderResult(ch);
-    }
-    if (keepTrack === "pure" && state.pure) {
-      renderResult(buildChart($("dob").value));
-    }
+    state.final = keepFinal;
+    if (keepPick >= 0 && state.cands[keepPick]) { state.pick = keepPick; }
+    var ch = buildChart($("dob").value);
+    renderCands(ch);
+    renderTray();
+    renderCompare();
+    renderResult(ch);
+    switchTrack(keepTrack);
   }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
@@ -1162,34 +1262,85 @@
     ["별하", "Byeolha", "A sky full of stars", "light", 1540],
     ["새봄", "Saebom", "A new spring", "nature", 1501],
     ["누리", "Nuri", "The world", "everyday", 1472],
+    ["도담", "Dodam", "Growing up sound and well", "warm", 1272],
     ["빛나", "Bitna", "Shining brightly", "light", 1149],
+    ["미르", "Mireu", "Dragon, in old Korean", "nature", 1014],
     ["아리", "Ari", "Graceful and fair", "warm", 970],
     ["나래", "Narae", "Wings", "nature", 957],
     ["여름", "Yeoreum", "Summer", "nature", 955],
-    ["봄", "Bom", "Spring", "nature", null],
-    ["겨울", "Gyeoul", "Winter", "nature", null],
-    ["이슬", "Iseul", "Clear morning dew", "nature", null],
-    ["노을", "Noeul", "The red of a setting sun", "nature", null],
-    ["여울", "Yeoul", "Shallow rapids", "nature", null],
-    ["슬기", "Seulgi", "Wisdom", "everyday", null],
+    ["한빛", "Hanbit", "A light that fills the room", "light", 910],
+    ["이삭", "Isak", "A ripened ear of grain", "nature", 850],
+    ["해찬", "Haechan", "Bright as the sun", "light", 742],
+    ["세찬", "Sechan", "Strong and vigorous", "warm", 720],
+    ["해담", "Haedam", "Holding the warmth of the sun", "warm", 568],
+    ["푸름", "Pureum", "Growing green", "nature", 501],
+    ["마루", "Maru", "The highest point of a roof or ridge", "nature", 498],
+    ["이룸", "Ireum", "Making it come true", "warm", 459],
+    ["다올", "Daol", "Everything coming true", "warm", 458],
+    ["바다", "Bada", "Sea", "nature", 456],
+    ["노을", "Noeul", "The red of a setting sun", "nature", 365],
+    ["우람", "Uram", "Big and generous", "warm", 327],
+    ["새벽", "Saebyeok", "The blue of first light", "light", 222],
+    ["푸른", "Pureun", "Blue-green and fresh", "nature", 214],
+    ["힘찬", "Himchan", "Full of strength", "warm", 191],
+    ["다함", "Daham", "All of us together", "warm", 185],
+    ["솔찬", "Solchan", "Straight like a pine, bright", "warm", 139],
+    ["한샘", "Hansaem", "A spring that keeps filling", "nature", 136],
+    /* 51-100: words still used as names; the published birth list does not rank them */
+    ["하얀", "Hayan", "Pure white", "light", null],
+    ["나라", "Nara", "A country, a kingdom", "everyday", null],
+    ["한들", "Handeul", "A wide, open field", "nature", null],
     ["보람", "Boram", "Fulfilment, worth", "everyday", null],
     ["사랑", "Sarang", "Love", "warm", null],
     ["하나", "Hana", "One, the first", "everyday", null],
+    ["이슬", "Iseul", "Clear morning dew", "nature", null],
+    ["하람", "Haram", "Sent down from heaven", "light", null],
+    ["나리", "Nari", "A lily", "nature", null],
     ["하루", "Haru", "A day", "everyday", null],
-    ["마루", "Maru", "The highest point of a roof or ridge", "nature", null],
-    ["결", "Gyeol", "The grain of wood or water", "nature", null],
-    ["바다", "Bada", "Sea", "nature", null],
-    ["바람", "Baram", "Wind; a wish", "nature", null],
+    ["슬기", "Seulgi", "Wisdom", "everyday", null],
+    ["봄", "Bom", "Spring", "nature", null],
     ["햇살", "Haetsal", "Sunlight", "light", null],
+    ["바람", "Baram", "Wind; a wish", "nature", null],
+    ["한길", "Hangil", "The one road everyone takes", "everyday", null],
+    ["새별", "Saebyeol", "A new star", "light", null],
+    ["샛별", "Saetbyeol", "The morning star", "light", null],
+    ["여울", "Yeoul", "Shallow rapids", "nature", null],
+    ["나루", "Naru", "A ferry landing", "nature", null],
+    ["오름", "Oreum", "A small round hill — Jeju's volcanic cones", "nature", null],
+    ["이랑", "Irang", "A furrow in a field", "nature", null],
     ["초롱", "Chorong", "A lantern", "light", null],
-    ["미르", "Mireu", "Dragon, in old Korean", "nature", null],
+    ["구름", "Gureum", "Cloud", "nature", null],
+    ["보리", "Bori", "Barley", "nature", null],
     ["벼리", "Byeori", "The line that holds a net together", "everyday", null],
-    ["도담", "Dodam", "Growing up sound and well", "warm", null],
+    ["결", "Gyeol", "The grain of wood or water", "nature", null],
+    ["미리내", "Mirinae", "The Milky Way, in old Korean", "light", null],
+    ["새온", "Saeon", "Fresh warmth arriving", "warm", null],
+    ["별아", "Byeora", "Star", "light", null],
+    ["겨울", "Gyeoul", "Winter", "nature", null],
+    ["다래", "Darae", "A wild kiwi vine", "nature", null],
+    ["다움", "Daum", "Being wholly yourself", "everyday", null],
+    ["새롬", "Saerom", "New and fair", "warm", null],
+    ["솔잎", "Solip", "A pine needle", "nature", null],
+    ["온누리", "Onnuri", "The whole world", "everyday", null],
+    ["하늬", "Haneui", "The west wind", "nature", null],
+    ["새힘", "Saehim", "New strength", "warm", null],
+    ["메아리", "Meari", "An echo", "everyday", null],
+    ["바름", "Bareum", "Right and true", "everyday", null],
+    ["다흰", "Dahuin", "All white", "light", null],
+    ["찬별", "Chanbyeol", "A bright star", "light", null],
+    ["윤별", "Yunbyeol", "A glossy star", "light", null],
+    ["예별", "Yebyeol", "A pretty star", "light", null],
+    ["별희", "Byeolhui", "Star-bright", "light", null],
+    ["솔하", "Solha", "A pine against the sky", "nature", null],
+    ["빛가람", "Bitgaram", "A bright river", "light", null],
+    ["차오름", "Chaoreum", "Rising, filling up", "warm", null],
+    ["솔내음", "Solnaeeum", "The scent of pine", "nature", null],
+    ["나봄", "Nabom", "Spring arrives", "nature", null],
     ["온새미로", "Onsaemiro", "Whole and untouched, as it is", "nature", null]
   ];
 
   var PURE_CATS = [
-    { key: "all", label: "All 50" },
+    { key: "all", label: "All 100" },
     { key: "nature", label: "Nature" },
     { key: "light", label: "Light & joy" },
     { key: "warm", label: "Warmth" },
@@ -1294,8 +1445,10 @@
     cands: [],
     pick: -1,
     pure: null,
+    final: null,
     font: 0,
-    pureCat: "all"
+    pureCat: "all",
+    purePage: 0
   };
 
   /* ================= helpers ================= */
@@ -1720,8 +1873,11 @@
     var S = SURNAMES[state.surname].s;
     state.cands = generate(ch, S, ch.targets);
     state.pick = -1;
+    if (state.final === "saju") { state.final = null; }
     renderChart(ch);
     renderCands(ch);
+    renderTray();
+    renderCompare();
     renderResult(ch);
   }
 
@@ -1758,12 +1914,10 @@
       b.appendChild(num);
 
       b.addEventListener("click", function () {
-        state.pick = i;
-        Array.prototype.forEach.call(box.children, function (x, j) {
-          x.setAttribute("aria-pressed", j === i ? "true" : "false");
-        });
-        renderResult(ch);
-        scrollToResult();
+        var wasMine = state.pick === i;
+        state.pick = wasMine ? -1 : i;
+        renderCands(ch);
+        picksChanged("saju");
       });
 
       box.appendChild(b);
@@ -1786,22 +1940,23 @@
   function renderResult(ch) {
     var box = $("result");
 
-    if (state.track === "pure") {
-      if (!state.pure) { box.classList.add("hidden"); return; }
-      var w = PURE[state.pure.index];
-      $("res-ko").textContent = w[0];
-      $("res-ro").textContent = w[1];
+    if (state.final === "pure") {
+      var pw = fullPure();
+      if (!pw) { box.classList.add("hidden"); return; }
+      var w = pw.word;
+      $("res-ko").textContent = pw.ko;
+      $("res-ro").textContent = pw.ro;
       $("res-han").textContent = "";
       $("res-meaning").textContent = pureMeaning(state.pure.index) + T("sentenceEnd");
       $("res-source").textContent = w[4]
         ? T("srcPureRank", { n: state.pure.index + 1 })
-        : T("srcPureRare");
+        : T("srcPureWord", { n: state.pure.index + 1 });
       $("stamp").textContent = w[0].slice(-1);
       var tags = $("res-tags");
       tags.innerHTML = "";
       addTag(T("tagPureWord"));
+      addTag(T("tagRank", { n: state.pure.index + 1 }));
       if (w[4]) {
-        addTag(T("tagRank", { n: state.pure.index + 1 }));
         addTag(T("tagBirths", { n: w[4].toLocaleString("en-US") }));
       } else {
         addTag(T("tagOutside"));
@@ -1812,6 +1967,7 @@
       return;
     }
 
+    if (state.final !== "saju") { box.classList.add("hidden"); return; }
     if (state.pick < 0 || !state.cands[state.pick]) { box.classList.add("hidden"); return; }
 
     var sur = SURNAMES[state.surname];
@@ -2000,8 +2156,9 @@
     $("arcwrap").classList.remove("hidden");
   }
 
-  /* ================= pure track ================= */
+  /* ================= pure track (100 words, 20 per page) ================= */
   var pureButtons = [];
+  var PURE_PAGE = 20;
 
   function renderPureChips() {
     var box = $("pure-chips");
@@ -2011,6 +2168,7 @@
       b.setAttribute("aria-pressed", c.key === state.pureCat ? "true" : "false");
       b.addEventListener("click", function () {
         state.pureCat = c.key;
+        state.purePage = 0;
         Array.prototype.forEach.call(box.children, function (x, i) {
           x.setAttribute("aria-pressed", PURE_CATS[i].key === c.key ? "true" : "false");
         });
@@ -2020,13 +2178,49 @@
     });
   }
 
+  function pureIndexes() {
+    var out = [];
+    PURE.forEach(function (w, i) {
+      if (state.pureCat === "all" || w[3] === state.pureCat) { out.push(i); }
+    });
+    return out;
+  }
+
+  function renderPager(total) {
+    var box = $("pure-pager");
+    box.innerHTML = "";
+    var pages = Math.max(1, Math.ceil(total / PURE_PAGE));
+    if (state.purePage > pages - 1) { state.purePage = pages - 1; }
+    if (pages < 2) { box.style.display = "none"; return; }
+    box.style.display = "flex";
+    for (var p = 0; p < pages; p++) {
+      (function (p) {
+        var a = p * PURE_PAGE + 1;
+        var b = Math.min(total, (p + 1) * PURE_PAGE);
+        var btn = el("button", "pg", a + "–" + b);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", p === state.purePage ? "true" : "false");
+        btn.addEventListener("click", function () {
+          state.purePage = p;
+          renderWords();
+        });
+        box.appendChild(btn);
+      })(p);
+    }
+  }
+
   function renderWords() {
     var grid = $("pure-grid");
     grid.innerHTML = "";
     pureButtons = [];
 
-    PURE.forEach(function (w, idx) {
-      if (state.pureCat !== "all" && w[3] !== state.pureCat) { return; }
+    var list = pureIndexes();
+    renderPager(list.length);
+    var from = state.purePage * PURE_PAGE;
+    var slice = list.slice(from, from + PURE_PAGE);
+
+    slice.forEach(function (idx) {
+      var w = PURE[idx];
 
       var b = document.createElement("button");
       b.type = "button";
@@ -2034,9 +2228,7 @@
       b.setAttribute("aria-pressed", state.pure && state.pure.index === idx ? "true" : "false");
       b.setAttribute("aria-label", w[0] + ", " + w[1] + ", " + pureMeaning(idx));
 
-      if (w[4]) {
-        b.appendChild(el("span", "word-rank", "#" + (idx + 1)));
-      }
+      b.appendChild(el("span", "word-rank", "#" + (idx + 1)));
 
       var ko = el("span", "word-ko", w[0]);
       ko.lang = "ko";
@@ -2045,17 +2237,167 @@
       b.appendChild(el("span", "word-m", pureMeaning(idx)));
 
       b.addEventListener("click", function () {
-        state.pure = { index: idx, births: w[4] };
-        Array.prototype.forEach.call(grid.children, function (c) {
-          c.setAttribute("aria-pressed", c === b ? "true" : "false");
-        });
-        renderResult(buildChart($("dob").value));
-        scrollToResult();
+        var wasMine = state.pure && state.pure.index === idx;
+        state.pure = wasMine ? null : { index: idx, births: w[4] };
+        renderWords();
+        picksChanged("pure");
       });
 
       pureButtons.push(b);
       grid.appendChild(b);
     });
+
+    $("pure-count").textContent = T("pureCount", {
+      a: list.length ? from + 1 : 0,
+      b: Math.min(list.length, from + PURE_PAGE),
+      n: list.length
+    });
+  }
+
+  /* ================= picks, compare, final choice ================= */
+  var TRACK_TAG = { saju: "cmpTagSaju", pure: "cmpTagPure" };
+
+  function pickedSaju() {
+    return state.pick >= 0 && state.cands[state.pick] ? state.cands[state.pick] : null;
+  }
+
+  function fullSaju(c) {
+    var sur = SURNAMES[state.surname];
+    return { ko: sur.ko + c.hangul, ro: sur.ro + " " + c.roman };
+  }
+
+  function fullPure() {
+    if (!state.pure) { return null; }
+    var sur = SURNAMES[state.surname];
+    var w = PURE[state.pure.index];
+    return { ko: sur.ko + w[0], ro: sur.ro + " " + w[1], word: w };
+  }
+
+  function renderTray() {
+    var s = $("slot-saju");
+    var p = $("slot-pure");
+    var c = pickedSaju();
+    var pw = fullPure();
+
+    if (c) {
+      var f = fullSaju(c);
+      $("slot-saju-ko").textContent = f.ko;
+      $("slot-saju-ro").textContent = f.ro;
+      s.classList.remove("is-empty");
+      s.setAttribute("aria-pressed", "true");
+    } else {
+      $("slot-saju-ko").textContent = "—";
+      $("slot-saju-ro").textContent = "";
+      s.classList.add("is-empty");
+      s.setAttribute("aria-pressed", "false");
+    }
+
+    if (pw) {
+      $("slot-pure-ko").textContent = pw.ko;
+      $("slot-pure-ro").textContent = pw.ro;
+      p.classList.remove("is-empty");
+      p.setAttribute("aria-pressed", "true");
+    } else {
+      $("slot-pure-ko").textContent = "—";
+      $("slot-pure-ro").textContent = "";
+      p.classList.add("is-empty");
+      p.setAttribute("aria-pressed", "false");
+    }
+
+    var n = (c ? 1 : 0) + (pw ? 1 : 0);
+    $("btn-compare").disabled = n === 0;
+    $("tray-note").textContent = n === 0 ? T("trayHint0") : (n === 1 ? T("trayHint1") : T("trayHint2"));
+  }
+
+  function duoCard(kind) {
+    var d = el("div", "dcard");
+    d.setAttribute("data-track", kind);
+    d.setAttribute("data-state", state.final === kind ? "chosen" : (state.final ? "idle" : "open"));
+    d.appendChild(el("span", "dcard-tag", T(TRACK_TAG[kind])));
+
+    var tags = el("div", "dcard-tags");
+
+    if (kind === "saju") {
+      var c = pickedSaju();
+      var f = fullSaju(c);
+      var ko = el("p", "dcard-ko", f.ko);
+      ko.lang = "ko";
+      d.appendChild(ko);
+      d.appendChild(el("p", "dcard-ro", f.ro));
+      d.appendChild(el("p", "dcard-hj",
+        SURNAMES[state.surname].han + " " + c.hanja.charAt(0) + " " + c.hanja.charAt(1)));
+      d.appendChild(el("p", "dcard-m",
+        hanjaMeaning(c.hanja.charAt(0)) + T("meanJoin") + hanjaMeaning(c.hanja.charAt(1))));
+      tags.appendChild(el("span", null, elemName(c.elA) + T("plusJoin") + elemName(c.elB)));
+      tags.appendChild(el("span", null, c.g.won + "·" + c.g.hyeong + "·" + c.g.i + "·" + c.g.jeong));
+      tags.appendChild(el("span", null, T(c.goodN >= 4 ? "badge4" : (c.goodN === 3 ? "badge3" : "badgeMixed"))));
+    } else {
+      var w = fullPure();
+      var ko2 = el("p", "dcard-ko", w.ko);
+      ko2.lang = "ko";
+      d.appendChild(ko2);
+      d.appendChild(el("p", "dcard-ro", w.ro));
+      d.appendChild(el("p", "dcard-hj", T("noHanja")));
+      d.appendChild(el("p", "dcard-m", pureMeaning(state.pure.index)));
+      tags.appendChild(el("span", null, "#" + (state.pure.index + 1)));
+      tags.appendChild(el("span", null, w.word[4]
+        ? T("tagBirths", { n: w.word[4].toLocaleString("en-US") })
+        : T("tagOutside")));
+    }
+
+    d.appendChild(tags);
+
+    var btn = el("button", "dcard-btn", state.final === kind ? T("chosenBtn") : T("chooseBtn"));
+    btn.type = "button";
+    btn.addEventListener("click", function () { chooseName(kind); });
+    d.appendChild(btn);
+    return d;
+  }
+
+  function renderCompare() {
+    var box = $("compare");
+    var duo = $("duo");
+    var hasS = !!pickedSaju();
+    var hasP = !!fullPure();
+    duo.innerHTML = "";
+    if (!hasS && !hasP) { box.classList.add("hidden"); return; }
+
+    if (hasS) { duo.appendChild(duoCard("saju")); }
+    if (hasP) { duo.appendChild(duoCard("pure")); }
+
+    if (!hasS || !hasP) {
+      var ghost = el("div", "dghost");
+      ghost.appendChild(el("p", "dghost-t", T(hasS ? "cmpGhostPure" : "cmpGhostSaju")));
+      var gb = el("button", "dghost-b", T(hasS ? "cmpGhostPureBtn" : "cmpGhostSajuBtn"));
+      gb.type = "button";
+      gb.addEventListener("click", function () {
+        switchTrack(hasS ? "pure" : "saju");
+        scrollTo("card-names");
+      });
+      ghost.appendChild(gb);
+      duo.appendChild(ghost);
+    }
+
+    $("cmp-note").textContent = T(hasS && hasP ? "cmpNoteBoth" : "cmpNoteOne");
+    box.classList.remove("hidden");
+  }
+
+  function chooseName(kind) {
+    state.final = kind;
+    renderTray();
+    renderCompare();
+    renderResult(buildChart($("dob").value));
+    scrollToResult();
+  }
+
+  /* a pick changed in either track: refresh tray, compare cards and result */
+  function picksChanged(kind) {
+    var still = kind === "saju" ? !!pickedSaju() : !!state.pure;
+    if (!still) { state.final = null; }
+    renderTray();
+    renderCompare();
+    renderResult(buildChart($("dob").value));
+    if (!state.final && pickedSaju() && state.pure) { scrollTo("compare"); }
   }
 
   /* ================= fonts ================= */
@@ -2080,11 +2422,15 @@
   }
 
   /* ================= misc ================= */
-  function scrollToResult() {
+  function scrollTo(id) {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var node = $("result");
+    var node = $(id);
     if (!node) { return; }
     node.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function scrollToResult() {
+    scrollTo("result");
   }
 
   function switchTrack(track) {
@@ -2094,7 +2440,6 @@
     $("tab-pure").setAttribute("aria-selected", isSaju ? "false" : "true");
     $("panel-saju").classList.toggle("hidden", !isSaju);
     $("panel-pure").classList.toggle("hidden", isSaju);
-    renderResult(buildChart($("dob").value));
   }
 
   function copyName() {
@@ -2145,15 +2490,40 @@
     $("tab-saju").addEventListener("click", function () { switchTrack("saju"); });
     $("tab-pure").addEventListener("click", function () { switchTrack("pure"); });
 
+    $("btn-compare").addEventListener("click", function () {
+      if (!pickedSaju() && !state.pure) { return; }
+      renderCompare();
+      scrollTo("compare");
+    });
+    $("slot-saju").addEventListener("click", function () {
+      switchTrack("saju");
+      scrollTo("card-names");
+    });
+    $("slot-pure").addEventListener("click", function () {
+      switchTrack("pure");
+      scrollTo("card-names");
+    });
+    $("btn-back-cmp").addEventListener("click", function () {
+      if (!pickedSaju() && !state.pure) { return; }
+      renderCompare();
+      scrollTo("compare");
+    });
+
     $("btn-again").addEventListener("click", function () {
-      if (state.track === "pure" && state.pure) {
-        state.pure = { index: (state.pure.index + 7) % PURE.length, births: null };
+      var ch = buildChart($("dob").value);
+      if (state.final === "pure" && state.pure) {
+        var next = (state.pure.index + 7) % PURE.length;
+        state.pure = { index: next, births: PURE[next][4] };
         renderWords();
-        renderResult(buildChart($("dob").value));
-      } else if (state.cands.length) {
+        renderTray();
+        renderCompare();
+        renderResult(ch);
+      } else if (state.final === "saju" && state.cands.length) {
         state.pick = (state.pick + 1) % state.cands.length;
-        renderCands(buildChart($("dob").value));
-        renderResult(buildChart($("dob").value));
+        renderCands(ch);
+        renderTray();
+        renderCompare();
+        renderResult(ch);
       }
     });
 
