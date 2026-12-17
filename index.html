@@ -407,6 +407,7 @@
   .arcs{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
   .arc{background:var(--card-soft);border:1px solid var(--line-soft);border-radius:13px;padding:11px 12px;border-left:3px solid var(--celadon);}
   .arc-stage{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 3px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .arc-els{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;}
   .arc-el{font-size:8.5px;font-weight:800;letter-spacing:.04em;color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap;}
   .arc-num{display:flex;align-items:baseline;gap:6px;margin:0;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
   .arc-num span{font-size:10.5px;font-weight:700;color:#8B8578;letter-spacing:0;}
@@ -1249,12 +1250,33 @@
     };
   }
 
-  function generate(S, targets) {
+  /* the name's own weight on the chart: sound 1.2 + stroke 0.8 per syllable */
+  function weightsWith(ch, sylA, sylB, sA, sB) {
+    var w = { wood: ch.w.wood, fire: ch.w.fire, earth: ch.w.earth, metal: ch.w.metal, water: ch.w.water };
+    w[sylA] += 1.2;
+    w[strokeEl(sA)] += 0.8;
+    w[sylB] += 1.2;
+    w[strokeEl(sB)] += 0.8;
+    return w;
+  }
+
+  function sharesOf(w, total) {
+    var s = {};
+    ORDER.forEach(function (k) { s[k] = w[k] / total * 100; });
+    return s;
+  }
+
+  function spreadOf(share) {
+    var vals = ORDER.map(function (k) { return share[k]; });
+    return Math.max.apply(null, vals) - Math.min.apply(null, vals);
+  }
+
+  function generate(ch, S, targets) {
     var want = {};
     targets.forEach(function (t) { want[t.el] = 1; });
 
     var rows = [];
-    NAMES.forEach(function (n) {
+    NAMES.forEach(function (n, ni) {
       var a = HANJA[n[2].charAt(0)];
       var b = HANJA[n[2].charAt(1)];
       if (!a || !b) { return; }
@@ -1262,7 +1284,7 @@
 
       var g = gradeOne(S, a.s, b.s);
       var grade = toneScore(g.won) + toneScore(g.hyeong) + toneScore(g.i) + toneScore(g.jeong);
-      var goodN = [g.won, g.hyeong, g.i, g.jeong].filter(function (n) { return toneOf(n) === "good"; }).length;
+      var goodN = [g.won, g.hyeong, g.i, g.jeong].filter(function (x) { return toneOf(x) === "good"; }).length;
 
       var elA = elemOfSyllable(n[0].charAt(0));
       var elB = elemOfSyllable(n[0].charAt(1));
@@ -1270,11 +1292,14 @@
       if (want[elA]) { cov += 2; } else if (want[strokeEl(a.s)]) { cov += 1; }
       if (want[elB]) { cov += 2; } else if (want[strokeEl(b.s)]) { cov += 1; }
 
+      var afterShare = sharesOf(weightsWith(ch, elA, elB, a.s, b.s), 12);
+
       rows.push({
         hangul: n[0], roman: n[1], hanja: n[2],
         a: a, b: b, elA: elA, elB: elB,
         g: g, grade: grade, goodN: goodN, cov: cov,
-        pop: Math.max(0, 4 - Math.floor(NAMES.indexOf(n) / 50)),
+        spread: spreadOf(afterShare),
+        pop: Math.max(0, 4 - Math.floor(ni / 50)),
         jitter: hash(n[0] + "|" + S + "|" + targets.map(function (t) { return t.el; }).join(""))
       });
     });
@@ -1290,6 +1315,7 @@
         return r.grade >= min && !used[r.hangul];
       });
       pool.sort(function (x, y) {
+        if (x.spread !== y.spread) { return x.spread - y.spread; }
         if (y.cov !== x.cov) { return y.cov - x.cov; }
         if (y.grade !== x.grade) { return y.grade - x.grade; }
         var mx = MOOD_HINT[state.mood] || {};
@@ -1457,7 +1483,7 @@
   function rebuildCands() {
     var ch = buildChart($("dob").value);
     var S = SURNAMES[state.surname].s;
-    state.cands = generate(S, ch.targets);
+    state.cands = generate(ch, S, ch.targets);
     state.pick = -1;
     renderChart(ch);
     renderCands(ch);
@@ -1585,14 +1611,8 @@
     var before = {};
     ORDER.forEach(function (k) { before[k] = ch.share[k]; });
 
-    var aw = { wood: ch.w.wood, fire: ch.w.fire, earth: ch.w.earth, metal: ch.w.metal, water: ch.w.water };
-    aw[elemOfSyllable(c.hangul.charAt(0))] += 1.2;
-    aw[strokeEl(c.a.s)] += 0.8;
-    aw[elemOfSyllable(c.hangul.charAt(1))] += 1.2;
-    aw[strokeEl(c.b.s)] += 0.8;
-    var totalAfter = 12;
-    var after = {};
-    ORDER.forEach(function (k) { after[k] = aw[k] / totalAfter * 100; });
+    var aw = weightsWith(ch, elemOfSyllable(c.hangul.charAt(0)), elemOfSyllable(c.hangul.charAt(1)), c.a.s, c.b.s);
+    var after = sharesOf(aw, 12);
 
     var cmp = $("cmp");
     cmp.innerHTML = "";
@@ -1631,9 +1651,14 @@
       if (addedKeys.indexOf(k) < 0) { addedKeys.push(k); }
     });
 
+    var maxVal = Math.max.apply(null, ORDER.map(function (k) { return before[k]; }));
+    var tops = ORDER.filter(function (k) { return Math.abs(before[k] - maxVal) < 0.6; });
+    var topPhrase = tops.length > 1
+      ? tops.map(function (k) { return ELEM[k].en; }).join(" and ") + " share the top at " + Math.round(maxVal) + "%"
+      : ELEM[tops[0]].en + " runs strongest at " + Math.round(maxVal) + "%";
+
     var s1 = "You were born a " + ELEM[ch.dayEl].en + " day — " + ELEM[ch.dayEl].day + ". "
-      + ELEM[topBefore].en + " runs strongest at " + Math.round(before[topBefore]) + "%, while "
-      + ELEM[thin].en + " sits thinnest at " + Math.round(before[thin]) + "%. ";
+      + topPhrase + ", while " + ELEM[thin].en + " sits thinnest at " + Math.round(before[thin]) + "%. ";
 
     var gained = Math.round(after[thin]) - Math.round(before[thin]);
     var clauses = addedKeys.map(function (k) {
@@ -1679,9 +1704,17 @@
 
       var head = el("div", "arc-stage");
       head.appendChild(el("span", null, st.label + " · " + st.range.replace(" · ", " ")));
-      var chip = el("span", "arc-el", ELEM[elKey].han + " " + ELEM[elKey].en);
-      chip.style.background = ELEM[elKey].c;
-      head.appendChild(chip);
+      var chipBox = el("span", "arc-els");
+      var seenEls = [];
+      st.nums.forEach(function (n) {
+        var k = strokeEl(n);
+        if (seenEls.indexOf(k) >= 0) { return; }
+        seenEls.push(k);
+        var chip = el("span", "arc-el", ELEM[k].han + " " + ELEM[k].en);
+        chip.style.background = ELEM[k].c;
+        chipBox.appendChild(chip);
+      });
+      head.appendChild(chipBox);
       card.appendChild(head);
 
       var line = el("p", "arc-num");
@@ -1698,13 +1731,14 @@
 
       if (st.nums.length > 1) {
         var second = NUMS[normNum(st.nums[1])] || NUMS[1];
-        card.appendChild(el("p", "arc-note", "Relationships read as " + st.nums[1] + " " + second[0] + " — " + second[1].toLowerCase() + "."));
+        var secEl = strokeEl(st.nums[1]);
+        card.appendChild(el("p", "arc-note", "Relationships read as " + st.nums[1] + " " + second[0]
+          + " in " + ELEM[secEl].en + " — " + second[1].toLowerCase() + "."));
       }
       arcs.appendChild(card);
     });
 
-    var kws = $("arc-kws");
-    kws.innerHTML = "";
+    var kws = $("arc-kws");    kws.innerHTML = "";
     var first = (NUMS[normNum(g.won)] || NUMS[1])[1];
     var second = (NUMS[normNum(g.hyeong)] || NUMS[1])[1];
     var third = (NUMS[normNum(g.jeong)] || NUMS[1])[1];
@@ -1888,8 +1922,8 @@
     generate: function (si, iso, mood) {
       var ch = buildChart(iso);
       if (mood) { state.mood = mood; }
-      var list = generate(SURNAMES[si].s, ch.targets);
-      return { surname: SURNAMES[si].ko, targets: ch.targets, count: list.length, names: list.map(function (r) { return r.hangul; }) };
+      var list = generate(ch, SURNAMES[si].s, ch.targets);
+      return { surname: SURNAMES[si].ko, targets: ch.targets, count: list.length, names: list.map(function (r) { return r.hangul; }), spread: list.map(function (r) { return Math.round(r.spread * 10) / 10; }) };
     },
     errors: ERRORS,
     state: state
