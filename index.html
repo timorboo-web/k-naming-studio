@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C84B31'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23F7F4EE' font-family='serif'%3E%E5%90%8D%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --hangi:#F7F4EE;
@@ -72,6 +72,25 @@
     background:var(--card);border:1px solid var(--line);
     font-weight:700;color:var(--ink);font-size:11px;text-decoration:none;
   }
+
+  /* ---------- language switch ---------- */
+  .langbar{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+    background:var(--card-soft);border:1px solid var(--line-soft);
+    padding:3px;border-radius:11px;margin:4px 0 0;
+  }
+  .lang{
+    appearance:none;border:0;background:transparent;cursor:pointer;font-family:inherit;
+    padding:7px 2px;border-radius:8px;line-height:1.2;white-space:nowrap;
+    font-size:11.5px;font-weight:700;color:var(--muted);
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .lang[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(30,30,36,.07);}
+  .lang:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;}
+
+  html[lang="ja"] body{font-family:"Noto Sans JP","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  html[lang="ja"] .mrow.is-day .mlab::after{content:"本人";}
+  html[lang="es"] .mrow.is-day .mlab::after{content:"tú";}
 
   /* ---------- hero ---------- */
   .hero{text-align:center;padding:12px 4px 14px;}
@@ -462,25 +481,31 @@
     <a class="handle-pill" href="https://www.instagram.com/k.naming.studio/" target="_blank" rel="noopener">@k.naming.studio</a>
   </div>
 
+  <div class="langbar" id="langbar" role="group" aria-label="Language" data-i18n-aria="langAria">
+    <button class="lang" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+    <button class="lang" type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+    <button class="lang" type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+  </div>
+
   <header class="hero">
-    <h1>Your Korean name,<br /><span class="hl">written for your energy</span></h1>
+    <h1 data-i18n="h1">Your Korean name,<br /><span class="hl">written for your energy</span></h1>
     <div class="formula">
-      <p><b>Saju &amp; Five Elements</b> = your natural energy map.</p>
-      <p><b>Your Korean name</b><span class="arrow">=</span>the keyword that tunes it.</p>
+      <p data-i18n="formula1"><b>Saju &amp; Five Elements</b> = your natural energy map.</p>
+      <p data-i18n="formula2"><b>Your Korean name</b><span class="arrow">=</span>the keyword that tunes it.</p>
     </div>
-    <p class="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — and show you what the name does to that balance.</p>
+    <p class="lede" data-i18n="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — and show you what the name does to that balance.</p>
     <ul class="free-row">
-      <li>100% free</li>
-      <li>No sign-up</li>
-      <li>No email</li>
+      <li data-i18n="pillFree">100% free</li>
+      <li data-i18n="pillNoSignup">No sign-up</li>
+      <li data-i18n="pillNoEmail">No email</li>
     </ul>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Name tracks">
-    <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" type="button">
+  <div class="tabs" role="tablist" aria-label="Name tracks" data-i18n-aria="tabsAria">
+    <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" type="button" data-i18n="tab1">
       <span class="num">1</span>Saju + surname
     </button>
-    <button class="tab" id="tab-pure" role="tab" aria-selected="false" aria-controls="panel-pure" type="button">
+    <button class="tab" id="tab-pure" role="tab" aria-selected="false" aria-controls="panel-pure" type="button" data-i18n="tab2">
       <span class="num">2</span>50 pure Korean words
     </button>
   </div>
@@ -490,36 +515,36 @@
     <div class="step">
       <span class="step-no" aria-hidden="true">1</span>
       <div>
-        <h2>Pick your surname</h2>
-        <p>Bar = share of Korea's population (통계청 2015) · hanja + classical stroke count</p>
+        <h2 data-i18n="step1Title">Pick your surname</h2>
+        <p data-i18n="step1Sub">Bar = share of Korea's population (통계청 2015) · hanja + classical stroke count</p>
       </div>
     </div>
-    <div class="surname-list" id="surname-bars" role="group" aria-label="Korean surnames, top 20 by share of population"></div>
-    <p class="note">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans. The stroke count beside each hanja is the <b>원획</b> number a naming studio uses, not the number in a pocket dictionary.</p>
+    <div class="surname-list" id="surname-bars" role="group" aria-label="Korean surnames, top 20 by share of population" data-i18n-aria="ariaSurnames"></div>
+    <p class="note" data-i18n="surnameNote">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans. The stroke count beside each hanja is the <b>원획</b> number a naming studio uses, not the number in a pocket dictionary.</p>
 
     <div class="step block-start">
       <span class="step-no" aria-hidden="true">2</span>
       <div>
-        <h2>Your birthday</h2>
-        <p>The day you were born carries its own element — the starting point of a saju reading</p>
+        <h2 data-i18n="step2Title">Your birthday</h2>
+        <p data-i18n="step2Sub">The day you were born carries its own element — the starting point of a saju reading</p>
       </div>
     </div>
-    <label class="field" for="dob">Birth date</label>
+    <label class="field" for="dob" data-i18n="dobLabel">Birth date</label>
     <input type="date" id="dob" value="2003-08-21" min="1930-01-01" max="2026-12-31" />
     <p class="pill-line" id="pill-day"></p>
     <p class="pill-line" id="pill-season"></p>
 
-    <div class="map" id="energy-map" role="img" aria-label="Your five element balance"></div>
+    <div class="map" id="energy-map" role="img" aria-label="Your five element balance" data-i18n-aria="ariaMap"></div>
     <div class="need" id="need-box"></div>
 
     <div class="step block-start">
       <span class="step-no" aria-hidden="true">3</span>
       <div>
-        <h2>Five names for your chart</h2>
-        <p>Each one fills the thin elements and passes the classical stroke test</p>
+        <h2 data-i18n="step3Title">Five names for your chart</h2>
+        <p data-i18n="step3Sub">Each one fills the thin elements and passes the classical stroke test</p>
       </div>
     </div>
-    <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference"></div>
+    <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference" data-i18n-aria="ariaMoods"></div>
     <div class="cands" id="cands"></div>
     <p class="note" id="cand-note">Pick one to see what it does to your balance — and how it reads across a lifetime.</p>
   </section>
@@ -529,20 +554,20 @@
     <div class="step">
       <span class="step-no" aria-hidden="true">2</span>
       <div>
-        <h2>50 pure Korean words</h2>
-        <p>Real words used as names, in popularity order (출생신고 2008–2019)</p>
+        <h2 data-i18n="pureTitle">50 pure Korean words</h2>
+        <p data-i18n="pureSub">Real words used as names, in popularity order (출생신고 2008–2019)</p>
       </div>
     </div>
-    <div class="chips" id="pure-chips" role="group" aria-label="Filter pure Korean words"></div>
-    <div class="grid-50" id="pure-grid" role="group" aria-label="Pure Korean word names"></div>
-    <p class="note">A number is the word's rank in registered births. No number means the word sits outside the registered top list and stays <b>rare</b> — often the most interesting pick.</p>
+    <div class="chips" id="pure-chips" role="group" aria-label="Filter pure Korean words" data-i18n-aria="ariaPureFilter"></div>
+    <div class="grid-50" id="pure-grid" role="group" aria-label="Pure Korean word names" data-i18n-aria="pureAria"></div>
+    <p class="note" data-i18n="pureNote">A number is the word's rank in registered births. No number means the word sits outside the registered top list and stays <b>rare</b> — often the most interesting pick.</p>
   </section>
 
   <!-- ============ RESULT ============ -->
   <section class="card result hidden" id="result" aria-live="polite">
     <div class="result-head">
       <p class="eyebrow" id="res-source">Saju track</p>
-      <span class="badge-free">FREE</span>
+      <span class="badge-free" data-i18n="freeBadge">FREE</span>
     </div>
 
     <div class="stage" id="stage" data-font="noto">
@@ -555,80 +580,244 @@
     </div>
 
     <div class="font-block">
-      <div class="rowlabel"><span>Typeface</span><em>5 free Korean fonts</em></div>
-      <div class="pills" id="font-pills" role="group" aria-label="Korean font preview"></div>
+      <div class="rowlabel"><span data-i18n="fontRow">Typeface</span><em data-i18n="fontRowEm">5 free Korean fonts</em></div>
+      <div class="pills" id="font-pills" role="group" aria-label="Korean font preview" data-i18n-aria="ariaFonts"></div>
     </div>
 
     <div class="result-actions">
-      <button class="btn btn-primary" id="btn-copy" type="button">Copy my name</button>
-      <button class="linkbtn" id="btn-again" type="button">Another</button>
+      <button class="btn btn-primary" id="btn-copy" type="button" data-i18n="btnCopy">Copy my name</button>
+      <button class="linkbtn" id="btn-again" type="button" data-i18n="btnAnother">Another</button>
     </div>
 
     <!-- Before → After -->
     <div class="shift hidden" id="shift">
-      <p class="eyebrow">Before → After</p>
+      <p class="eyebrow" data-i18n="shiftEye">Before → After</p>
       <h3 class="shift-title" id="shift-title">How this name shifts your life's energy</h3>
-      <div class="cmp" id="cmp" role="img" aria-label="Element balance before and after the name"></div>
+      <div class="cmp" id="cmp" role="img" aria-label="Element balance before and after the name" data-i18n-aria="ariaCmp"></div>
       <div class="legend">
-        <span><i style="background:#CFC7B6"></i>Before — born</span>
-        <span><i style="background:var(--terra)"></i>After — with the name</span>
+        <span><i style="background:#CFC7B6"></i><span data-i18n="legendBefore">Before — born</span></span>
+        <span><i style="background:var(--terra)"></i><span data-i18n="legendAfter">After — with the name</span></span>
       </div>
-      <p class="legendnote">Before is the five positions you were born with. After is the same chart plus the two syllables of the name, so every share is read against a slightly wider whole.</p>
+      <p class="legendnote" data-i18n="legendNote">Before is the five positions you were born with. After is the same chart plus the two syllables of the name, so every share is read against a slightly wider whole.</p>
       <p class="shift-read" id="shift-read"></p>
-      <p class="balanceline"><span>Thinnest element</span><b id="bal-num">–</b></p>
+      <p class="balanceline"><span data-i18n="thinLabel">Thinnest element</span><b id="bal-num">–</b></p>
     </div>
 
     <!-- Lifetime arc -->
     <div class="arcwrap hidden" id="arcwrap">
-      <p class="eyebrow">Your lifetime saju arc with this name</p>
-      <h3 id="arc-title">Read year by year</h3>
+      <p class="eyebrow" data-i18n="arcEye">Your lifetime saju arc with this name</p>
+      <h3 id="arc-title" data-i18n="arcH3">Read year by year</h3>
       <div class="kws" id="arc-kws"></div>
       <div class="arcs" id="arcs"></div>
-      <p class="arc-note">원격 · 형격 · 이격 · 정격 are the four classical stroke counts. Each one is read on the 1–81 수리 scale, then coloured by the element of its last digit.</p>
+      <p class="arc-note" data-i18n="arcNote">원격 · 형격 · 이격 · 정격 are the four classical stroke counts. Each one is read on the 1–81 수리 scale, then coloured by the element of its last digit.</p>
     </div>
   </section>
 
   <!-- ============ SHARE ============ -->
   <section class="card share">
-    <p class="kicker">Did it feel right?</p>
-    <h2>Take a screenshot and tell the world<br />what Korea named you.</h2>
-    <a class="btn btn-primary" href="https://www.instagram.com/k.naming.studio/" target="_blank" rel="noopener">Share on IG story &amp; tag @k.naming.studio 🤍</a>
-    <a class="btn btn-ghost" href="https://ig.me/m/k.naming.studio" target="_blank" rel="noopener">Want a custom IG handle? DM @k.naming.studio</a>
-    <p class="tiny">Every name here is free to keep. Nothing is saved and no email is asked for — the page forgets you when you close it.</p>
+    <p class="kicker" data-i18n="shareKicker">Did it feel right?</p>
+    <h2 data-i18n="shareH2">Take a screenshot and tell the world<br />what Korea named you.</h2>
+    <a class="btn btn-primary" href="https://www.instagram.com/k.naming.studio/" target="_blank" rel="noopener" data-i18n="shareShare">Share on IG story &amp; tag @k.naming.studio 🤍</a>
+    <a class="btn btn-ghost" href="https://ig.me/m/k.naming.studio" target="_blank" rel="noopener" data-i18n="shareDM">Want a custom IG handle? DM @k.naming.studio</a>
+    <p class="tiny" data-i18n="shareTiny">Every name here is free to keep. Nothing is saved and no email is asked for — the page forgets you when you close it.</p>
   </section>
 
   <details class="how">
-    <summary>How these names are checked</summary>
+    <summary data-i18n="howSummary">How these names are checked</summary>
     <ul>
-      <li><b>Surname shares</b> come from the 통계청 2015 population census (the full surname count runs on a 15-year cycle). The top 20 surnames cover about 78% of the country.</li>
-      <li><b>The day pillar</b> is calculated from the Julian day number, so it matches a 만세력 rather than being an estimate. The <b>month branch</b> comes from the sun's real position — the saju month turns at 입춘, 경칩, 청명 and so on, not on the 1st of the month. The saju year turns at 입춘 too, so January and early-February birthdays belong to the previous year.</li>
-      <li><b>No birth time is asked for.</b> A full 사주 uses four pillars including the hour; this page reads five positions — year stem, year branch, month branch, day stem (you) and day branch — with the day stem and the month branch weighted double. It is a light reading, not a professional 상담.</li>
-      <li><b>Strokes are 원획 counts</b> (the 강희자전 basis): 氵 counts 4, 艹 counts 6, 辶 counts 7, 王 counts 5, 阝 counts 7 on the right and 8 on the left. A hanja dictionary app shows the pen-stroke count instead, so a number here can be one or two higher.</li>
-      <li><b>원격 · 형격 · 이격 · 정격</b> are the four classical sums (name only; surname + first; surname + second; everything). Each is graded on the traditional 1–81 수리 table, and a candidate needs at least three of the four on the auspicious side.</li>
-      <li><b>The element of each syllable</b> follows 음령오행 — the sound, not the meaning: ㄱ·ㅋ wood, ㄴ·ㄷ·ㄹ·ㅌ fire, ㅁ·ㅂ·ㅍ water, ㅅ·ㅈ·ㅊ metal, ㅇ·ㅎ earth. That is why the hanja's own image can differ from its element.</li>
-      <li><b>The five fonts</b> are free Google Fonts (OFL). You are previewing a typeface, not downloading a font file — the cover picture you screenshot is yours to post.</li>
-      <li><b>Uniqueness is yours to check.</b> Before you claim a handle, search it in the Instagram and TikTok apps — we never promise an ID will be free.</li>
+      <li data-i18n="how1"><b>Surname shares</b> come from the 통계청 2015 population census (the full surname count runs on a 15-year cycle). The top 20 surnames cover about 78% of the country.</li>
+      <li data-i18n="how2"><b>The day pillar</b> is calculated from the Julian day number, so it matches a 만세력 rather than being an estimate. The <b>month branch</b> comes from the sun's real position — the saju month turns at 입춘, 경칩, 청명 and so on, not on the 1st of the month. The saju year turns at 입춘 too, so January and early-February birthdays belong to the previous year.</li>
+      <li data-i18n="how3"><b>No birth time is asked for.</b> A full 사주 uses four pillars including the hour; this page reads five positions — year stem, year branch, month branch, day stem (you) and day branch — with the day stem and the month branch weighted double. It is a light reading, not a professional 상담.</li>
+      <li data-i18n="how4"><b>Strokes are 원획 counts</b> (the 강희자전 basis): 氵 counts 4, 艹 counts 6, 辶 counts 7, 王 counts 5, 阝 counts 7 on the right and 8 on the left. A hanja dictionary app shows the pen-stroke count instead, so a number here can be one or two higher.</li>
+      <li data-i18n="how5"><b>원격 · 형격 · 이격 · 정격</b> are the four classical sums (name only; surname + first; surname + second; everything). Each is graded on the traditional 1–81 수리 table, and a candidate needs at least three of the four on the auspicious side.</li>
+      <li data-i18n="how6"><b>The element of each syllable</b> follows 음령오행 — the sound, not the meaning: ㄱ·ㅋ wood, ㄴ·ㄷ·ㄹ·ㅌ fire, ㅁ·ㅂ·ㅍ water, ㅅ·ㅈ·ㅊ metal, ㅇ·ㅎ earth. That is why the hanja's own image can differ from its element.</li>
+      <li data-i18n="how7"><b>The five fonts</b> are free Google Fonts (OFL). You are previewing a typeface, not downloading a font file — the cover picture you screenshot is yours to post.</li>
+      <li data-i18n="how8"><b>Uniqueness is yours to check.</b> Before you claim a handle, search it in the Instagram and TikTok apps — we never promise an ID will be free.</li>
     </ul>
   </details>
 
   <p class="colophon">
-    Made in Jeju · <a href="https://www.instagram.com/k.naming.studio/" target="_blank" rel="noopener">@k.naming.studio</a><br />
+    <span data-i18n="madeIn">Made in Jeju ·</span> <a href="https://www.instagram.com/k.naming.studio/" target="_blank" rel="noopener">@k.naming.studio</a><br />
     <a href="https://tikulaunch.com/p/korean-name-studio" target="_blank" rel="noopener"><img src="https://tikulaunch.com/badges/tikulaunch-badge-01.svg" alt="Featured on TikuLaunch" width="210" height="56" style="max-width:100%;height:auto;" /></a>
     <a href="https://toolscase.com/directory" target="_blank" rel="noopener"><img src="https://toolscase.com/badge/featured-on-toolscase.svg" alt="Featured on Toolscase" width="200" height="54" style="max-width:100%;height:auto;" /></a><br />
-    A name is a style and a story, not a guarantee of anything.
+    <span data-i18n="disclaimer">A name is a style and a story, not a guarantee of anything.</span>
   </p>
 
   <noscript>
-    <p class="note">This page needs JavaScript to build names. Please turn it on — nothing else is collected.</p>
+    <p class="note" data-i18n="noJs">This page needs JavaScript to build names. Please turn it on — nothing else is collected.</p>
   </noscript>
 </div>
 
+<script src="i18n.js"></script>
 <script>
 (function () {
   "use strict";
 
   var ERRORS = [];
   window.addEventListener("error", function (e) { ERRORS.push(String(e.message || e)); });
+
+  /* ================= language ================= */
+  var I18N = window.KN_I18N || { ui: {}, en: {}, elem: {}, hanja: {}, nums: {}, pure: {}, months: {} };
+  var LANGS = ["en", "ja", "es"];
+  var LANG = "en";
+  var HEAD_EN = null;
+
+  function dict() {
+    if (LANG === "en") { return I18N.en || {}; }
+    return (I18N.ui && I18N.ui[LANG]) || {};
+  }
+
+  function fill(str, vars) {
+    if (!vars) { return str; }
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars[k] != null ? vars[k] : m;
+    });
+  }
+
+  /* dynamic strings; English falls back to the copy kept in I18N.en */
+  function T(key, vars) {
+    var d = dict();
+    var str = d[key];
+    if (str == null) { str = (I18N.en || {})[key]; }
+    if (str == null) { str = key; }
+    return fill(str, vars);
+  }
+
+  function elemName(k) {
+    if (LANG === "en") { return ELEM[k].en; }
+    var e = I18N.elem[k] && I18N.elem[k][LANG];
+    return (e && e.name) || ELEM[k].en;
+  }
+
+  function elemBit(k, field) {
+    if (LANG === "en") { return ELEM[k][field]; }
+    var e = I18N.elem[k] && I18N.elem[k][LANG];
+    return (e && e[field]) || ELEM[k][field];
+  }
+
+  function hanjaMeaning(ch) {
+    if (LANG !== "en") {
+      var h = I18N.hanja[ch];
+      if (h && h[LANG]) { return h[LANG]; }
+    }
+    return (HANJA[ch] || {}).m || "";
+  }
+
+  function numTitle(n) {
+    var row = NUMS[n] || NUMS[1];
+    if (LANG !== "en") {
+      var x = I18N.nums[n];
+      if (x && x[LANG + "T"]) { return x[LANG + "T"]; }
+    }
+    return row[1];
+  }
+
+  function numBody(n) {
+    var row = NUMS[n] || NUMS[1];
+    if (LANG !== "en") {
+      var x = I18N.nums[n];
+      if (x && x[LANG + "B"]) { return x[LANG + "B"]; }
+    }
+    return row[2];
+  }
+
+  function pureMeaning(i) {
+    var w = PURE[i];
+    if (LANG !== "en") {
+      var x = I18N.pure[w[0]];
+      if (x && x[LANG]) { return x[LANG]; }
+    }
+    return w[2];
+  }
+
+  function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- static text ---------- */
+  function collectStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (n) {
+      if (n.__knEn == null) { n.__knEn = n.innerHTML; }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (n) {
+      if (n.__knEnAria == null) { n.__knEnAria = n.getAttribute("aria-label") || ""; }
+    });
+  }
+
+  function applyStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (n) {
+      var key = n.getAttribute("data-i18n");
+      n.innerHTML = LANG === "en" ? n.__knEn : T(key);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (n) {
+      var key = n.getAttribute("data-i18n-aria");
+      n.setAttribute("aria-label", LANG === "en" ? n.__knEnAria : T(key));
+    });
+  }
+
+  function captureHead() {
+    var m = document.querySelector('meta[name="description"]');
+    var ot = document.querySelector('meta[property="og:title"]');
+    var od = document.querySelector('meta[property="og:description"]');
+    HEAD_EN = {
+      title: document.title,
+      desc: m ? m.getAttribute("content") : "",
+      ogTitle: ot ? ot.getAttribute("content") : "",
+      ogDesc: od ? od.getAttribute("content") : ""
+    };
+  }
+
+  function applyHead() {
+    if (!HEAD_EN) { return; }
+    var m = document.querySelector('meta[name="description"]');
+    var ot = document.querySelector('meta[property="og:title"]');
+    var od = document.querySelector('meta[property="og:description"]');
+    document.title = LANG === "en" ? HEAD_EN.title : T("docTitle");
+    if (m) { m.setAttribute("content", LANG === "en" ? HEAD_EN.desc : T("docDesc")); }
+    if (ot) { ot.setAttribute("content", LANG === "en" ? HEAD_EN.ogTitle : T("ogTitle")); }
+    if (od) { od.setAttribute("content", LANG === "en" ? HEAD_EN.ogDesc : T("ogDesc")); }
+  }
+
+  function detectLang() {
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    var hit = String(location.search + location.hash).match(/lang=(en|ja|es)/i);
+    if (hit) { return hit[1].toLowerCase(); }
+    nav = String(nav).toLowerCase();
+    if (nav.indexOf("ja") === 0) { return "ja"; }
+    if (nav.indexOf("es") === 0) { return "es"; }
+    return "en";
+  }
+
+  function paintLangButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll(".lang"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
+    });
+  }
+
+  function setLang(next) {
+    LANG = LANGS.indexOf(next) >= 0 ? next : "en";
+    document.documentElement.lang = LANG;
+    applyHead();
+    applyStatic();
+    paintLangButtons();
+  }
+
+  /* re-render every generated block in the chosen language, keeping the user's choices */
+  function renderEverything() {
+    if (!$("surname-bars")) { return; }
+    $("surname-bars").innerHTML = "";
+    surnameButtons = [];
+    renderSurnames();
+    syncSurnames();
+    $("mood-chips").innerHTML = "";
+    renderMoods();
+    $("pure-chips").innerHTML = "";
+    renderPureChips();
+    renderWords();
+    $("font-pills").innerHTML = "";
+    fontButtons = [];
+    renderFonts();
+    rebuildCands();
+    renderResult(buildChart($("dob").value));
+  }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
   var SURNAMES = [
@@ -1352,7 +1541,7 @@
       b.type = "button";
       b.className = "srow";
       b.setAttribute("aria-pressed", i === state.surname ? "true" : "false");
-      b.setAttribute("aria-label", s.ko + " " + s.ro + ", " + s.share + "% of Korea, " + s.s + " strokes");
+      b.setAttribute("aria-label", T("surnameAria", { ko: s.ko, ro: s.ro, pct: s.share, n: s.s }));
 
       var top = el("span", "srow-top");
       var name = el("span", "srow-name");
@@ -1367,7 +1556,7 @@
 
       var sub = el("span", "srow-sub");
       sub.appendChild(el("span", null, s.ro));
-      sub.appendChild(el("span", "strokes", s.s + "획"));
+      sub.appendChild(el("span", "strokes", T("strokes", { n: s.s })));
 
       var bar = el("span", "bar");
       var fill = el("span", "bar-fill");
@@ -1399,20 +1588,35 @@
   }
 
   /* ================= render: chart ================= */
+  function pillarName(stem, branch) {
+    return LANG === "en" ? stem.ko + branch.ko : stem.hanja + branch.hanja;
+  }
+
+  function dateLabel(ch) {
+    var d = new Date(ch.y, ch.m - 1, ch.d);
+    if (LANG === "ja") { return ch.y + "年" + ch.m + "月" + ch.d + "日"; }
+    if (LANG === "es") { return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }); }
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+
   function renderChart(ch) {
     var p1 = $("pill-day");
     p1.innerHTML = "";
-    p1.appendChild(el("span", "k",
-      new Date(ch.y, ch.m - 1, ch.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-      + " · " + ch.dayStem.ko + ch.dayBranch.ko + " day"));
-    p1.appendChild(el("span", "tag warm", ELEM[ch.dayEl].en + " · your day"));
+    p1.appendChild(el("span", "k", dateLabel(ch) + T("dayPill", { p: pillarName(ch.dayStem, ch.dayBranch) })));
+    p1.appendChild(el("span", "tag warm", T("dayTag", { el: elemName(ch.dayEl) })));
 
     var p2 = $("pill-season");
     p2.innerHTML = "";
-    var mi = (MONTH_NAMES.indexOf(ch.monthBranch.ko + "월"));
-    p2.appendChild(el("span", "k", (mi >= 0 ? MONTH_NAMES[mi] : ch.monthBranch.ko + "월") + " · " + (mi >= 0 ? MONTH_SEASON[mi] : "season")));
-    p2.appendChild(el("span", "tag", ch.sajuYear + " " + ch.yearStem.ko + ch.yearBranch.ko + " year"));
-    p2.appendChild(el("span", "tag", ELEM[ch.monthBranch.el].en + " season"));
+    var mi = MONTH_NAMES.indexOf(ch.monthBranch.ko + "월");
+    var mName = mi >= 0 ? MONTH_NAMES[mi] : ch.monthBranch.ko + "월";
+    var mSeason = mi >= 0 ? MONTH_SEASON[mi] : "season";
+    if (LANG !== "en") {
+      var table = (I18N.months && I18N.months[LANG]) || [];
+      if (mi >= 0 && table[mi]) { mName = table[mi][0]; mSeason = table[mi][1]; }
+    }
+    p2.appendChild(el("span", "k", mName + " · " + mSeason));
+    p2.appendChild(el("span", "tag", T("yearPill", { y: ch.sajuYear, p: pillarName(ch.yearStem, ch.yearBranch) })));
+    p2.appendChild(el("span", "tag", T("seasonTag", { el: elemName(ch.monthBranch.el) })));
 
     var map = $("energy-map");
     map.innerHTML = "";
@@ -1420,11 +1624,11 @@
       var pct = ch.share[k];
       var row = el("div", "mrow");
       if (k === ch.dayEl) { row.className += " is-day"; }
-      var lab = el("span", "mlab", ELEM[k].en);
+      var lab = el("span", "mlab", elemName(k));
       lab.style.color = ELEM[k].c;
-      var small = el("small", null, "木火土金水".charAt(ORDER.indexOf(k)));
-      lab.appendChild(small);
-      lab.style.color = ELEM[k].c;
+      if (LANG !== "ja") {
+        lab.appendChild(el("small", null, "木火土金水".charAt(ORDER.indexOf(k))));
+      }
 
       var track = el("span", "mtrack");
       var fill = el("span", "mfill");
@@ -1441,37 +1645,41 @@
     var nb = $("need-box");
     nb.innerHTML = "";
     var row = el("div", "needrow");
-    row.appendChild(el("span", "needlab", "Needs support"));
+    row.appendChild(el("span", "needlab", T("needsSupport")));
     ch.targets.forEach(function (t) {
       var chip = el("span", "echip");
       chip.style.background = ELEM[t.el].c;
-      chip.appendChild(document.createTextNode(ELEM[t.el].en));
-      var sm = el("small", null, t.why === "missing" ? "thin" : "feeds you");
+      chip.appendChild(document.createTextNode(elemName(t.el)));
+      var sm = el("small", null, t.why === "missing" ? T("whyThin") : T("whyFeeds"));
       chip.appendChild(sm);
       row.appendChild(chip);
     });
     nb.appendChild(row);
 
-    var parts = [];
+    var parts = "";
     if (ch.deficits.length) {
-      parts.push(ELEM[ch.deficits[0]].en + " sits thinnest at " + Math.round(ch.share[ch.deficits[0]]) + "% — " + ELEM[ch.deficits[0]].lack + ".");
+      parts += T("readingThin", {
+        el: elemName(ch.deficits[0]),
+        pct: Math.round(ch.share[ch.deficits[0]]),
+        lack: elemBit(ch.deficits[0], "lack")
+      });
     }
     if (ch.deficits[1]) {
-      parts.push(ELEM[ch.deficits[1]].en + " is the other quiet thread at " + Math.round(ch.share[ch.deficits[1]]) + "%.");
+      parts += T("readingSecond", { el: elemName(ch.deficits[1]), pct: Math.round(ch.share[ch.deficits[1]]) });
     }
     var spT = null;
     ch.targets.forEach(function (t) { if (t.why === "support") { spT = t; } });
     if (spT) {
-      parts.push(ELEM[spT.el].en + " produces your " + ELEM[ch.dayEl].en + ", so it counts as support even when it is not missing.");
+      parts += T("readingSupport", { el: elemName(spT.el), elem: elemName(ch.dayEl) });
     }
-    nb.appendChild(el("p", null, parts.join(" ")));
+    nb.appendChild(el("p", null, parts));
   }
 
   /* ================= render: candidates ================= */
   function renderMoods() {
     var box = $("mood-chips");
     MOODS.forEach(function (m) {
-      var b = el("button", "chip", m.label);
+      var b = el("button", "chip", T("mood" + capital(m.key)));
       b.type = "button";
       b.setAttribute("aria-pressed", m.key === state.mood ? "true" : "false");
       b.addEventListener("click", function () {
@@ -1509,22 +1717,22 @@
 
       b.appendChild(el("span", "cand-ko", sur.ko + c.hangul));
       var badge = el("span", "cand-badge" + (c.goodN >= 4 ? " top" : ""),
-        c.goodN >= 4 ? "4/4 auspicious" : (c.goodN === 3 ? "3/4 auspicious" : "mixed"));
+        c.goodN >= 4 ? T("badge4") : (c.goodN === 3 ? T("badge3") : T("badgeMixed")));
       b.appendChild(badge);
 
       b.appendChild(el("span", "cand-ro", sur.ro + " " + c.roman));
 
       var hj = el("span", "cand-hj");
       hj.appendChild(document.createTextNode(sur.han + " " + sur.s + "  " + c.hanja.charAt(0) + " " + c.a.s + "  " + c.hanja.charAt(1) + " " + c.b.s));
-      hj.appendChild(el("em", null, "  = " + c.g.jeong + "획 total"));
+      hj.appendChild(el("em", null, T("totalTpl", { n: c.g.jeong })));
       b.appendChild(hj);
 
-      b.appendChild(el("span", "cand-mean", c.a.m + " + " + c.b.m));
+      b.appendChild(el("span", "cand-mean",
+        hanjaMeaning(c.hanja.charAt(0)) + T("meanJoin") + hanjaMeaning(c.hanja.charAt(1))));
 
       var num = el("span", "cand-num");
-      num.appendChild(document.createTextNode("원 " + c.g.won + " · 형 " + c.g.hyeong + " · 이 " + c.g.i + " · 정 "));
-      num.appendChild(el("b", null, String(c.g.jeong)));
-      num.appendChild(document.createTextNode("   " + ELEM[c.elA].en + " + " + ELEM[c.elB].en));
+      num.innerHTML = T("fourTpl", { won: c.g.won, hyeong: c.g.hyeong, ii: c.g.i, jeong: c.g.jeong })
+        + "   " + elemName(c.elA) + " + " + elemName(c.elB);
       b.appendChild(num);
 
       b.addEventListener("click", function () {
@@ -1541,9 +1749,9 @@
 
     var note = $("cand-note");
     if (!state.cands.length) {
-      note.textContent = "No combination passed the stroke test for this date — try another birthday.";
+      note.textContent = T("noCands");
     } else {
-      note.textContent = "Pick one to see what it does to your balance — and how it reads across a lifetime.";
+      note.textContent = T("candNote");
     }
   }
 
@@ -1562,17 +1770,19 @@
       $("res-ko").textContent = w[0];
       $("res-ro").textContent = w[1];
       $("res-han").textContent = "";
-      $("res-meaning").textContent = w[2] + ".";
-      $("res-source").textContent = "Pure Korean · " + (w[4] ? "rank #" + (state.pure.index + 1) : "rare");
+      $("res-meaning").textContent = pureMeaning(state.pure.index) + T("sentenceEnd");
+      $("res-source").textContent = w[4]
+        ? T("srcPureRank", { n: state.pure.index + 1 })
+        : T("srcPureRare");
       $("stamp").textContent = w[0].slice(-1);
       var tags = $("res-tags");
       tags.innerHTML = "";
-      addTag("Pure Korean word");
+      addTag(T("tagPureWord"));
       if (w[4]) {
-        addTag("#" + (state.pure.index + 1) + " in births");
-        addTag(w[4].toLocaleString("en-US") + " births 2008–2019");
+        addTag(T("tagRank", { n: state.pure.index + 1 }));
+        addTag(T("tagBirths", { n: w[4].toLocaleString("en-US") }));
       } else {
-        addTag("Outside the registered list");
+        addTag(T("tagOutside"));
       }
       $("shift").classList.add("hidden");
       $("arcwrap").classList.add("hidden");
@@ -1591,14 +1801,15 @@
     $("res-ro").textContent = roman;
     $("res-han").innerHTML = "";
     $("res-han").appendChild(document.createTextNode(sur.han + " " + sur.s + " · " + c.hanja.charAt(0) + " " + c.a.s + " · " + c.hanja.charAt(1) + " " + c.b.s));
-    $("res-han").appendChild(el("em", null, "   " + c.g.jeong + "획 total"));
-    $("res-meaning").textContent = c.a.m + " + " + c.b.m + ".";
-    $("res-source").textContent = "Saju track · " + sur.ko + " " + sur.share + "% of Korea";
+    $("res-han").appendChild(el("em", null, T("totalTpl", { n: c.g.jeong })));
+    $("res-meaning").textContent = hanjaMeaning(c.hanja.charAt(0)) + T("meanJoin") + hanjaMeaning(c.hanja.charAt(1)) + T("sentenceEnd");
+    $("res-source").textContent = T("srcSaju", { sur: sur.ko, pct: sur.share });
     $("stamp").textContent = c.hangul.slice(-1);
     $("res-tags").innerHTML = "";
-    addTag(ELEM[c.elA].en + " + " + ELEM[c.elB].en, "warm");
+    addTag(elemName(c.elA) + " + " + elemName(c.elB), "warm");
     addTag(c.g.won + " · " + c.g.hyeong + " · " + c.g.i + " · " + c.g.jeong);
-    addTag(c.goodN >= 4 ? "4/4 auspicious" : (c.goodN === 3 ? "3/4 auspicious" : "mixed"), c.goodN >= 4 ? "good" : "half");
+    addTag(c.goodN >= 4 ? T("badge4") : (c.goodN === 3 ? T("badge3") : T("badgeMixed")),
+      c.goodN >= 4 ? "good" : "half");
 
     renderShift(ch, c);
     renderArc(ch, c);
@@ -1608,10 +1819,13 @@
 
   function renderShift(ch, c) {
     var wrap = $("shift");
-    $("shift-title").innerHTML = "";
-    $("shift-title").appendChild(document.createTextNode("How "));
-    $("shift-title").appendChild(el("span", "ko", SURNAMES[state.surname].ko + c.hangul));
-    $("shift-title").appendChild(document.createTextNode(" shifts your life's energy"));
+    var full = SURNAMES[state.surname].ko + c.hangul;
+    var title = $("shift-title");
+    var pieces = T("shiftTitle", { name: "\u0001" }).split("\u0001");
+    title.innerHTML = "";
+    if (pieces[0]) { title.appendChild(document.createTextNode(pieces[0])); }
+    title.appendChild(el("span", "ko", full));
+    if (pieces[1]) { title.appendChild(document.createTextNode(pieces[1])); }
 
     var before = {};
     ORDER.forEach(function (k) { before[k] = ch.share[k]; });
@@ -1623,7 +1837,7 @@
     cmp.innerHTML = "";
     ORDER.forEach(function (k) {
       var row = el("div", "crow");
-      var lab = el("span", "clab", ELEM[k].en);
+      var lab = el("span", "clab", elemName(k));
       lab.style.color = ELEM[k].c;
 
       var bars = el("span", "cbars");
@@ -1659,23 +1873,31 @@
     var maxVal = Math.max.apply(null, ORDER.map(function (k) { return before[k]; }));
     var tops = ORDER.filter(function (k) { return Math.abs(before[k] - maxVal) < 0.6; });
     var topPhrase = tops.length > 1
-      ? tops.map(function (k) { return ELEM[k].en; }).join(" and ") + " share the top at " + Math.round(maxVal) + "%"
-      : ELEM[tops[0]].en + " runs strongest at " + Math.round(maxVal) + "%";
+      ? T("topMany", {
+        els: tops.map(function (k) { return elemName(k); }).join(T("andWord")),
+        n: Math.round(maxVal)
+      })
+      : T("topOne", { el: elemName(tops[0]), n: Math.round(maxVal) });
 
-    var s1 = "You were born a " + ELEM[ch.dayEl].en + " day — " + ELEM[ch.dayEl].day + ". "
-      + topPhrase + ", while " + ELEM[thin].en + " sits thinnest at " + Math.round(before[thin]) + "%. ";
+    var s1 = T("shiftS1", {
+      dayEl: elemName(ch.dayEl),
+      dayLine: elemBit(ch.dayEl, "day"),
+      topPhrase: topPhrase,
+      thin: elemName(thin),
+      thinPct: Math.round(before[thin])
+    });
 
     var gained = Math.round(after[thin]) - Math.round(before[thin]);
     var clauses = addedKeys.map(function (k) {
-      return ELEM[k].en + " brings " + ELEM[k].adds;
+      return T("brings", { el: elemName(k), adds: elemBit(k, "adds") });
     });
     var domBefore = Math.round(before[topBefore]);
     var domAfter = Math.round(after[topBefore]);
-    var s2 = clauses.join(". ") + ". "
-      + ELEM[thin].en + " lifts from " + Math.round(before[thin]) + "% to " + Math.round(after[thin]) + "%"
-      + (gained >= 4 ? ", and the field evens out." : " — the lean is gentler, not gone.");
+    var s2 = clauses.join(T("clauseJoin"))
+      + T("lift", { thin: elemName(thin), a: Math.round(before[thin]), b: Math.round(after[thin]) })
+      + (gained >= 4 ? T("evened") : T("gentler"));
     if (addedKeys.indexOf(topBefore) < 0 && domBefore - domAfter >= 2) {
-      s2 += " " + ELEM[topBefore].en + " gives up a little room (" + domBefore + "% to " + domAfter + "%) so the rest can breathe.";
+      s2 += " " + T("givesRoom", { top: elemName(topBefore), a: domBefore, b: domAfter });
     }
 
     $("shift-read").textContent = s1 + s2;
@@ -1689,9 +1911,9 @@
   function renderArc(ch, c) {
     var g = c.g;
     var stages = [
-      { label: "Early years", range: "1–20 · 원격", nums: [g.won], note: "How you are seen before you have a say in it." },
-      { label: "Prime years", range: "21–60 · 형격 · 이격", nums: [g.hyeong, g.i], note: "Career and love, read side by side." },
-      { label: "Later years", range: "61+ · 정격", nums: [g.jeong], note: "What stays when the noise stops." }
+      { label: T("stage1Label"), range: T("stage1Range"), nums: [g.won] },
+      { label: T("stage2Label"), range: T("stage2Range"), nums: [g.hyeong, g.i] },
+      { label: T("stage3Label"), range: T("stage3Range"), nums: [g.jeong] }
     ];
 
     var arcs = $("arcs");
@@ -1699,7 +1921,6 @@
 
     stages.forEach(function (st, si) {
       var primary = normNum(st.nums[0]);
-      var num = NUMS[primary] || NUMS[1];
       var elKey = strokeEl(st.nums[0]);
       var tone = toneOf(st.nums[0]);
 
@@ -1707,14 +1928,14 @@
       card.style.borderLeftColor = ELEM[elKey].c;
 
       var head = el("div", "arc-stage");
-      head.appendChild(el("span", null, st.label + " · " + st.range.replace(" · ", " ")));
+      head.appendChild(el("span", null, st.label + " · " + st.range));
       var chipBox = el("span", "arc-els");
       var seenEls = [];
       st.nums.forEach(function (n) {
         var k = strokeEl(n);
         if (seenEls.indexOf(k) >= 0) { return; }
         seenEls.push(k);
-        var chip = el("span", "arc-el", ELEM[k].han + " " + ELEM[k].en);
+        var chip = el("span", "arc-el", LANG === "ja" ? elemName(k) : ELEM[k].han + " " + elemName(k));
         chip.style.background = ELEM[k].c;
         chipBox.appendChild(chip);
       });
@@ -1723,34 +1944,36 @@
 
       var line = el("p", "arc-num");
       line.appendChild(document.createTextNode(String(st.nums[0])));
-      var extra = st.nums.length > 1 ? " " + num[0] + " · " + (NUMS[normNum(st.nums[1])] || NUMS[1])[0] : " " + num[0];
+      var extra = st.nums.length > 1
+        ? " " + numTitle(primary) + " · " + numTitle(normNum(st.nums[1]))
+        : " " + numTitle(primary);
       line.appendChild(el("span", null, extra));
       card.appendChild(line);
 
-      card.appendChild(el("p", "arc-title", num[1]));
+      card.appendChild(el("p", "arc-title", numTitle(primary)));
 
-      var body = (tone === "bad" ? "A stretch to handle with care. " : "") + num[2]
-        + " Written in " + ELEM[elKey].en + ", this chapter moves by " + ELEM[elKey].stage + ".";
+      var body = (tone === "bad" ? T("arcBad") : "")
+        + T("arcBodyTpl", { body: numBody(primary), el: elemName(elKey), stage: elemBit(elKey, "stage") });
       card.appendChild(el("p", "arc-body", body));
 
       if (st.nums.length > 1) {
-        var second = NUMS[normNum(st.nums[1])] || NUMS[1];
+        var secTitle = numTitle(normNum(st.nums[1]));
         var secEl = strokeEl(st.nums[1]);
-        card.appendChild(el("p", "arc-note", "Relationships read as " + st.nums[1] + " " + second[0]
-          + " in " + ELEM[secEl].en + " — " + second[1].toLowerCase() + "."));
+        card.appendChild(el("p", "arc-note", T("arcRel", {
+          n: st.nums[1], title: secTitle, el: elemName(secEl), lower: secTitle.toLowerCase()
+        })));
       }
       arcs.appendChild(card);
     });
 
-    var kws = $("arc-kws");    kws.innerHTML = "";
-    var first = (NUMS[normNum(g.won)] || NUMS[1])[1];
-    var second = (NUMS[normNum(g.hyeong)] || NUMS[1])[1];
-    var third = (NUMS[normNum(g.jeong)] || NUMS[1])[1];
-    [first, second, third, ELEM[ch.dayEl].en].forEach(function (t) {
-      kws.appendChild(el("span", null, t));
-    });
+    var kws = $("arc-kws");
+    kws.innerHTML = "";
+    [numTitle(normNum(g.won)), numTitle(normNum(g.hyeong)), numTitle(normNum(g.jeong)), elemName(ch.dayEl)]
+      .forEach(function (t) {
+        kws.appendChild(el("span", null, t));
+      });
 
-    $("arc-title").textContent = SURNAMES[state.surname].ko + c.hangul + ", read across a lifetime";
+    $("arc-title").textContent = T("arcTitleTpl", { name: SURNAMES[state.surname].ko + c.hangul });
     $("arcwrap").classList.remove("hidden");
   }
 
@@ -1760,7 +1983,7 @@
   function renderPureChips() {
     var box = $("pure-chips");
     PURE_CATS.forEach(function (c) {
-      var b = el("button", "chip", c.label);
+      var b = el("button", "chip", T("cat" + capital(c.key)));
       b.type = "button";
       b.setAttribute("aria-pressed", c.key === state.pureCat ? "true" : "false");
       b.addEventListener("click", function () {
@@ -1786,7 +2009,7 @@
       b.type = "button";
       b.className = "word";
       b.setAttribute("aria-pressed", state.pure && state.pure.index === idx ? "true" : "false");
-      b.setAttribute("aria-label", w[0] + ", " + w[1] + ", " + w[2]);
+      b.setAttribute("aria-label", w[0] + ", " + w[1] + ", " + pureMeaning(idx));
 
       if (w[4]) {
         b.appendChild(el("span", "word-rank", "#" + (idx + 1)));
@@ -1796,7 +2019,7 @@
       ko.lang = "ko";
       b.appendChild(ko);
       b.appendChild(el("span", "word-ro", w[1]));
-      b.appendChild(el("span", "word-m", w[2]));
+      b.appendChild(el("span", "word-m", pureMeaning(idx)));
 
       b.addEventListener("click", function () {
         state.pure = { index: idx, births: w[4] };
@@ -1822,7 +2045,7 @@
       b.type = "button";
       b.setAttribute("aria-pressed", i === state.font ? "true" : "false");
       b.appendChild(document.createTextNode(f.label + " "));
-      b.appendChild(el("small", null, f.tag));
+      b.appendChild(el("small", null, T("fontTag" + (i + 1))));
       b.addEventListener("click", function () {
         state.font = i;
         fontButtons.forEach(function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
@@ -1855,8 +2078,8 @@
     var text = $("res-ko").textContent + " (" + $("res-ro").textContent + ")";
     var btn = $("btn-copy");
     var done = function () {
-      btn.textContent = "Copied ✓";
-      window.setTimeout(function () { btn.textContent = "Copy my name"; }, 1600);
+      btn.textContent = T("copyDone");
+      window.setTimeout(function () { btn.textContent = T("btnCopy"); }, 1600);
     };
     var fallback = function () {
       var ta = document.createElement("textarea");
@@ -1866,7 +2089,7 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Press and hold to copy"; }
+      try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = T("copyManual"); }
       document.body.removeChild(ta);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1912,6 +2135,24 @@
     });
 
     $("btn-copy").addEventListener("click", copyName);
+
+    collectStatic();
+    captureHead();
+    Array.prototype.forEach.call(document.querySelectorAll(".lang"), function (b) {
+      b.addEventListener("click", function () {
+        var next = b.getAttribute("data-lang");
+        if (next === LANG) { return; }
+        setLang(next);
+        renderEverything();
+      });
+    });
+    var start = detectLang();
+    if (start !== "en") {
+      setLang(start);
+      renderEverything();
+    } else {
+      setLang("en");
+    }
   }
 
   if (document.readyState === "loading") {
