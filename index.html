@@ -648,7 +648,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -1692,7 +1692,7 @@
     if (spT) {
       parts.push(T("readingSupport", { el: elemS(spT.el), elem: elemName(ch.dayEl) }));
     }
-    nb.appendChild(el("p", null, parts.map(function (x) { return capFirst(x.trim()); }).join(" ")));
+    nb.appendChild(el("p", null, parts.map(function (x) { return capFirst(x.trim()); }).join(T("gap"))));
   }
 
   /* ================= render: candidates ================= */
@@ -1917,7 +1917,7 @@
       + capFirst(T("lift", { thin: elemS(thin), a: Math.round(before[thin]), b: Math.round(after[thin]) }))
       + (gained >= 4 ? T("evened") : T("gentler"));
     if (addedKeys.indexOf(topBefore) < 0 && domBefore - domAfter >= 2) {
-      s2 += " " + capFirst(T("givesRoom", { top: elemS(topBefore), a: domBefore, b: domAfter }));
+      s2 += T("gap") + capFirst(T("givesRoom", { top: elemS(topBefore), a: domBefore, b: domAfter }));
     }
 
     $("shift-read").textContent = capFirst(s1) + s2;
