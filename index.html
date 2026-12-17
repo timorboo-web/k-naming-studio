@@ -648,7 +648,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=5"></script>
 <script>
 (function () {
   "use strict";
@@ -1676,23 +1676,23 @@
     });
     nb.appendChild(row);
 
-    var parts = "";
+    var parts = [];
     if (ch.deficits.length) {
-      parts += T("readingThin", {
+      parts.push(T("readingThin", {
         el: elemS(ch.deficits[0]),
         pct: Math.round(ch.share[ch.deficits[0]]),
         lack: elemBit(ch.deficits[0], "lack")
-      });
+      }));
     }
     if (ch.deficits[1]) {
-      parts += T("readingSecond", { el: elemS(ch.deficits[1]), pct: Math.round(ch.share[ch.deficits[1]]) });
+      parts.push(T("readingSecond", { el: elemS(ch.deficits[1]), pct: Math.round(ch.share[ch.deficits[1]]) }));
     }
     var spT = null;
     ch.targets.forEach(function (t) { if (t.why === "support") { spT = t; } });
     if (spT) {
-      parts += T("readingSupport", { el: elemS(spT.el), elem: elemName(ch.dayEl) });
+      parts.push(T("readingSupport", { el: elemS(spT.el), elem: elemName(ch.dayEl) }));
     }
-    nb.appendChild(el("p", null, capFirst(parts)));
+    nb.appendChild(el("p", null, parts.map(function (x) { return capFirst(x.trim()); }).join(" ")));
   }
 
   /* ================= render: candidates ================= */
