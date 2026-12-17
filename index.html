@@ -1459,7 +1459,11 @@
     if (ch.deficits[1]) {
       parts.push(ELEM[ch.deficits[1]].en + " is the other quiet thread at " + Math.round(ch.share[ch.deficits[1]]) + "%.");
     }
-    parts.push(ELEM[ch.support].en + " produces your " + ELEM[ch.dayEl].en + ", so it counts as support even when it is not missing.");
+    var spT = null;
+    ch.targets.forEach(function (t) { if (t.why === "support") { spT = t; } });
+    if (spT) {
+      parts.push(ELEM[spT.el].en + " produces your " + ELEM[ch.dayEl].en + ", so it counts as support even when it is not missing.");
+    }
     nb.appendChild(el("p", null, parts.join(" ")));
   }
 
