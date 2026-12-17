@@ -648,7 +648,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=3"></script>
+<script src="i18n.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -731,6 +731,9 @@
   }
 
   function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* Spanish writes "el Agua" inside a sentence, so sentence openings are raised here */
+  function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
   /* element name as the subject of a sentence (Spanish needs its article) */
   function elemS(k) {
@@ -1689,7 +1692,7 @@
     if (spT) {
       parts += T("readingSupport", { el: elemS(spT.el), elem: elemName(ch.dayEl) });
     }
-    nb.appendChild(el("p", null, parts));
+    nb.appendChild(el("p", null, capFirst(parts)));
   }
 
   /* ================= render: candidates ================= */
@@ -1906,18 +1909,18 @@
 
     var gained = Math.round(after[thin]) - Math.round(before[thin]);
     var clauses = addedKeys.map(function (k) {
-      return T("brings", { el: elemS(k), adds: elemBit(k, "adds") });
+      return capFirst(T("brings", { el: elemS(k), adds: elemBit(k, "adds") }));
     });
     var domBefore = Math.round(before[topBefore]);
     var domAfter = Math.round(after[topBefore]);
     var s2 = clauses.join(T("clauseJoin"))
-      + T("lift", { thin: elemS(thin), a: Math.round(before[thin]), b: Math.round(after[thin]) })
+      + capFirst(T("lift", { thin: elemS(thin), a: Math.round(before[thin]), b: Math.round(after[thin]) }))
       + (gained >= 4 ? T("evened") : T("gentler"));
     if (addedKeys.indexOf(topBefore) < 0 && domBefore - domAfter >= 2) {
-      s2 += T("givesRoom", { top: elemS(topBefore), a: domBefore, b: domAfter });
+      s2 += " " + capFirst(T("givesRoom", { top: elemS(topBefore), a: domBefore, b: domAfter }));
     }
 
-    $("shift-read").textContent = s1 + s2;
+    $("shift-read").textContent = capFirst(s1) + s2;
 
     $("bal-num").textContent = Math.round(before[thin]) + "% → " + Math.round(after[thin]) + "%"
       + (Math.round(after[thin]) > Math.round(before[thin]) ? "  ↑" : "");
@@ -1970,7 +1973,7 @@
       card.appendChild(el("p", "arc-title", numTitle(primary)));
 
       var body = (tone === "bad" ? T("arcBad") : "")
-        + T("arcBodyTpl", { body: numBody(primary), el: elemName(elKey), stage: elemBit(elKey, "stage") });
+        + capFirst(T("arcBodyTpl", { body: numBody(primary), el: elemName(elKey), stage: elemBit(elKey, "stage") }));
       card.appendChild(el("p", "arc-body", body));
 
       if (st.nums.length > 1) {
