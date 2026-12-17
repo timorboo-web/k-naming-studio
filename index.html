@@ -732,6 +732,13 @@
 
   function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
+  /* element name as the subject of a sentence (Spanish needs its article) */
+  function elemS(k) {
+    if (LANG !== "es") { return elemName(k); }
+    var e = I18N.elem[k] && I18N.elem[k].es;
+    return (e && e.def) || elemName(k);
+  }
+
   /* ---------- static text ---------- */
   function collectStatic() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (n) {
@@ -803,6 +810,8 @@
   /* re-render every generated block in the chosen language, keeping the user's choices */
   function renderEverything() {
     if (!$("surname-bars")) { return; }
+    var keepPick = state.pick;
+    var keepTrack = state.track;
     $("surname-bars").innerHTML = "";
     surnameButtons = [];
     renderSurnames();
@@ -816,7 +825,15 @@
     fontButtons = [];
     renderFonts();
     rebuildCands();
-    renderResult(buildChart($("dob").value));
+    if (keepPick >= 0 && state.cands[keepPick]) {
+      state.pick = keepPick;
+      var ch = buildChart($("dob").value);
+      renderCands(ch);
+      renderResult(ch);
+    }
+    if (keepTrack === "pure" && state.pure) {
+      renderResult(buildChart($("dob").value));
+    }
   }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
@@ -1614,7 +1631,7 @@
       var table = (I18N.months && I18N.months[LANG]) || [];
       if (mi >= 0 && table[mi]) { mName = table[mi][0]; mSeason = table[mi][1]; }
     }
-    p2.appendChild(el("span", "k", mName + " · " + mSeason));
+    p2.appendChild(el("span", "k", mName + (LANG === "ja" ? "・" : " · ") + mSeason));
     p2.appendChild(el("span", "tag", T("yearPill", { y: ch.sajuYear, p: pillarName(ch.yearStem, ch.yearBranch) })));
     p2.appendChild(el("span", "tag", T("seasonTag", { el: elemName(ch.monthBranch.el) })));
 
@@ -1659,18 +1676,18 @@
     var parts = "";
     if (ch.deficits.length) {
       parts += T("readingThin", {
-        el: elemName(ch.deficits[0]),
+        el: elemS(ch.deficits[0]),
         pct: Math.round(ch.share[ch.deficits[0]]),
         lack: elemBit(ch.deficits[0], "lack")
       });
     }
     if (ch.deficits[1]) {
-      parts += T("readingSecond", { el: elemName(ch.deficits[1]), pct: Math.round(ch.share[ch.deficits[1]]) });
+      parts += T("readingSecond", { el: elemS(ch.deficits[1]), pct: Math.round(ch.share[ch.deficits[1]]) });
     }
     var spT = null;
     ch.targets.forEach(function (t) { if (t.why === "support") { spT = t; } });
     if (spT) {
-      parts += T("readingSupport", { el: elemName(spT.el), elem: elemName(ch.dayEl) });
+      parts += T("readingSupport", { el: elemS(spT.el), elem: elemName(ch.dayEl) });
     }
     nb.appendChild(el("p", null, parts));
   }
@@ -1732,7 +1749,7 @@
 
       var num = el("span", "cand-num");
       num.innerHTML = T("fourTpl", { won: c.g.won, hyeong: c.g.hyeong, ii: c.g.i, jeong: c.g.jeong })
-        + "   " + elemName(c.elA) + " + " + elemName(c.elB);
+        + " · " + elemName(c.elA) + T("plusJoin") + elemName(c.elB);
       b.appendChild(num);
 
       b.addEventListener("click", function () {
@@ -1806,7 +1823,7 @@
     $("res-source").textContent = T("srcSaju", { sur: sur.ko, pct: sur.share });
     $("stamp").textContent = c.hangul.slice(-1);
     $("res-tags").innerHTML = "";
-    addTag(elemName(c.elA) + " + " + elemName(c.elB), "warm");
+    addTag(elemName(c.elA) + T("plusJoin") + elemName(c.elB), "warm");
     addTag(c.g.won + " · " + c.g.hyeong + " · " + c.g.i + " · " + c.g.jeong);
     addTag(c.goodN >= 4 ? T("badge4") : (c.goodN === 3 ? T("badge3") : T("badgeMixed")),
       c.goodN >= 4 ? "good" : "half");
@@ -1874,30 +1891,30 @@
     var tops = ORDER.filter(function (k) { return Math.abs(before[k] - maxVal) < 0.6; });
     var topPhrase = tops.length > 1
       ? T("topMany", {
-        els: tops.map(function (k) { return elemName(k); }).join(T("andWord")),
+        els: tops.map(function (k) { return elemS(k); }).join(T("andWord")),
         n: Math.round(maxVal)
       })
-      : T("topOne", { el: elemName(tops[0]), n: Math.round(maxVal) });
+      : T("topOne", { el: elemS(tops[0]), n: Math.round(maxVal) });
 
     var s1 = T("shiftS1", {
       dayEl: elemName(ch.dayEl),
       dayLine: elemBit(ch.dayEl, "day"),
       topPhrase: topPhrase,
-      thin: elemName(thin),
+      thin: elemS(thin),
       thinPct: Math.round(before[thin])
     });
 
     var gained = Math.round(after[thin]) - Math.round(before[thin]);
     var clauses = addedKeys.map(function (k) {
-      return T("brings", { el: elemName(k), adds: elemBit(k, "adds") });
+      return T("brings", { el: elemS(k), adds: elemBit(k, "adds") });
     });
     var domBefore = Math.round(before[topBefore]);
     var domAfter = Math.round(after[topBefore]);
     var s2 = clauses.join(T("clauseJoin"))
-      + T("lift", { thin: elemName(thin), a: Math.round(before[thin]), b: Math.round(after[thin]) })
+      + T("lift", { thin: elemS(thin), a: Math.round(before[thin]), b: Math.round(after[thin]) })
       + (gained >= 4 ? T("evened") : T("gentler"));
     if (addedKeys.indexOf(topBefore) < 0 && domBefore - domAfter >= 2) {
-      s2 += " " + T("givesRoom", { top: elemName(topBefore), a: domBefore, b: domAfter });
+      s2 += T("givesRoom", { top: elemS(topBefore), a: domBefore, b: domAfter });
     }
 
     $("shift-read").textContent = s1 + s2;
