@@ -362,7 +362,22 @@ window.KN_I18N = {
     noCands: 'No combination passed the stroke test for this date — try another birthday.',
     btnCopy: 'Copy my name',
     candNote: 'Pick one to see what it does to your balance — and how it reads across a lifetime.',
-    andWord: ' and '
+    andWord: ' and ',
+    gap: ' ',
+    moodAny: 'Any feel',
+    moodGentle: 'Gentle',
+    moodBright: 'Bright',
+    moodStrong: 'Strong',
+    catAll: 'All 50',
+    catNature: 'Nature',
+    catLight: 'Light & joy',
+    catWarm: 'Warmth',
+    catEveryday: 'Everyday words',
+    fontTag1: 'clean modern',
+    fontTag2: 'myeongjo',
+    fontTag3: 'retro signboard',
+    fontTag4: 'handwritten',
+    fontTag5: 'bold graphic'
   },
 
   /* element names and the phrases built from them */
