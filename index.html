@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Korean Name Studio · 100% Free Native-Checked Korean Name</title>
-<meta name="description" content="Get a free Korean name in seconds. Pick a surname by its real share of Korea's population, or start from 50 pure Korean words — then preview it in 5 free Korean fonts. No sign-up, 100% free." />
+<title>Korean Name Studio · Your saju, tuned by your Korean name</title>
+<meta name="description" content="Saju and the Five Elements are your natural energy map; your Korean name is the keyword that tunes it. Read your birth chart, then get five names built from real hanja and classical stroke counts. 100% free." />
 <meta name="theme-color" content="#F7F4EE" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Your Korean name · 100% free · k.naming.studio" />
-<meta property="og:description" content="Native-checked Korean names built from real naming data: surname ratios, a birthday reading, and 50 pure Korean words — previewed in 5 Korean fonts." />
+<meta property="og:title" content="Your Korean name, tuned to your saju · k.naming.studio" />
+<meta property="og:description" content="Your birthday holds a map of Wood, Fire, Earth, Metal and Water. This page reads it, builds five Korean names from real hanja and classical stroke counts, and shows how the name you pick shifts your energy for life. 100% free." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C84B31'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23F7F4EE' font-family='serif'%3E%E5%90%8D%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +27,11 @@
     --terra-soft:#F8E7E1;
     --celadon:#7A93AC;
     --celadon-soft:#E8EEF3;
+    --el-wood:#4A8C5F;
+    --el-fire:#C4553A;
+    --el-earth:#B08447;
+    --el-metal:#7E8C99;
+    --el-water:#3F7396;
     --radius:16px;
     --shadow:0 1px 2px rgba(30,30,36,.04), 0 10px 26px -20px rgba(30,30,36,.4);
   }
@@ -69,17 +74,27 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{text-align:center;padding:12px 4px 18px;}
+  .hero{text-align:center;padding:12px 4px 14px;}
   .hero h1{
-    margin:0 0 10px;font-size:27px;line-height:1.22;font-weight:800;letter-spacing:-0.025em;
+    margin:0 0 10px;font-size:26px;line-height:1.24;font-weight:800;letter-spacing:-0.025em;
   }
   .hero h1 .hl{color:var(--terra);}
   .hero .lede{
-    margin:0 auto;max-width:340px;font-size:13px;line-height:1.6;color:var(--muted);
+    margin:10px auto 0;max-width:344px;font-size:12.5px;line-height:1.62;color:var(--muted);
   }
+  .formula{
+    margin:0 auto;max-width:352px;text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 13px;box-shadow:var(--shadow);
+    font-size:12px;line-height:1.66;color:#3F3B35;
+  }
+  .formula p{margin:0;}
+  .formula p + p{margin-top:5px;}
+  .formula b{color:var(--ink);font-weight:800;}
+  .formula .arrow{color:var(--terra);font-weight:800;padding:0 3px;}
   .free-row{
     display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
-    margin:14px 0 0;padding:0;list-style:none;
+    margin:12px 0 0;padding:0;list-style:none;
   }
   .free-row li{
     font-size:11px;font-weight:700;color:var(--celadon);
@@ -92,7 +107,7 @@
   .tabs{
     display:grid;grid-template-columns:1fr 1fr;gap:5px;
     background:var(--card-soft);border:1px solid var(--line-soft);
-    padding:4px;border-radius:13px;margin:0 0 14px;
+    padding:4px;border-radius:13px;margin:14px 0 14px;
   }
   .tab{
     appearance:none;border:0;background:transparent;cursor:pointer;
@@ -125,7 +140,7 @@
   /* ---------- surname list ---------- */
   .surname-list{
     display:flex;flex-direction:column;gap:6px;
-    max-height:296px;overflow-y:auto;overscroll-behavior:contain;
+    max-height:300px;overflow-y:auto;overscroll-behavior:contain;
     padding:2px;margin:0 -2px;
   }
   .srow{
@@ -134,15 +149,19 @@
     padding:8px 10px 9px;font-family:inherit;color:var(--ink);
     transition:border-color .15s ease,background .15s ease;
   }
-  .srow-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;}
-  .srow-name{font-size:13px;font-weight:700;}
-  .srow-name b{font-size:14px;margin-right:4px;}
-  .srow-pct{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .srow-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px;}
+  .srow-name{font-size:13px;font-weight:700;display:flex;align-items:baseline;gap:5px;}
+  .srow-name b{font-size:14px;}
+  .srow-han{font-family:"Gowun Batang",serif;font-size:12px;color:#8B8578;}
+  .srow-pct{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .srow-sub{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#8B8578;margin-bottom:6px;}
+  .srow-sub .strokes{font-weight:800;color:var(--celadon);letter-spacing:.01em;}
   .bar{display:block;height:6px;border-radius:999px;background:#EFE8DA;overflow:hidden;}
   .bar-fill{display:block;height:100%;border-radius:999px;background:var(--celadon);transition:width .2s ease;}
   .srow[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);}
   .srow[aria-pressed="true"] .bar-fill{background:var(--terra);}
   .srow[aria-pressed="true"] .srow-pct{color:var(--terra);}
+  .srow[aria-pressed="true"] .srow-sub .strokes{color:var(--terra);}
 
   .note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted);}
   .note b{color:var(--ink);}
@@ -155,7 +174,8 @@
     background:var(--card-soft);color:var(--ink);font-size:14px;font-weight:600;
   }
   input[type="date"]:focus-visible,.chip:focus-visible,.srow:focus-visible,.word:focus-visible,
-  .pick:focus-visible,.tab:focus-visible,.btn:focus-visible,.pill:focus-visible,.linkbtn:focus-visible{
+  .pick:focus-visible,.tab:focus-visible,.btn:focus-visible,.pill:focus-visible,.linkbtn:focus-visible,
+  .cand:focus-visible{
     outline:2px solid var(--celadon);outline-offset:2px;
   }
   .pill-line{
@@ -167,6 +187,30 @@
     background:var(--celadon-soft);color:#4C6683;border-radius:999px;padding:2px 8px;
     font-weight:700;font-size:10.5px;
   }
+  .pill-line .tag.warm{background:var(--terra-soft);color:#9A4530;}
+
+  /* ---------- energy map ---------- */
+  .map{display:flex;flex-direction:column;gap:7px;margin-top:13px;}
+  .mrow{display:grid;grid-template-columns:58px 1fr 44px;align-items:center;gap:8px;}
+  .mlab{font-size:11px;font-weight:800;letter-spacing:.01em;}
+  .mlab small{font-weight:700;font-size:9px;color:#8B8578;margin-left:3px;}
+  .mrow.is-day .mlab::after{
+    content:"you";display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;
+    background:var(--terra-soft);color:var(--terra);font-size:8.5px;font-weight:800;vertical-align:1px;
+  }
+  .mtrack{height:9px;border-radius:999px;background:#F0E9DB;overflow:hidden;}
+  .mfill{display:block;height:100%;border-radius:999px;transition:width .3s ease;}
+  .mnum{font-size:10.5px;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
+
+  .need{margin-top:13px;padding:11px 12px;border-radius:12px;background:#FBF3EC;border:1px solid #F1E0D1;}
+  .needrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .needlab{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra-deep);}
+  .echip{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;font-weight:800;color:#fff;border-radius:999px;padding:3px 9px;line-height:1.3;
+  }
+  .echip small{font-weight:600;opacity:.85;font-size:9.5px;}
+  .need p{margin:7px 0 0;font-size:11px;line-height:1.55;color:#6E5B4C;}
 
   /* ---------- chips ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:6px;}
@@ -193,17 +237,40 @@
   .btn-ghost:hover{background:#F3EDE1;}
   .btn-block{margin-top:14px;}
 
-  /* ---------- two picks ---------- */
+  /* ---------- five candidates ---------- */
+  .cands{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .cand{
+    appearance:none;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+    display:grid;grid-template-columns:1fr auto;gap:0 8px;
+    background:var(--card-soft);border:1.5px solid var(--line-soft);border-radius:13px;
+    padding:11px 12px;transition:all .15s ease;
+  }
+  .cand-ko{font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.25;}
+  .cand-ko small{font-size:11px;font-weight:700;color:#8B8578;margin-left:4px;letter-spacing:0;}
+  .cand-badge{
+    align-self:start;font-size:9px;font-weight:800;letter-spacing:.04em;
+    color:#4C6683;background:#EDF2F7;border-radius:999px;padding:3px 7px;white-space:nowrap;
+  }
+  .cand-badge.top{color:#fff;background:var(--celadon);}
+  .cand-ro{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px;}
+  .cand-hj{grid-column:1 / -1;font-family:"Gowun Batang",serif;font-size:12px;color:#4B4740;margin-top:5px;line-height:1.45;}
+  .cand-hj em{font-style:normal;color:#8B8578;font-size:10.5px;font-family:"Noto Sans KR",sans-serif;}
+  .cand-mean{grid-column:1 / -1;font-size:11px;line-height:1.45;color:#4B4740;margin-top:2px;}
+  .cand-num{
+    grid-column:1 / -1;margin-top:5px;font-size:9.5px;line-height:1.5;color:#8B8578;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  }
+  .cand-num b{color:var(--terra);font-weight:800;}
+  .cand[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);}
+
+  /* ---------- two picks (pure track reuse) ---------- */
   .two-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
   .pick{
     appearance:none;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink);
     padding:12px 8px;border-radius:13px;background:var(--card-soft);
     border:1.5px solid var(--line-soft);transition:all .15s ease;
   }
-  .pick-tag{
-    display:block;font-size:9.5px;font-weight:800;letter-spacing:.02em;
-    color:var(--muted);margin-bottom:5px;
-  }
+  .pick-tag{display:block;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--muted);margin-bottom:5px;}
   .pick-ko{display:block;font-size:21px;font-weight:800;letter-spacing:.01em;line-height:1.25;}
   .pick-ro{display:block;font-size:11px;color:var(--muted);margin-top:1px;}
   .pick-m{display:block;font-size:10.5px;line-height:1.4;color:#4B4740;margin-top:5px;}
@@ -225,17 +292,16 @@
   .word-ko{display:block;font-size:14.5px;font-weight:800;line-height:1.3;}
   .word-ro{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;}
   .word-m{display:block;font-size:10px;line-height:1.35;color:#4B4740;margin-top:3px;}
-  .word-rank{
-    position:absolute;top:7px;right:8px;font-size:9px;font-weight:800;
-    color:var(--celadon);
-  }
+  .word-rank{position:absolute;top:7px;right:8px;font-size:9px;font-weight:800;color:var(--celadon);}
   .word[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);}
   .word[aria-pressed="true"] .word-rank{color:var(--terra);}
 
   /* ---------- result ---------- */
   .result{padding:14px 14px 16px;scroll-margin-top:12px;}
   .result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
-  .result-head .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .eyebrow{
+    margin:0;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  }
   .badge-free{
     font-size:10px;font-weight:800;color:#fff;background:var(--celadon);
     padding:3px 8px;border-radius:999px;letter-spacing:.04em;
@@ -262,15 +328,18 @@
     font-family:"Noto Sans KR",sans-serif;font-size:clamp(27px,8.4vw,36px);
   }
   .stage-ro{
-    margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);
-    letter-spacing:.02em;text-transform:uppercase;
+    margin:6px 0 0;font-size:12px;font-weight:700;color:var(--muted);
+    letter-spacing:.02em;text-transform:uppercase;word-break:break-word;
   }
-  .stage-meaning{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#3F3B35;}
+  .stage-han{
+    margin:7px 0 0;font-family:"Gowun Batang",serif;font-size:13px;color:#4B4740;line-height:1.5;
+  }
+  .stage-han em{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:10.5px;color:#8B8578;}
+  .stage-meaning{margin:7px 0 0;font-size:12px;line-height:1.5;color:#3F3B35;}
   .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:11px;}
-  .tags span{
-    font-size:10px;font-weight:700;color:#4C6683;background:#EDF2F7;
-    border-radius:999px;padding:3px 8px;
-  }
+  .tags span{font-size:9.5px;font-weight:700;color:#4C6683;background:#EDF2F7;border-radius:999px;padding:3px 8px;}
+  .tags span.good{color:#2F6A47;background:#E6F1E9;}
+  .tags span.half{color:#8A6A2C;background:#F7EFDC;}
   .tags span.warm{color:#9A4530;background:var(--terra-soft);}
 
   /* font preview states */
@@ -281,11 +350,11 @@
   .stage[data-font="black"] .stage-ko{font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,8.2vw,35px);letter-spacing:-0.01em;font-weight:400;}
 
   .font-block{margin-top:14px;}
-  .font-block .rowlabel{
+  .rowlabel{
     display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;
-    font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+    font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
   }
-  .font-block .rowlabel em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--celadon);}
+  .rowlabel em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--celadon);}
   .pills{display:flex;flex-wrap:wrap;gap:5px;}
   .pill{
     appearance:none;cursor:pointer;font-family:inherit;
@@ -305,14 +374,49 @@
   }
   .linkbtn:hover{color:var(--ink);border-color:#CFC4AE;}
 
+  /* ---------- before → after ---------- */
+  .shift{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);}
+  .shift-title{margin:3px 0 0;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
+  .shift-title .ko{font-weight:800;}
+  .cmp{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+  .crow{display:grid;grid-template-columns:46px 1fr 62px;align-items:center;gap:9px;}
+  .clab{font-size:10.5px;font-weight:800;}
+  .cbars{display:flex;flex-direction:column;gap:2px;}
+  .cb{height:5px;border-radius:999px;background:#F0E9DB;overflow:hidden;}
+  .cb i{display:block;height:100%;border-radius:999px;}
+  .cb.before i{background:#CFC7B6;}
+  .cnum{font-size:9.5px;font-weight:700;color:#8B8578;text-align:right;font-variant-numeric:tabular-nums;}
+  .cnum em{font-style:normal;color:var(--terra);font-weight:800;}
+  .legend{display:flex;gap:10px;margin-top:8px;font-size:9.5px;color:#8B8578;}
+  .legend i{display:inline-block;width:14px;height:4px;border-radius:999px;vertical-align:middle;margin-right:3px;}
+  .legendnote{margin:5px 0 0;font-size:9.5px;line-height:1.5;color:#8B8578;}
+  .shift-read{margin:11px 0 0;font-size:12px;line-height:1.62;color:#3F3B35;}
+  .balanceline{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--card-soft);
+    font-size:10.5px;font-weight:700;color:var(--muted);
+  }
+  .balanceline b{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .balanceline em{font-style:normal;color:var(--terra);font-weight:800;}
+
+  /* ---------- lifetime arc ---------- */
+  .arcwrap{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);}
+  .arcwrap h3{margin:3px 0 0;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
+  .kws{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+  .kws span{font-size:9.5px;font-weight:700;color:#4C6683;background:#EDF2F7;border-radius:999px;padding:3px 8px;}
+  .arcs{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+  .arc{background:var(--card-soft);border:1px solid var(--line-soft);border-radius:13px;padding:11px 12px;border-left:3px solid var(--celadon);}
+  .arc-stage{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 3px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .arc-el{font-size:8.5px;font-weight:800;letter-spacing:.04em;color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap;}
+  .arc-num{display:flex;align-items:baseline;gap:6px;margin:0;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .arc-num span{font-size:10.5px;font-weight:700;color:#8B8578;letter-spacing:0;}
+  .arc-title{margin:2px 0 5px;font-size:11.5px;font-weight:800;color:var(--terra-deep);}
+  .arc-body{margin:0;font-size:11.5px;line-height:1.6;color:#3F3B35;}
+  .arc-note{margin:6px 0 0;font-size:9.5px;color:#8B8578;}
+
   /* ---------- share ---------- */
-  .share{
-    background:var(--card);text-align:center;
-    border:1px solid var(--line);
-  }
-  .share .kicker{
-    margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--celadon);
-  }
+  .share{background:var(--card);text-align:center;border:1px solid var(--line);}
+  .share .kicker{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--celadon);}
   .share h2{margin:0 0 10px;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
   .share .btn{display:block;text-align:center;text-wrap:balance;}
   .share .btn + .btn{margin-top:8px;}
@@ -330,8 +434,8 @@
   details.how summary::-webkit-details-marker{display:none;}
   details.how summary::after{content:"+";color:var(--terra);font-weight:800;}
   details.how[open] summary::after{content:"–";}
-  details.how ul{margin:9px 0 0;padding:0 0 0 15px;font-size:11px;line-height:1.6;color:var(--muted);}
-  details.how li + li{margin-top:4px;}
+  details.how ul{margin:9px 0 0;padding:0 0 0 15px;font-size:11px;line-height:1.62;color:var(--muted);}
+  details.how li + li{margin-top:5px;}
   details.how b{color:#3F3B35;font-weight:700;}
 
   .colophon{text-align:center;font-size:10.5px;line-height:1.6;color:#8B8578;padding:2px 6px 8px;}
@@ -341,6 +445,8 @@
     .two-picks{grid-template-columns:1fr;}
     .grid-50{grid-template-columns:1fr;}
     body{padding-left:12px;padding-right:12px;}
+    .mrow{grid-template-columns:50px 1fr 38px;gap:6px;}
+    .crow{grid-template-columns:42px 1fr 56px;gap:6px;}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
@@ -356,8 +462,12 @@
   </div>
 
   <header class="hero">
-    <h1>Your Korean name,<br /><span class="hl">100% free</span></h1>
-    <p class="lede">Native-checked names built from real Korean naming data. Pick a surname by its share of the population, or start from 50 pure Korean words — then see it set in five Korean fonts.</p>
+    <h1>Your Korean name,<br /><span class="hl">written for your energy</span></h1>
+    <div class="formula">
+      <p><b>Saju &amp; Five Elements</b> = your natural energy map.</p>
+      <p><b>Your Korean name</b><span class="arrow">=</span>the keyword that tunes it.</p>
+    </div>
+    <p class="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — and show you what the name does to that balance.</p>
     <ul class="free-row">
       <li>100% free</li>
       <li>No sign-up</li>
@@ -367,7 +477,7 @@
 
   <div class="tabs" role="tablist" aria-label="Name tracks">
     <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" type="button">
-      <span class="num">1</span>Surname + birthday
+      <span class="num">1</span>Saju + surname
     </button>
     <button class="tab" id="tab-pure" role="tab" aria-selected="false" aria-controls="panel-pure" type="button">
       <span class="num">2</span>50 pure Korean words
@@ -380,34 +490,37 @@
       <span class="step-no" aria-hidden="true">1</span>
       <div>
         <h2>Pick your surname</h2>
-        <p>Bar length = share of Korea's population (통계청 2015 census)</p>
+        <p>Bar = share of Korea's population (통계청 2015) · hanja + classical stroke count</p>
       </div>
     </div>
     <div class="surname-list" id="surname-bars" role="group" aria-label="Korean surnames, top 20 by share of population"></div>
-    <p class="note">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans — that is why it is the safest surname to try on.</p>
+    <p class="note">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans. The stroke count beside each hanja is the <b>원획</b> number a naming studio uses, not the number in a pocket dictionary.</p>
 
     <div class="step block-start">
       <span class="step-no" aria-hidden="true">2</span>
       <div>
         <h2>Your birthday</h2>
-        <p>We read the year's element — a light vibe, not a full 사주 consult</p>
+        <p>The day you were born carries its own element — the starting point of a saju reading</p>
       </div>
     </div>
     <label class="field" for="dob">Birth date</label>
     <input type="date" id="dob" value="2003-08-21" min="1930-01-01" max="2026-12-31" />
-    <p class="pill-line" id="year-pillar"></p>
+    <p class="pill-line" id="pill-day"></p>
+    <p class="pill-line" id="pill-season"></p>
+
+    <div class="map" id="energy-map" role="img" aria-label="Your five element balance"></div>
+    <div class="need" id="need-box"></div>
 
     <div class="step block-start">
       <span class="step-no" aria-hidden="true">3</span>
       <div>
-        <h2>Pick a style</h2>
-        <p>Each style gives you two names to choose between</p>
+        <h2>Five names for your chart</h2>
+        <p>Each one fills the thin elements and passes the classical stroke test</p>
       </div>
     </div>
-    <div class="chips" id="style-chips" role="group" aria-label="Name style"></div>
-
-    <button class="btn btn-primary btn-block" id="btn-saju" type="button">Show my 2 names</button>
-    <div class="two-picks" id="two-picks"></div>
+    <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference"></div>
+    <div class="cands" id="cands"></div>
+    <p class="note" id="cand-note">Pick one to see what it does to your balance — and how it reads across a lifetime.</p>
   </section>
 
   <!-- ============ TRACK 2 ============ -->
@@ -425,9 +538,9 @@
   </section>
 
   <!-- ============ RESULT ============ -->
-  <section class="card result" id="result" aria-live="polite">
+  <section class="card result hidden" id="result" aria-live="polite">
     <div class="result-head">
-      <span class="eyebrow" id="res-source">Saju track</span>
+      <p class="eyebrow" id="res-source">Saju track</p>
       <span class="badge-free">FREE</span>
     </div>
 
@@ -435,7 +548,8 @@
       <span class="stamp" id="stamp" aria-hidden="true">준</span>
       <p class="stage-ko" id="res-ko">김서준</p>
       <p class="stage-ro" id="res-ro">Kim Seojun</p>
-      <p class="stage-meaning" id="res-meaning">Bright and friendly — a decade-long favourite in Seoul.</p>
+      <p class="stage-han" id="res-han"></p>
+      <p class="stage-meaning" id="res-meaning"></p>
       <div class="tags" id="res-tags"></div>
     </div>
 
@@ -447,6 +561,29 @@
     <div class="result-actions">
       <button class="btn btn-primary" id="btn-copy" type="button">Copy my name</button>
       <button class="linkbtn" id="btn-again" type="button">Another</button>
+    </div>
+
+    <!-- Before → After -->
+    <div class="shift hidden" id="shift">
+      <p class="eyebrow">Before → After</p>
+      <h3 class="shift-title" id="shift-title">How this name shifts your life's energy</h3>
+      <div class="cmp" id="cmp" role="img" aria-label="Element balance before and after the name"></div>
+      <div class="legend">
+        <span><i style="background:#CFC7B6"></i>Before — born</span>
+        <span><i style="background:var(--terra)"></i>After — with the name</span>
+      </div>
+      <p class="legendnote">Before is the five positions you were born with. After is the same chart plus the two syllables of the name, so every share is read against a slightly wider whole.</p>
+      <p class="shift-read" id="shift-read"></p>
+      <p class="balanceline"><span>Balance <em>(evenness of the five)</em></span><b id="bal-num">–</b></p>
+    </div>
+
+    <!-- Lifetime arc -->
+    <div class="arcwrap hidden" id="arcwrap">
+      <p class="eyebrow">Your lifetime saju arc with this name</p>
+      <h3 id="arc-title">Read year by year</h3>
+      <div class="kws" id="arc-kws"></div>
+      <div class="arcs" id="arcs"></div>
+      <p class="arc-note">원격 · 형격 · 이격 · 정격 are the four classical stroke counts. Each one is read on the 1–81 수리 scale, then coloured by the element of its last digit.</p>
     </div>
   </section>
 
@@ -462,9 +599,12 @@
   <details class="how">
     <summary>How these names are checked</summary>
     <ul>
-      <li><b>Surname shares</b> come from the 통계청 2015 population census (the full surname count runs on a 15-year cycle). The top 20 surnames cover about 78% of the country, so any of them reads as genuinely Korean.</li>
-      <li><b>The birthday step</b> reads the year's 천간·지지 — the year pillar a 사주 reader would start from — and picks names whose element tags round that reading out. It is a light, playful reading, not a professional 상담, and the Korean saju year turns at 입춘 (around 4 February), so January–early-February birthdays belong to the previous year.</li>
-      <li><b>Pure Korean words</b> are ranked by registered births (대법원 출생신고 2008–2019). Words without a number simply fall outside that list, which makes them rarer.</li>
+      <li><b>Surname shares</b> come from the 통계청 2015 population census (the full surname count runs on a 15-year cycle). The top 20 surnames cover about 78% of the country.</li>
+      <li><b>The day pillar</b> is calculated from the Julian day number, so it matches a 만세력 rather than being an estimate. The <b>month branch</b> comes from the sun's real position — the saju month turns at 입춘, 경칩, 청명 and so on, not on the 1st of the month. The saju year turns at 입춘 too, so January and early-February birthdays belong to the previous year.</li>
+      <li><b>No birth time is asked for.</b> A full 사주 uses four pillars including the hour; this page reads five positions — year stem, year branch, month branch, day stem (you) and day branch — with the day stem and the month branch weighted double. It is a light reading, not a professional 상담.</li>
+      <li><b>Strokes are 원획 counts</b> (the 강희자전 basis): 氵 counts 4, 艹 counts 6, 辶 counts 7, 王 counts 5, 阝 counts 7 on the right and 8 on the left. A hanja dictionary app shows the pen-stroke count instead, so a number here can be one or two higher.</li>
+      <li><b>원격 · 형격 · 이격 · 정격</b> are the four classical sums (name only; surname + first; surname + second; everything). Each is graded on the traditional 1–81 수리 table, and a candidate needs at least three of the four on the auspicious side.</li>
+      <li><b>The element of each syllable</b> follows 음령오행 — the sound, not the meaning: ㄱ·ㅋ wood, ㄴ·ㄷ·ㄹ·ㅌ fire, ㅁ·ㅂ·ㅍ water, ㅅ·ㅈ·ㅊ metal, ㅇ·ㅎ earth. That is why the hanja's own image can differ from its element.</li>
       <li><b>The five fonts</b> are free Google Fonts (OFL). You are previewing a typeface, not downloading a font file — the cover picture you screenshot is yours to post.</li>
       <li><b>Uniqueness is yours to check.</b> Before you claim a handle, search it in the Instagram and TikTok apps — we never promise an ID will be free.</li>
     </ul>
@@ -473,7 +613,7 @@
   <p class="colophon">
     Made in Jeju · <a href="https://www.instagram.com/k.naming.studio/" target="_blank" rel="noopener">@k.naming.studio</a><br />
     <a href="https://tikulaunch.com/p/korean-name-studio" target="_blank" rel="noopener"><img src="https://tikulaunch.com/badges/tikulaunch-badge-01.svg" alt="Featured on TikuLaunch" width="210" height="56" style="max-width:100%;height:auto;" /></a><br />
-    Names are a style match, not a guarantee of anything.
+    A name is a style and a story, not a guarantee of anything.
   </p>
 
   <noscript>
@@ -485,72 +625,303 @@
 (function () {
   "use strict";
 
-  /* ---------------- data: surnames (통계청 2015 인구주택총조사) ---------------- */
+  var ERRORS = [];
+  window.addEventListener("error", function (e) { ERRORS.push(String(e.message || e)); });
+
+  /* ================= data: surnames (통계청 2015) + 원획 ================= */
   var SURNAMES = [
-    { ko: "김", ro: "Kim",  share: 21.5 },
-    { ko: "이", ro: "Lee",  share: 14.7 },
-    { ko: "박", ro: "Park", share: 8.4 },
-    { ko: "최", ro: "Choi", share: 4.7 },
-    { ko: "정", ro: "Jung", share: 4.3 },
-    { ko: "강", ro: "Kang", share: 2.4 },
-    { ko: "조", ro: "Cho",  share: 2.1 },
-    { ko: "윤", ro: "Yoon", share: 2.1 },
-    { ko: "장", ro: "Jang", share: 2.0 },
-    { ko: "임", ro: "Lim",  share: 1.7 },
-    { ko: "한", ro: "Han",  share: 1.6 },
-    { ko: "오", ro: "Oh",   share: 1.5 },
-    { ko: "서", ro: "Seo",  share: 1.5 },
-    { ko: "신", ro: "Shin", share: 1.5 },
-    { ko: "권", ro: "Kwon", share: 1.4 },
-    { ko: "황", ro: "Hwang", share: 1.4 },
-    { ko: "안", ro: "Ahn",  share: 1.4 },
-    { ko: "송", ro: "Song", share: 1.4 },
-    { ko: "전", ro: "Jeon", share: 1.3 },
-    { ko: "홍", ro: "Hong", share: 1.1 }
+    { ko: "김", ro: "Kim",  share: 21.5, han: "金", s: 8 },
+    { ko: "이", ro: "Lee",  share: 14.7, han: "李", s: 7 },
+    { ko: "박", ro: "Park", share: 8.4,  han: "朴", s: 6 },
+    { ko: "최", ro: "Choi", share: 4.7,  han: "崔", s: 11 },
+    { ko: "정", ro: "Jung", share: 4.3,  han: "鄭", s: 19 },
+    { ko: "강", ro: "Kang", share: 2.4,  han: "姜", s: 9 },
+    { ko: "조", ro: "Cho",  share: 2.1,  han: "趙", s: 14 },
+    { ko: "윤", ro: "Yoon", share: 2.1,  han: "尹", s: 4 },
+    { ko: "장", ro: "Jang", share: 2.0,  han: "張", s: 11 },
+    { ko: "임", ro: "Lim",  share: 1.7,  han: "林", s: 8 },
+    { ko: "한", ro: "Han",  share: 1.6,  han: "韓", s: 17 },
+    { ko: "오", ro: "Oh",   share: 1.5,  han: "吳", s: 7 },
+    { ko: "서", ro: "Seo",  share: 1.5,  han: "徐", s: 10 },
+    { ko: "신", ro: "Shin", share: 1.5,  han: "申", s: 5 },
+    { ko: "권", ro: "Kwon", share: 1.4,  han: "權", s: 22 },
+    { ko: "황", ro: "Hwang",share: 1.4,  han: "黃", s: 12 },
+    { ko: "안", ro: "Ahn",  share: 1.4,  han: "安", s: 6 },
+    { ko: "송", ro: "Song", share: 1.4,  han: "宋", s: 7 },
+    { ko: "전", ro: "Jeon", share: 1.3,  han: "全", s: 6 },
+    { ko: "홍", ro: "Hong", share: 1.1,  han: "洪", s: 10 }
   ];
 
-  /* ---------------- data: given names for track 1 ---------------- */
-  var GIVEN = [
-    { ko: "서준", ro: "Seojun",   el: ["wood", "fire"],  m: "Bright and friendly — a decade-long favourite.", s: ["trendy"] },
-    { ko: "지우", ro: "Jiwoo",    el: ["wood", "water"], m: "Gentle and easy; works for anyone.", s: ["trendy", "minimal"] },
-    { ko: "하윤", ro: "Hayoon",   el: ["water", "wood"], m: "Soft grace, very Seoul.", s: ["trendy"] },
-    { ko: "도현", ro: "Dohyun",   el: ["earth", "metal"],m: "Calm and quietly capable.", s: ["trendy", "minimal"] },
-    { ko: "시우", ro: "Siwoo",    el: ["metal", "water"],m: "Crisp and modern in the mouth.", s: ["trendy"] },
-    { ko: "서연", ro: "Seoyeon",  el: ["wood", "earth"], m: "Timeless — still everywhere in Seoul.", s: ["trendy", "classic"] },
-    { ko: "지안", ro: "Jian",     el: ["earth", "wood"], m: "Steady, quiet, minimal.", s: ["trendy", "minimal"] },
-    { ko: "수아", ro: "Sua",      el: ["water", "wood"], m: "Clear and unhurried.", s: ["trendy", "minimal"] },
-    { ko: "예준", ro: "Yejun",    el: ["fire", "wood"],  m: "Warm, bright, outgoing.", s: ["trendy"] },
-    { ko: "유나", ro: "Yuna",     el: ["water", "earth"],m: "Soft, simple, everywhere.", s: ["trendy"] },
-    { ko: "민준", ro: "Minjun",   el: ["water", "wood"], m: "The boy name that ruled the 2010s.", s: ["trendy"] },
-    { ko: "하준", ro: "Hajun",    el: ["water", "metal"],m: "Cool-headed and friendly.", s: ["trendy"] },
-    { ko: "아린", ro: "Arin",     el: ["water", "wood"], m: "Pretty and clear.", s: ["trendy", "minimal"] },
-    { ko: "지혜", ro: "Jihye",    el: ["water", "fire"], m: "Wisdom with a warm heart.", s: ["classic"] },
-    { ko: "성민", ro: "Seongmin", el: ["metal", "water"],m: "Sincere and dependable.", s: ["classic"] },
-    { ko: "은정", ro: "Eunjeong", el: ["earth", "water"],m: "Kind, with quiet elegance.", s: ["classic"] },
-    { ko: "태영", ro: "Taeyoung", el: ["fire", "earth"], m: "Open-hearted and steady.", s: ["classic"] },
-    { ko: "수진", ro: "Sujin",    el: ["water", "metal"],m: "Clear and composed.", s: ["classic"] },
-    { ko: "준호", ro: "Junho",    el: ["wood", "fire"],  m: "Warm and approachable.", s: ["classic"] },
-    { ko: "상현", ro: "Sanghyeon",el: ["metal", "earth"],m: "Grounded and thoughtful.", s: ["classic"] },
-    { ko: "혜원", ro: "Hyewon",   el: ["water", "wood"], m: "Graceful and calm.", s: ["classic"] },
-    { ko: "정민", ro: "Jeongmin", el: ["fire", "water"], m: "Balanced and clear-eyed.", s: ["classic"] },
-    { ko: "미경", ro: "Migyeong", el: ["water", "fire"], m: "Bright and gentle.", s: ["classic"] },
-    { ko: "하린", ro: "Harin",    el: ["water", "wood"], m: "Airy and artistic.", s: ["minimal"] },
-    { ko: "시안", ro: "Sian",     el: ["metal", "water"],m: "Sleek and calm — made for a handle.", s: ["minimal"] },
-    { ko: "로아", ro: "Roa",      el: ["wood", "fire"],  m: "Short, warm, contemporary.", s: ["minimal"] },
-    { ko: "유안", ro: "Yuan",     el: ["water", "earth"],m: "Gentle and well-balanced.", s: ["minimal"] },
-    { ko: "온유", ro: "Onyu",     el: ["earth", "water"],m: "Soft and poetic.", s: ["minimal"] },
-    { ko: "지오", ro: "Jio",      el: ["earth", "fire"], m: "Small, solid, modern.", s: ["minimal"] },
-    { ko: "서우", ro: "Seou",     el: ["wood", "metal"], m: "Clean and gender-neutral.", s: ["minimal"] },
-    { ko: "다인", ro: "Dain",     el: ["earth", "water"],m: "Kind and even-tempered.", s: ["minimal"] }
+  /* ================= data: hanja (원획) ================= */
+  var HANJA = {
+    "佳": { s: 8,  m: "beautiful and auspicious" },
+    "俊": { s: 9,  m: "outstanding among many" },
+    "敏": { s: 11, m: "quick-witted" },
+    "度": { s: 9,  m: "good measure and judgment" },
+    "允": { s: 4,  m: "sincere and true to a promise" },
+    "睿": { s: 14, m: "far-seeing wisdom" },
+    "時": { s: 10, m: "the right moment" },
+    "祐": { s: 10, m: "blessed and protected" },
+    "周": { s: 8,  m: "all around, complete" },
+    "元": { s: 4,  m: "the source, the first" },
+    "河": { s: 9,  m: "great river" },
+    "智": { s: 12, m: "wisdom" },
+    "浩": { s: 11, m: "water stretching to the horizon" },
+    "宇": { s: 6,  m: "the whole world" },
+    "建": { s: 9,  m: "to build and establish" },
+    "賢": { s: 15, m: "worthy and wise" },
+    "珍": { s: 10, m: "precious" },
+    "訓": { s: 10, m: "teaching that stays" },
+    "有": { s: 6,  m: "to hold, to have" },
+    "宣": { s: 9,  m: "to make known" },
+    "進": { s: 15, m: "to keep advancing" },
+    "恩": { s: 10, m: "grace" },
+    "才": { s: 3,  m: "talent" },
+    "赫": { s: 14, m: "radiant" },
+    "泰": { s: 10, m: "great and calm" },
+    "成": { s: 6,  m: "to bring something to completion" },
+    "貞": { s: 9,  m: "steadfast and pure" },
+    "承": { s: 8,  m: "to uphold and inherit" },
+    "東": { s: 8,  m: "east, where the light comes from" },
+    "景": { s: 12, m: "a bright prospect" },
+    "秀": { s: 7,  m: "distinguished, fine" },
+    "奎": { s: 9,  m: "the scholar's star" },
+    "相": { s: 9,  m: "to look after, to help" },
+    "旭": { s: 6,  m: "rising sun" },
+    "永": { s: 5,  m: "eternal" },
+    "光": { s: 6,  m: "light" },
+    "煥": { s: 13, m: "glowing, radiant" },
+    "惠": { s: 12, m: "kindness" },
+    "英": { s: 11, m: "blossom, brave" },
+    "柔": { s: 9,  m: "soft and yielding" },
+    "剛": { s: 10, m: "firm" },
+    "基": { s: 11, m: "foundation" },
+    "南": { s: 9,  m: "south, warmth" },
+    "大": { s: 3,  m: "great" },
+    "明": { s: 8,  m: "clear and bright" },
+    "文": { s: 4,  m: "letters and culture" },
+    "凡": { s: 3,  m: "ordinary, humble" },
+    "石": { s: 5,  m: "stone, firm" },
+    "龍": { s: 16, m: "dragon" },
+    "世": { s: 5,  m: "the world, a generation" },
+    "熙": { s: 13, m: "bright and prospering" },
+    "江": { s: 7,  m: "river" },
+    "茂": { s: 11, m: "lush, thriving" },
+    "白": { s: 5,  m: "pure white" },
+    "奉": { s: 8,  m: "to revere" },
+    "錫": { s: 16, m: "fortune bestowed" },
+    "雲": { s: 12, m: "cloud" },
+    "厚": { s: 9,  m: "deep and generous" },
+    "珠": { s: 11, m: "pearl" },
+    "然": { s: 12, m: "natural, as it is" },
+    "雅": { s: 12, m: "elegant" },
+    "多": { s: 10, m: "abundant" },
+    "旻": { s: 8,  m: "the wide autumn sky" },
+    "素": { s: 10, m: "plain silk, unadorned" },
+    "律": { s: 9,  m: "rhythm and discipline" },
+    "采": { s: 7,  m: "to gather, to choose" },
+    "安": { s: 6,  m: "peace" },
+    "彬": { s: 11, m: "refined and cultured" },
+    "雨": { s: 8,  m: "rain" },
+    "情": { s: 12, m: "warm feeling" },
+    "美": { s: 9,  m: "beauty" },
+    "仁": { s: 4,  m: "benevolence" },
+    "娜": { s: 10, m: "graceful" },
+    "瑞": { s: 14, m: "an auspicious sign" },
+    "燦": { s: 17, m: "brilliant light" },
+    "昌": { s: 8,  m: "flourishing" },
+    "高": { s: 10, m: "lofty" },
+    "來": { s: 8,  m: "what is coming" },
+    "普": { s: 12, m: "wide and open to all" },
+    "宗": { s: 8,  m: "the root of a family" }
+  };
+
+  /* ================= data: given names (real, with hanja) ================= */
+  var NAMES = [
+    ["서준", "Seojun", "瑞俊"], ["민준", "Minjun", "敏俊"], ["도윤", "Doyun", "度允"],
+    ["예준", "Yejun", "睿俊"], ["시우", "Siwoo", "時祐"], ["주원", "Juwon", "周元"],
+    ["하준", "Hajun", "河俊"], ["지호", "Jiho", "智浩"], ["준우", "Junwoo", "俊宇"],
+    ["준서", "Junseo", "俊瑞"], ["건우", "Gunwoo", "建宇"], ["현우", "Hyunwoo", "賢宇"],
+    ["우진", "Woojin", "宇珍"], ["지훈", "Jihoon", "智訓"], ["유준", "Yujun", "有俊"],
+    ["선우", "Sunwoo", "宣宇"], ["서진", "Seojin", "瑞進"], ["은우", "Eunwoo", "恩宇"],
+    ["민재", "Minjae", "敏才"], ["현준", "Hyunjun", "賢俊"], ["준혁", "Junhyuk", "俊赫"],
+    ["태윤", "Taeyun", "泰允"], ["성민", "Sungmin", "成敏"], ["정우", "Jungwoo", "貞宇"],
+    ["승우", "Seungwoo", "承宇"], ["재원", "Jaewon", "才元"], ["동현", "Donghyun", "東賢"],
+    ["태준", "Taejun", "泰俊"], ["승현", "Seunghyun", "承賢"], ["재현", "Jaehyun", "才賢"],
+    ["경수", "Kyungsoo", "景秀"], ["민규", "Mingyu", "敏奎"], ["태민", "Taemin", "泰敏"],
+    ["성진", "Sungjin", "成進"], ["진우", "Jinwoo", "珍宇"], ["승민", "Seungmin", "承敏"],
+    ["상우", "Sangwoo", "相宇"], ["윤호", "Yunho", "允浩"], ["시원", "Siwon", "時元"],
+    ["주호", "Juho", "周浩"], ["동욱", "Dongwook", "東旭"], ["정민", "Jungmin", "貞敏"],
+    ["영수", "Youngsoo", "永秀"], ["영호", "Youngho", "永浩"], ["광수", "Kwangsoo", "光秀"],
+    ["상현", "Sanghyun", "相賢"], ["하율", "Hayul", "河律"], ["지환", "Jihwan", "智煥"],
+    ["지성", "Jisung", "智成"], ["민혁", "Minhyuk", "敏赫"], ["유진", "Yujin", "柔珍"],
+    ["강민", "Kangmin", "剛敏"], ["건호", "Gunho", "建浩"], ["규민", "Kyumin", "奎敏"],
+    ["기현", "Kihyun", "基賢"], ["남준", "Namjun", "南俊"], ["대현", "Daehyun", "大賢"],
+    ["동민", "Dongmin", "東敏"], ["명수", "Myungsoo", "明秀"], ["문수", "Moonsu", "文秀"],
+    ["범수", "Bumsoo", "凡秀"], ["상민", "Sangmin", "相敏"], ["상준", "Sangjun", "相俊"],
+    ["석현", "Seokhyun", "石賢"], ["세준", "Sejun", "世俊"], ["승준", "Seungjun", "承俊"],
+    ["영민", "Youngmin", "永敏"], ["용준", "Yongjun", "龍俊"], ["원준", "Wonjun", "元俊"],
+    ["은호", "Eunho", "恩浩"], ["재민", "Jaemin", "才敏"], ["재준", "Jaejun", "才俊"],
+    ["정현", "Junghyun", "貞賢"], ["주안", "Juan", "周安"], ["준호", "Junho", "俊浩"],
+    ["진호", "Jinho", "珍浩"], ["찬우", "Chanwoo", "燦宇"], ["창민", "Changmin", "昌敏"],
+    ["태현", "Taehyun", "泰賢"], ["태호", "Taeho", "泰浩"], ["현민", "Hyunmin", "賢敏"],
+    ["희준", "Heejun", "熙俊"], ["희수", "Heesoo", "熙秀"], ["강우", "Kangwoo", "江宇"],
+    ["강준", "Kangjun", "剛俊"], ["도훈", "Dohoon", "度訓"], ["무영", "Mooyoung", "茂英"],
+    ["백호", "Baekho", "白浩"], ["봉준", "Bongjun", "奉俊"], ["상훈", "Sanghoon", "相訓"],
+    ["석준", "Seokjun", "錫俊"], ["승원", "Seungwon", "承元"], ["영준", "Youngjun", "永俊"],
+    ["원우", "Wonwoo", "元宇"], ["윤성", "Yunseong", "允成"], ["은석", "Eunseok", "恩錫"],
+    ["재영", "Jaeyoung", "才英"], ["재호", "Jaeho", "才浩"], ["정호", "Jungho", "貞浩"],
+    ["준수", "Junsoo", "俊秀"], ["지운", "Jiwoon", "智雲"], ["지후", "Jihoo", "智厚"],
+    ["진영", "Jinyoung", "珍英"], ["찬호", "Chanho", "燦浩"], ["태영", "Taeyoung", "泰英"],
+    ["하진", "Hajin", "河珍"], ["현수", "Hyunsoo", "賢秀"], ["혜인", "Hyein", "惠仁"],
+    ["희원", "Heewon", "熙元"], ["다희", "Dahee", "多熙"], ["나희", "Nahee", "娜熙"],
+    ["미희", "Mihee", "美熙"], ["서희", "Seohee", "瑞熙"], ["소희", "Sohee", "素熙"],
+    ["연희", "Yeonhee", "然熙"], ["은희", "Eunhee", "恩熙"], ["정희", "Junghee", "貞熙"],
+    ["주희", "Juhee", "珠熙"], ["진희", "Jinhee", "珍熙"], ["수희", "Soohee", "秀熙"],
+    ["태희", "Taehee", "泰熙"], ["미주", "Miju", "美珠"], ["연주", "Yeonju", "然珠"],
+    ["유주", "Yuju", "柔珠"], ["은주", "Eunju", "恩珠"], ["진주", "Jinju", "珍珠"],
+    ["혜주", "Hyeju", "惠珠"], ["지주", "Jiju", "智珠"], ["서연", "Seoyeon", "瑞然"],
+    ["민서", "Minseo", "旻瑞"], ["하은", "Haeun", "河恩"], ["윤서", "Yunseo", "允瑞"],
+    ["지율", "Jiyul", "智律"], ["예은", "Yeeun", "睿恩"], ["소민", "Somin", "素敏"],
+    ["다연", "Dayeon", "多然"], ["연우", "Yeonwoo", "然宇"], ["준영", "Junyoung", "俊英"],
+    ["유나", "Yuna", "柔娜"], ["지유", "Jiyu", "智柔"], ["다은", "Daeun", "多恩"],
+    ["채원", "Chaewon", "采元"], ["지안", "Jian", "智安"], ["수아", "Sua", "秀雅"],
+    ["하윤", "Hayun", "河允"], ["서아", "Seoa", "瑞雅"], ["나윤", "Nayun", "娜允"],
+    ["다인", "Dain", "多仁"], ["소율", "Soyul", "素律"], ["수빈", "Subin", "秀彬"],
+    ["지아", "Jia", "智雅"], ["서현", "Seohyun", "瑞賢"], ["가은", "Gaeun", "佳恩"],
+    ["나은", "Naeun", "娜恩"], ["서우", "Seowoo", "瑞雨"], ["지우", "Jiwoo", "智雨"],
+    ["수연", "Suyeon", "秀然"], ["혜연", "Hyeyeon", "惠然"], ["지연", "Jiyeon", "智然"],
+    ["세연", "Seyeon", "世然"], ["소연", "Soyeon", "素然"], ["아연", "Ayeon", "雅然"],
+    ["은서", "Eunseo", "恩瑞"], ["다현", "Dahyun", "多賢"], ["채은", "Chaeeun", "采恩"],
+    ["하원", "Hawon", "河元"], ["시은", "Sieun", "時恩"], ["지은", "Jieun", "智恩"],
+    ["소은", "Soeun", "素恩"], ["예진", "Yejin", "睿珍"], ["혜진", "Hyejin", "惠珍"],
+    ["수진", "Sujin", "秀珍"], ["은진", "Eunjin", "恩珍"], ["유빈", "Yubin", "柔彬"],
+    ["해인", "Haein", "惠仁"], ["가인", "Gain", "佳仁"], ["태인", "Taein", "泰仁"],
+    ["연서", "Yeonseo", "然瑞"], ["하연", "Hayeon", "河然"], ["수현", "Suhyun", "秀賢"],
+    ["지현", "Jihyun", "智賢"], ["미나", "Mina", "美娜"], ["나영", "Nayoung", "娜英"],
+    ["미영", "Miyoung", "美英"], ["은영", "Eunyoung", "恩英"], ["지영", "Jiyoung", "智英"],
+    ["혜영", "Hyeyoung", "惠英"], ["수영", "Sooyoung", "秀英"], ["정아", "Junga", "貞雅"],
+    ["미정", "Mijeong", "美貞"], ["혜정", "Hyejung", "惠貞"], ["은정", "Eunjeong", "恩貞"],
+    ["유정", "Yujeong", "柔貞"], ["소정", "Sojung", "素貞"], ["다정", "Dajeong", "多情"],
+    ["지혜", "Jihye", "智惠"], ["은혜", "Eunhye", "恩惠"], ["혜원", "Hyewon", "惠元"],
+    ["서원", "Seowon", "瑞元"], ["지선", "Jisun", "智宣"],
+    ["강현", "Kanghyun", "江賢"], ["강윤", "Kangyun", "江允"], ["건율", "Gunyul", "建律"],
+    ["경민", "Kyungmin", "景敏"], ["경원", "Kyungwon", "景元"], ["경호", "Kyungho", "景浩"],
+    ["경도", "Kyungdo", "景度"], ["규호", "Kyuhyo", "奎浩"], ["규원", "Kyuwon", "奎元"],
+    ["규태", "Kyutae", "奎泰"], ["규범", "Kyubum", "奎凡"], ["기범", "Kibum", "基凡"],
+    ["기석", "Kiseok", "基石"], ["기안", "Kian", "基安"], ["기은", "Kieun", "基恩"],
+    ["기주", "Kiju", "基珠"], ["기태", "Kitae", "基泰"], ["건태", "Guntae", "建泰"],
+    ["건희", "Gunhee", "建熙"], ["가현", "Gahyun", "佳賢"], ["가연", "Gayeon", "佳然"],
+    ["가영", "Gayoung", "佳英"], ["가희", "Gahee", "佳熙"], ["광민", "Kwangmin", "光敏"],
+    ["광현", "Kwanghyun", "光賢"], ["고은", "Goeun", "高恩"],
+    ["단우", "Danwoo", "丹宇"], ["도경", "Dokyung", "度景"], ["도연", "Doyeon", "度然"],
+    ["도영", "Doyoung", "度英"], ["도진", "Dojin", "度珍"], ["도하", "Doha", "度河"],
+    ["도희", "Dohee", "度熙"], ["동규", "Dongyu", "東奎"], ["동주", "Dongju", "東珠"],
+    ["동하", "Dongha", "東河"], ["동희", "Donghee", "東熙"], ["다율", "Dayul", "多律"],
+    ["다안", "Daan", "多安"], ["나연", "Nayeon", "娜然"], ["나경", "Nakyung", "娜景"],
+    ["리안", "Rian", "利安"], ["리원", "Riwon", "利元"], ["남우", "Namwoo", "南宇"],
+    ["남희", "Namhee", "南熙"],
+    ["태성", "Taesung", "泰成"], ["태수", "Taesoo", "泰秀"], ["태진", "Taejin", "泰珍"],
+    ["태규", "Taegyu", "泰奎"], ["태욱", "Taeuk", "泰旭"], ["태원", "Taewon", "泰元"],
+    ["태주", "Taeju", "泰珠"],
+    ["민아", "Mina", "敏雅"], ["민지", "Minji", "敏智"], ["민하", "Minha", "敏河"],
+    ["민호", "Minho", "敏浩"], ["민수", "Minsoo", "敏秀"], ["민성", "Minsung", "敏成"],
+    ["민우", "Minwoo", "敏宇"], ["민정", "Minjung", "敏貞"], ["미소", "Miso", "美素"],
+    ["미연", "Miyeon", "美然"], ["미경", "Mikyung", "美景"], ["미서", "Miseo", "美瑞"],
+    ["명진", "Myungjin", "明珍"], ["백현", "Baekhyun", "白賢"], ["백규", "Baekgyu", "白奎"],
+    ["보현", "Bohyun", "普賢"], ["문영", "Moonyoung", "文英"], ["문정", "Moonjung", "文貞"],
+    ["문희", "Moonhee", "文熙"], ["문규", "Moongyu", "文奎"], ["범준", "Bumjun", "凡俊"],
+    ["봉우", "Bongwoo", "奉宇"], ["봉규", "Bonggyu", "奉奎"], ["종현", "Jonghyun", "宗賢"]
   ];
 
-  var STYLES = [
-    { key: "trendy",  label: "Trendy Seoul" },
-    { key: "classic", label: "Warm classic" },
-    { key: "minimal", label: "Clean & neutral" }
-  ];
+  /* ================= data: 81수리 ================= */
+  var NUMS = {
+    1:  ["태초운", "Beginning", "A clean start — you set the tone yourself, and people remember the first impression."],
+    2:  ["분리운", "Separation", "A lone road; warmth has to be chosen rather than expected."],
+    3:  ["명예운", "Renown", "Named early and remembered; people follow your voice."],
+    4:  ["파괴운", "Struggle", "Nothing arrives unearned; grit is the whole inheritance."],
+    5:  ["성공운", "Success", "Steady effort compounding into something visible."],
+    6:  ["계승운", "Legacy", "Inherited strength; family and tradition carry you upward."],
+    7:  ["독립운", "Independence", "Hard, bright and self-directed — you build your own gate."],
+    8:  ["발전운", "Endeavour", "Slow, solid improvement; the long game belongs to you."],
+    9:  ["궁박운", "Hardship", "Talent without a clear channel; rest and choose carefully."],
+    10: ["공허운", "Emptiness", "Much motion, little ground; keep things small and real."],
+    11: ["신성운", "Renewal", "A second spring: things revive after a quiet start."],
+    12: ["박약운", "Fragility", "A thin frame; strength has to come from habit, not mood."],
+    13: ["지모운", "Insight", "A sharp mind and good timing; you read the room first."],
+    14: ["이산운", "Scatter", "Bright but restless; attachment is the risk."],
+    15: ["통솔운", "Command", "Warm authority — a household, a team, a following."],
+    16: ["덕망운", "Goodwill", "People trust you before they can say why."],
+    17: ["용진운", "Breakthrough", "You push where others pause; courage travels with you."],
+    18: ["성실운", "Diligence", "Quiet persistence; the work itself becomes the reward."],
+    19: ["고난운", "Ordeal", "Heavy weather early; the body and the heart need care."],
+    20: ["허망운", "Drift", "Ambition that outruns the ground under it."],
+    21: ["두목운", "Leadership", "A natural head of the table: independence and loyalty together."],
+    22: ["중절운", "Interruption", "Good starts, hard middles; finish what you begin."],
+    23: ["공명운", "Fame", "A public life — your name travels ahead of you."],
+    24: ["재물운", "Prosperity", "Money follows talent; build slowly and keep it."],
+    25: ["안강운", "Stability", "A strong, calm centre; things hold."],
+    26: ["영웅운", "Turbulence", "A dramatic life; heroism and its cost in the same frame."],
+    27: ["중단운", "Reversal", "Plans meet walls; flexibility decides the outcome."],
+    28: ["파란운", "Upheaval", "Sudden turns; fortune arrives sideways."],
+    29: ["성공운", "Achievement", "Resourceful and lucky; the summit is reachable."],
+    30: ["부몽운", "Vacillation", "Rich in possibility, poor in decision."],
+    31: ["융창운", "Flourishing", "Wisdom plus follow-through; things expand in your hands."],
+    32: ["순풍운", "Tailwind", "Luck meets readiness; help arrives unasked."],
+    33: ["승천운", "Ascent", "Rising energy; you outgrow the room you were put in."],
+    34: ["재난운", "Adversity", "Sudden strain; keep reserves and good company."],
+    35: ["발전운", "Progress", "Gentle, continuous growth — the gardener's fortune."],
+    36: ["의협운", "Courage", "You stand for others; the cost is your own comfort."],
+    37: ["정성운", "Sincerity", "Honest work, loyal people; a life of quiet respect."],
+    38: ["문예운", "Artistry", "Fine feeling and craft; recognition comes late."],
+    39: ["부영운", "Weight", "Leadership with wealth; a name that holds weight."],
+    40: ["무상운", "Flux", "Constant change; adapt and stay light."],
+    41: ["대공운", "Achievement", "Broad shoulders, large result — the older you get, the better."],
+    42: ["고행운", "Trial", "Long effort with thin reward; endurance is the skill."],
+    43: ["산재운", "Scatter", "Talent spread thin; choose one line and deepen it."],
+    44: ["마장운", "Friction", "Small obstacles everywhere; patience is the tool."],
+    45: ["대지운", "Summit", "Fame and mastery; you arrive where you aimed."],
+    46: ["피난운", "Despair", "A heavy stretch; ask for help before you need it."],
+    47: ["출세운", "Pioneer", "A pioneer's path; you open doors other people walk through."],
+    48: ["유덕운", "Virtue", "Wisdom and generosity; people bring you their problems."],
+    49: ["변화운", "Change", "A turning life; success and loss alternate on purpose."],
+    50: ["불행운", "Misfortune", "A hard ledger; keep the circle small and kind."],
+    51: ["길흉운", "Oscillation", "Fortunes swing; the middle path protects you."],
+    52: ["상승운", "Rise", "Foresight and nerve; the second act is the real one."],
+    53: ["내분운", "Discord", "Inner conflict, outer friction; clarity is the cure."],
+    54: ["무공운", "Futility", "Effort without a lever; change the method, not the effort."],
+    55: ["심약운", "Hesitation", "Half the strength stays inside; trust your first instinct."],
+    56: ["부족운", "Shortfall", "Never quite enough; build buffers early."],
+    57: ["노력운", "Harvest", "What you plant comes back doubled."],
+    58: ["후영운", "Late bloom", "Slow beginnings, warm endings."],
+    59: ["재액운", "Setback", "A sharp year can undo a soft plan; keep insurance."],
+    60: ["암흑운", "Uncertainty", "Fog for a while; move by compass, not by sight."],
+    61: ["영화운", "Honour", "A respected name; quiet power and public trust."],
+    62: ["고독운", "Solitude", "A private nature; the real work is done alone."],
+    63: ["발전운", "Growth", "Everything in order; steady rise and peace at home."],
+    64: ["침체운", "Stagnation", "A narrow road; keep moving in small steps."],
+    65: ["휘양운", "Radiance", "Full light; family, health and money in one hand."],
+    66: ["우매운", "Clouding", "Good intentions, poor timing; get advice early."],
+    67: ["천복운", "Grace", "Luck of a rare kind; the path keeps opening."],
+    68: ["흥가운", "Foundation", "You build something that outlasts you."],
+    69: ["지체운", "Strain", "Delay and doubt; choose fewer things."],
+    70: ["침울운", "Decline", "A quiet, difficult stretch; rest and rebuild."],
+    71: ["만달운", "Patience", "A late delivery of a good thing."],
+    72: ["상반운", "Duality", "Sweet and sour together; expect both."],
+    73: ["평길운", "Balance", "Nothing dramatic — a life that holds together."],
+    74: ["우매운", "Blindness", "Ambition without a map; find a teacher."],
+    75: ["정수운", "Composure", "A steady hand; the calm one in the room."],
+    76: ["이산운", "Rupture", "Things break early; what you rebuild lasts."],
+    77: ["전후운", "Crossroads", "Half luck, half effort; the choice is the fortune."],
+    78: ["선곤운", "Wear", "Late tiredness; protect the ending."],
+    79: ["종극운", "Climax", "Everything converges; rest becomes a duty."],
+    80: ["은둔운", "Retreat", "The quiet house; the good life kept small."],
+    81: ["환원운", "Return", "Back to the beginning, richer; the circle closes."]
+  };
+  var GOOD = { 1:1,3:1,5:1,6:1,7:1,8:1,11:1,13:1,15:1,16:1,17:1,18:1,21:1,23:1,24:1,25:1,29:1,31:1,32:1,33:1,35:1,37:1,39:1,41:1,45:1,47:1,48:1,52:1,57:1,61:1,63:1,65:1,67:1,68:1,81:1 };
+  var HALF = { 38:1, 58:1, 71:1, 73:1, 75:1 };
 
-  /* ---------------- data: 50 pure Korean words (인기순) ---------------- */
+  /* ================= data: 50 pure Korean words ================= */
   var PURE = [
     ["다온", "Daon", "Good things all arriving", "warm", 10291],
     ["가온", "Gaon", "The centre of the world", "light", 9207],
@@ -612,16 +983,16 @@
     { key: "everyday", label: "Everyday words" }
   ];
 
-  /* ---------------- data: 5 free Korean fonts ---------------- */
+  /* ================= data: fonts ================= */
   var FONTS = [
-    { key: "noto",   label: "Noto Sans KR",      tag: "clean modern" },
-    { key: "gowun",  label: "Gowun Batang",      tag: "myeongjo" },
-    { key: "dohyeon",label: "Do Hyeon",          tag: "retro signboard" },
-    { key: "pen",    label: "Nanum Pen Script",  tag: "handwritten" },
-    { key: "black",  label: "Black Han Sans",    tag: "bold graphic" }
+    { key: "noto",    label: "Noto Sans KR",     tag: "clean modern" },
+    { key: "gowun",   label: "Gowun Batang",     tag: "myeongjo" },
+    { key: "dohyeon", label: "Do Hyeon",         tag: "retro signboard" },
+    { key: "pen",     label: "Nanum Pen Script", tag: "handwritten" },
+    { key: "black",   label: "Black Han Sans",   tag: "bold graphic" }
   ];
 
-  /* ---------------- saju: year pillar ---------------- */
+  /* ================= data: stems / branches / elements ================= */
   var STEMS = [
     { ko: "갑", hanja: "甲", el: "wood" }, { ko: "을", hanja: "乙", el: "wood" },
     { ko: "병", hanja: "丙", el: "fire" }, { ko: "정", hanja: "丁", el: "fire" },
@@ -637,45 +1008,311 @@
     { ko: "신", hanja: "申", el: "metal" }, { ko: "유", hanja: "酉", el: "metal" },
     { ko: "술", hanja: "戌", el: "earth" }, { ko: "해", hanja: "亥", el: "water" }
   ];
-  var EL_EN = { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" };
-  /* 상생: wood → fire → earth → metal → water → wood */
+
+  var ELEM = {
+    wood: {
+      en: "Wood", ko: "목", han: "木", c: "#4A8C5F",
+      gift: "growth and direction",
+      day: "someone who grows toward whatever they aim at",
+      adds: "the will to begin something and actually see it grow",
+      stage: "growth by planning and patience rather than luck",
+      over: "more Wood would only add restlessness",
+      lack: "plans that rarely leave the notebook"
+    },
+    fire: {
+      en: "Fire", ko: "화", han: "火", c: "#C4553A",
+      gift: "warmth and expression",
+      day: "someone who warms a room before saying much",
+      adds: "the courage to be seen — voice, warmth, presence",
+      stage: "being seen: warmth, voice, and the nerve to show up",
+      over: "more Fire would only burn brighter, not longer",
+      lack: "good things kept quietly to yourself"
+    },
+    earth: {
+      en: "Earth", ko: "토", han: "土", c: "#B08447",
+      gift: "steadiness and trust",
+      day: "the one other people lean on without noticing",
+      adds: "ground to stand on — patience, loyalty, a base to return to",
+      stage: "steadiness, loyalty, and things that hold",
+      over: "more Earth would settle into stillness",
+      lack: "a life that moves before it is rooted"
+    },
+    metal: {
+      en: "Metal", ko: "금", han: "金", c: "#7E8C99",
+      gift: "structure and judgment",
+      day: "a clear edge in a soft world",
+      adds: "shape and decision — the clean cut, the right boundary",
+      stage: "clean judgment and boundaries that hold",
+      over: "more Metal would sharpen into hardness",
+      lack: "knowing what you want and saying no to the rest"
+    },
+    water: {
+      en: "Water", ko: "수", han: "水", c: "#3F7396",
+      gift: "depth and flow",
+      day: "deep, adaptable and hard to hurry",
+      adds: "flow — the ability to wait, adapt and read a room",
+      stage: "patience and the long view",
+      over: "more Water would only deepen the current",
+      lack: "rest, and the sense of when to move"
+    }
+  };
+
+  var ORDER = ["wood", "fire", "earth", "metal", "water"];
   var PRODUCES = { wood: "fire", fire: "earth", earth: "metal", metal: "water", water: "wood" };
   var FEEDS = { fire: "wood", earth: "fire", metal: "earth", water: "metal", wood: "water" };
+
+  var MONTH_NAMES = ["인월", "묘월", "진월", "사월", "오월", "미월", "신월", "유월", "술월", "해월", "자월", "축월"];
+  var MONTH_SEASON = ["early spring", "spring", "late spring", "early summer", "summer", "late summer", "early autumn", "autumn", "late autumn", "early winter", "winter", "late winter"];
+
+  var MOODS = [
+    { key: "any", label: "Any feel" },
+    { key: "gentle", label: "Gentle" },
+    { key: "bright", label: "Bright" },
+    { key: "strong", label: "Strong" }
+  ];
+  /* soft preference only: a name never fails because of mood */
+  var MOOD_HINT = { any: {}, gentle: { "柔":1,"雅":1,"然":1,"素":1,"恩":1,"仁":1,"安":1,"美":1,"惠":1,"情":1,"彬":1,"雨":1 }, bright: { "光":1,"明":1,"熙":1,"燦":1,"旭":1,"煥":1,"景":1,"瑞":1,"晴":1,"昊":1,"珠":1,"彩":1 }, strong: { "剛":1,"建":1,"進":1,"成":1,"泰":1,"大":1,"賢":1,"智":1,"奎":1,"石":1,"龍":1,"赫":1 } };
 
   var state = {
     track: "saju",
     surname: 0,
-    style: "trendy",
-    two: [],
-    pick: 0,
+    dob: "2003-08-21",
+    mood: "any",
+    cands: [],
+    pick: -1,
     pure: null,
     font: 0,
     pureCat: "all"
   };
 
+  /* ================= helpers ================= */
   var $ = function (id) { return document.getElementById(id); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
-  function pillarFor(isoDate) {
-    var y = parseInt(String(isoDate).slice(0, 4), 10);
-    if (!y || y < 1000) { y = 2003; }
-    var si = ((y - 4) % 10 + 10) % 10;
-    var bi = ((y - 4) % 12 + 12) % 12;
-    var stem = STEMS[si];
-    var branch = BRANCHES[bi];
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text != null) { n.textContent = text; }
+    return n;
+  }
+
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h;
+  }
+
+  function normNum(n) {
+    while (n > 81) { n -= 80; }
+    while (n < 1) { n += 80; }
+    return n;
+  }
+
+  function toneOf(n) {
+    var k = normNum(n);
+    if (GOOD[k]) { return "good"; }
+    if (HALF[k]) { return "half"; }
+    return "bad";
+  }
+
+  function toneScore(n) {
+    var t = toneOf(n);
+    return t === "good" ? 2 : (t === "half" ? 1 : 0);
+  }
+
+  function strokeEl(s) {
+    var k = s % 10;
+    if (k === 1 || k === 2) { return "wood"; }
+    if (k === 3 || k === 4) { return "fire"; }
+    if (k === 5 || k === 6) { return "earth"; }
+    if (k === 7 || k === 8) { return "metal"; }
+    return "water";
+  }
+
+  var INIT_EL = ["wood", "wood", "fire", "fire", "fire", "fire", "water", "water", "water",
+                 "metal", "metal", "earth", "metal", "metal", "metal", "wood", "fire", "water", "earth"];
+
+  function elemOfSyllable(ch) {
+    var code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) { return "earth"; }
+    var idx = Math.floor(code / 588);
+    return INIT_EL[idx] || "earth";
+  }
+
+  /* ================= astronomy ================= */
+  function jdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4)
+      - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+
+  function sunLongitude(jd) {
+    var T = (jd - 2451545.0) / 36525;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var Mr = M * Math.PI / 180;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+      + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+      + 0.000289 * Math.sin(3 * Mr);
+    var trueLong = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var lam = trueLong - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+    return ((lam % 360) + 360) % 360;
+  }
+
+  function findIpchun(year) {
+    var lo = jdn(year, 1, 20) - 0.375;
+    var hi = jdn(year, 2, 26) - 0.375;
+    for (var k = 0; k < 46; k++) {
+      var mid = (lo + hi) / 2;
+      if (sunLongitude(mid) < 315) { lo = mid; } else { hi = mid; }
+    }
+    return hi;
+  }
+
+  function monthBranchOf(lambda) {
+    var x = lambda - 315;
+    if (x < 0) { x += 360; }
+    var idx = Math.floor(x / 30) % 12;
+    return BRANCHES[(idx + 2) % 12];
+  }
+
+  /* ================= chart ================= */
+  function buildChart(iso) {
+    var y = parseInt(String(iso).slice(0, 4), 10);
+    var m = parseInt(String(iso).slice(5, 7), 10);
+    var d = parseInt(String(iso).slice(8, 10), 10);
+    if (!y || y < 1000 || !m || !d) { y = 2003; m = 8; d = 21; }
+
+    var dayN = jdn(y, m, d);
+    var di = ((dayN - 2415021) % 60 + 60) % 60;
+    di = (di + 10) % 60;
+    var dayStem = STEMS[di % 10];
+    var dayBranch = BRANCHES[di % 12];
+
+    var jdNoon = dayN - 0.375;              /* 12:00 KST in UT */
+    var lambda = sunLongitude(jdNoon);
+    var mb = monthBranchOf(lambda);
+
+    var sy = (jdNoon >= findIpchun(y)) ? y : y - 1;
+    var yi = ((sy - 4) % 60 + 60) % 60;
+    var yearStem = STEMS[yi % 10];
+    var yearBranch = BRANCHES[yi % 12];
+
+    var w = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+    w[yearStem.el] += 1;
+    w[yearBranch.el] += 1.5;
+    w[mb.el] += 2;
+    w[dayStem.el] += 2;
+    w[dayBranch.el] += 1.5;
+
+    var total = 8;
+    var share = {};
+    ORDER.forEach(function (k) { share[k] = w[k] / total * 100; });
+
+    var sorted = ORDER.slice().sort(function (a, b) { return share[a] - share[b]; });
+    var deficits = sorted.filter(function (k) { return share[k] < 15.5; }).slice(0, 2);
+    if (!deficits.length) { deficits = [sorted[0]]; }
+
+    var targets = [];
+    deficits.forEach(function (k) { targets.push({ el: k, why: "missing" }); });
+    var support = FEEDS[dayStem.el];
+    if (targets.length < 2 && share[support] < 26 && support !== deficits[0]) {
+      targets.push({ el: support, why: "support" });
+    }
+
     return {
-      year: y,
-      stem: stem,
-      branch: branch,
-      label: y + " · " + stem.ko + branch.ko + " (" + stem.hanja + branch.hanja + ")",
-      pair: EL_EN[stem.el] + " over " + EL_EN[branch.el],
-      el: stem.el,
-      feeds: FEEDS[stem.el],
-      produces: PRODUCES[stem.el]
+      y: y, m: m, d: d, jdn: dayN, dayIdx: di,
+      dayStem: dayStem, dayBranch: dayBranch,
+      monthBranch: mb, monthIndex: MONTH_NAMES.indexOf(mb.ko.charAt(0) + "월"),
+      lambda: lambda, sajuYear: sy,
+      yearStem: yearStem, yearBranch: yearBranch,
+      w: w, share: share, total: total,
+      deficits: deficits, targets: targets, support: support,
+      dayEl: dayStem.el,
+      dom: sorted[sorted.length - 1]
     };
   }
 
-  /* ---------------- track 1: surname bars ---------------- */
+  /* ================= generation ================= */
+  function gradeOne(S, aS, bS) {
+    return {
+      won: aS + bS,
+      hyeong: S + aS,
+      i: S + bS,
+      jeong: S + aS + bS
+    };
+  }
+
+  function generate(S, targets) {
+    var want = {};
+    targets.forEach(function (t) { want[t.el] = 1; });
+
+    var rows = [];
+    NAMES.forEach(function (n) {
+      var a = HANJA[n[2].charAt(0)];
+      var b = HANJA[n[2].charAt(1)];
+      if (!a || !b) { return; }
+      if (n[0].charAt(0) === n[0].charAt(1)) { return; }
+
+      var g = gradeOne(S, a.s, b.s);
+      var grade = toneScore(g.won) + toneScore(g.hyeong) + toneScore(g.i) + toneScore(g.jeong);
+      var goodN = [g.won, g.hyeong, g.i, g.jeong].filter(function (n) { return toneOf(n) === "good"; }).length;
+
+      var elA = elemOfSyllable(n[0].charAt(0));
+      var elB = elemOfSyllable(n[0].charAt(1));
+      var cov = 0;
+      if (want[elA]) { cov += 2; } else if (want[strokeEl(a.s)]) { cov += 1; }
+      if (want[elB]) { cov += 2; } else if (want[strokeEl(b.s)]) { cov += 1; }
+
+      rows.push({
+        hangul: n[0], roman: n[1], hanja: n[2],
+        a: a, b: b, elA: elA, elB: elB,
+        g: g, grade: grade, goodN: goodN, cov: cov,
+        pop: Math.max(0, 4 - Math.floor(NAMES.indexOf(n) / 50)),
+        jitter: hash(n[0] + "|" + S + "|" + targets.map(function (t) { return t.el; }).join(""))
+      });
+    });
+
+    var thresholds = [7, 6, 5, 4, 3, 0];
+    var chosen = [];
+    var pairCount = {};
+    var used = {};
+
+    for (var ti = 0; ti < thresholds.length && chosen.length < 5; ti++) {
+      var min = thresholds[ti];
+      var pool = rows.filter(function (r) {
+        return r.grade >= min && !used[r.hangul];
+      });
+      pool.sort(function (x, y) {
+        if (y.cov !== x.cov) { return y.cov - x.cov; }
+        if (y.grade !== x.grade) { return y.grade - x.grade; }
+        var mx = MOOD_HINT[state.mood] || {};
+        var sy = (mx[y.hanja.charAt(0)] ? 1 : 0) + (mx[y.hanja.charAt(1)] ? 1 : 0);
+        var sx = (mx[x.hanja.charAt(0)] ? 1 : 0) + (mx[x.hanja.charAt(1)] ? 1 : 0);
+        if (sy !== sx) { return sy - sx; }
+        if (y.pop !== x.pop) { return y.pop - x.pop; }
+        return x.jitter - y.jitter;
+      });
+      for (var k = 0; k < pool.length && chosen.length < 5; k++) {
+        var r = pool[k];
+        var pk = r.elA + "|" + r.elB;
+        var pc = pairCount[pk] || 0;
+        if (pc >= 2 && chosen.length >= 3) { continue; }
+        pairCount[pk] = pc + 1;
+        used[r.hangul] = 1;
+        chosen.push(r);
+      }
+    }
+    return chosen;
+  }
+
+  /* ================= render: surnames ================= */
   var surnameButtons = [];
 
   function renderSurnames() {
@@ -688,37 +1325,37 @@
       b.type = "button";
       b.className = "srow";
       b.setAttribute("aria-pressed", i === state.surname ? "true" : "false");
-      b.setAttribute("aria-label", s.ko + " " + s.ro + ", " + s.share + "% of Korea");
+      b.setAttribute("aria-label", s.ko + " " + s.ro + ", " + s.share + "% of Korea, " + s.s + " strokes");
 
-      var top = document.createElement("span");
-      top.className = "srow-top";
-      var name = document.createElement("span");
-      name.className = "srow-name";
-      var han = document.createElement("b");
+      var top = el("span", "srow-top");
+      var name = el("span", "srow-name");
+      var han = el("b", null, s.ko);
       han.lang = "ko";
-      han.textContent = s.ko;
       name.appendChild(han);
-      name.appendChild(document.createTextNode(s.ro));
-      var pct = document.createElement("span");
-      pct.className = "srow-pct";
-      pct.textContent = s.share + "%";
+      var hj = el("span", "srow-han", s.han);
+      hj.lang = "zh";
+      name.appendChild(hj);
       top.appendChild(name);
-      top.appendChild(pct);
+      top.appendChild(el("span", "srow-pct", s.share + "%"));
 
-      var bar = document.createElement("span");
-      bar.className = "bar";
-      var fill = document.createElement("span");
-      fill.className = "bar-fill";
+      var sub = el("span", "srow-sub");
+      sub.appendChild(el("span", null, s.ro));
+      sub.appendChild(el("span", "strokes", s.s + "획"));
+
+      var bar = el("span", "bar");
+      var fill = el("span", "bar-fill");
       fill.style.width = Math.max(3, (s.share / max) * 100).toFixed(1) + "%";
       bar.appendChild(fill);
 
       b.appendChild(top);
+      b.appendChild(sub);
       b.appendChild(bar);
 
       b.addEventListener("click", function () {
+        if (state.surname === i) { return; }
         state.surname = i;
         syncSurnames();
-        buildTwo();
+        rebuildCands();
       });
 
       surnameButtons.push(b);
@@ -734,116 +1371,359 @@
     });
   }
 
-  /* ---------------- track 1: style chips ---------------- */
-  var styleButtons = [];
+  /* ================= render: chart ================= */
+  function renderChart(ch) {
+    var p1 = $("pill-day");
+    p1.innerHTML = "";
+    p1.appendChild(el("span", "k",
+      new Date(ch.y, ch.m - 1, ch.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+      + " · " + ch.dayStem.ko + ch.dayBranch.ko + " day"));
+    p1.appendChild(el("span", "tag warm", ELEM[ch.dayEl].en + " day you"));
 
-  function renderStyles() {
-    var box = $("style-chips");
-    STYLES.forEach(function (st) {
-      var b = document.createElement("button");
+    var p2 = $("pill-season");
+    p2.innerHTML = "";
+    var mi = (MONTH_NAMES.indexOf(ch.monthBranch.ko + "월"));
+    p2.appendChild(el("span", "k", (mi >= 0 ? MONTH_NAMES[mi] : ch.monthBranch.ko + "월") + " · " + (mi >= 0 ? MONTH_SEASON[mi] : "season")));
+    p2.appendChild(el("span", "tag", ch.sajuYear + " " + ch.yearStem.ko + ch.yearBranch.ko + " year"));
+    p2.appendChild(el("span", "tag", ELEM[ch.monthBranch.el].en + " season"));
+
+    var map = $("energy-map");
+    map.innerHTML = "";
+    ORDER.forEach(function (k) {
+      var pct = ch.share[k];
+      var row = el("div", "mrow");
+      if (k === ch.dayEl) { row.className += " is-day"; }
+      var lab = el("span", "mlab", ELEM[k].en);
+      lab.style.color = ELEM[k].c;
+      var small = el("small", null, "木火土金水".charAt(ORDER.indexOf(k)));
+      lab.appendChild(small);
+      lab.style.color = ELEM[k].c;
+
+      var track = el("span", "mtrack");
+      var fill = el("span", "mfill");
+      fill.style.width = Math.max(2, pct).toFixed(1) + "%";
+      fill.style.background = ELEM[k].c;
+      track.appendChild(fill);
+
+      row.appendChild(lab);
+      row.appendChild(track);
+      row.appendChild(el("span", "mnum", Math.round(pct) + "%"));
+      map.appendChild(row);
+    });
+
+    var nb = $("need-box");
+    nb.innerHTML = "";
+    var row = el("div", "needrow");
+    row.appendChild(el("span", "needlab", "Needs support"));
+    ch.targets.forEach(function (t) {
+      var chip = el("span", "echip");
+      chip.style.background = ELEM[t.el].c;
+      chip.appendChild(document.createTextNode(ELEM[t.el].en));
+      var sm = el("small", null, t.why === "missing" ? "thin" : "feeds you");
+      chip.appendChild(sm);
+      row.appendChild(chip);
+    });
+    nb.appendChild(row);
+
+    var parts = [];
+    if (ch.deficits.length) {
+      parts.push(ELEM[ch.deficits[0]].en + " sits thinnest at " + Math.round(ch.share[ch.deficits[0]]) + "% — " + ELEM[ch.deficits[0]].lack + ".");
+    }
+    if (ch.deficits[1]) {
+      parts.push(ELEM[ch.deficits[1]].en + " is the other quiet thread at " + Math.round(ch.share[ch.deficits[1]]) + "%.");
+    }
+    parts.push(ELEM[ch.support].en + " produces your " + ELEM[ch.dayEl].en + ", so it counts as support even when it is not missing.");
+    nb.appendChild(el("p", null, parts.join(" ")));
+  }
+
+  /* ================= render: candidates ================= */
+  function renderMoods() {
+    var box = $("mood-chips");
+    MOODS.forEach(function (m) {
+      var b = el("button", "chip", m.label);
       b.type = "button";
-      b.className = "chip";
-      b.textContent = st.label;
-      b.setAttribute("aria-pressed", st.key === state.style ? "true" : "false");
+      b.setAttribute("aria-pressed", m.key === state.mood ? "true" : "false");
       b.addEventListener("click", function () {
-        state.style = st.key;
-        styleButtons.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", "true");
-        buildTwo();
+        state.mood = m.key;
+        Array.prototype.forEach.call(box.children, function (x, i) {
+          x.setAttribute("aria-pressed", MOODS[i].key === m.key ? "true" : "false");
+        });
+        rebuildCands();
       });
-      styleButtons.push(b);
       box.appendChild(b);
     });
   }
 
-  /* ---------------- track 1: two names ---------------- */
-  function pickTwo(p) {
-    var pool = GIVEN.filter(function (n) { return n.s.indexOf(state.style) > -1; });
-    if (pool.length < 2) { pool = GIVEN.slice(); }
-
-    function score(n) {
-      var s = 0;
-      if (n.el.indexOf(p.feeds) > -1) { s += 3; }
-      if (n.el.indexOf(p.produces) > -1) { s += 2; }
-      if (n.el.indexOf(p.el) > -1) { s += 1; }
-      return s;
-    }
-
-    var ranked = pool.slice().sort(function (a, b) {
-      var d = score(b) - score(a);
-      if (d !== 0) { return d; }
-      return a.ko < b.ko ? -1 : 1;
-    });
-
-    var first = ranked[0];
-    var second = ranked.slice(1).filter(function (n) { return n.el[0] !== first.el[0]; })[0] || ranked[1] || ranked[0];
-    return [first, second];
+  function rebuildCands() {
+    var ch = buildChart($("dob").value);
+    var S = SURNAMES[state.surname].s;
+    state.cands = generate(S, ch.targets);
+    state.pick = -1;
+    renderChart(ch);
+    renderCands(ch);
+    renderResult(ch);
   }
 
-  function buildTwo() {
-    var p = pillarFor($("dob").value);
-    state.two = pickTwo(p);
-    state.pick = 0;
-    renderTwoPicks(p);
-    renderResult(p);
-  }
-
-  function renderTwoPicks(p) {
-    var box = $("two-picks");
+  function renderCands(ch) {
+    var box = $("cands");
     box.innerHTML = "";
     var sur = SURNAMES[state.surname];
 
-    state.two.forEach(function (n, i) {
+    state.cands.forEach(function (c, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "pick";
+      b.className = "cand";
       b.setAttribute("aria-pressed", i === state.pick ? "true" : "false");
+      b.setAttribute("aria-label", sur.ko + c.hangul + ", " + sur.ro + " " + c.roman);
 
-      var tag = document.createElement("span");
-      tag.className = "pick-tag";
-      tag.textContent = "OPTION " + (i + 1) + " · " + EL_EN[n.el[0]] + " + " + EL_EN[n.el[1]];
+      b.appendChild(el("span", "cand-ko", sur.ko + c.hangul));
+      var badge = el("span", "cand-badge" + (c.goodN >= 4 ? " top" : ""),
+        c.goodN >= 4 ? "4/4 auspicious" : (c.goodN === 3 ? "3/4 auspicious" : "mixed"));
+      b.appendChild(badge);
 
-      var ko = document.createElement("span");
-      ko.className = "pick-ko";
-      ko.lang = "ko";
-      ko.textContent = sur.ko + n.ko;
+      b.appendChild(el("span", "cand-ro", sur.ro + " " + c.roman));
 
-      var ro = document.createElement("span");
-      ro.className = "pick-ro";
-      ro.textContent = sur.ro + " " + n.ro;
+      var hj = el("span", "cand-hj");
+      hj.appendChild(document.createTextNode(sur.han + " " + sur.s + "  " + c.hanja.charAt(0) + " " + c.a.s + "  " + c.hanja.charAt(1) + " " + c.b.s));
+      hj.appendChild(el("em", null, "  = " + c.g.jeong + "획 total"));
+      b.appendChild(hj);
 
-      var m = document.createElement("span");
-      m.className = "pick-m";
-      m.textContent = n.m;
+      b.appendChild(el("span", "cand-mean", c.a.m + " + " + c.b.m));
 
-      b.appendChild(tag);
-      b.appendChild(ko);
-      b.appendChild(ro);
-      b.appendChild(m);
+      var num = el("span", "cand-num");
+      num.appendChild(document.createTextNode("원 " + c.g.won + " · 형 " + c.g.hyeong + " · 이 " + c.g.i + " · 정 "));
+      num.appendChild(el("b", null, String(c.g.jeong)));
+      num.appendChild(document.createTextNode("   " + ELEM[c.elA].en + " + " + ELEM[c.elB].en));
+      b.appendChild(num);
 
       b.addEventListener("click", function () {
         state.pick = i;
-        Array.prototype.forEach.call(box.children, function (c, j) {
-          c.setAttribute("aria-pressed", j === i ? "true" : "false");
+        Array.prototype.forEach.call(box.children, function (x, j) {
+          x.setAttribute("aria-pressed", j === i ? "true" : "false");
         });
-        renderResult(p);
+        renderResult(ch);
         scrollToResult();
       });
 
       box.appendChild(b);
     });
+
+    var note = $("cand-note");
+    if (!state.cands.length) {
+      note.textContent = "No combination passed the stroke test for this date — try another birthday.";
+    } else {
+      note.textContent = "Pick one to see what it does to your balance — and how it reads across a lifetime.";
+    }
   }
 
-  /* ---------------- track 2: 50 words ---------------- */
+  /* ================= render: result ================= */
+  function addTag(text, cls) {
+    var s = el("span", cls || null, text);
+    $("res-tags").appendChild(s);
+  }
+
+  function renderResult(ch) {
+    var box = $("result");
+
+    if (state.track === "pure") {
+      if (!state.pure) { box.classList.add("hidden"); return; }
+      var w = PURE[state.pure.index];
+      $("res-ko").textContent = w[0];
+      $("res-ro").textContent = w[1];
+      $("res-han").textContent = "";
+      $("res-meaning").textContent = w[2] + ".";
+      $("res-source").textContent = "Pure Korean · " + (w[4] ? "rank #" + (state.pure.index + 1) : "rare");
+      $("stamp").textContent = w[0].slice(-1);
+      var tags = $("res-tags");
+      tags.innerHTML = "";
+      addTag("Pure Korean word");
+      if (w[4]) {
+        addTag("#" + (state.pure.index + 1) + " in births");
+        addTag(w[4].toLocaleString("en-US") + " births 2008–2019");
+      } else {
+        addTag("Outside the registered list");
+      }
+      $("shift").classList.add("hidden");
+      $("arcwrap").classList.add("hidden");
+      box.classList.remove("hidden");
+      return;
+    }
+
+    if (state.pick < 0 || !state.cands[state.pick]) { box.classList.add("hidden"); return; }
+
+    var sur = SURNAMES[state.surname];
+    var c = state.cands[state.pick];
+    var full = sur.ko + c.hangul;
+    var roman = sur.ro + " " + c.roman;
+
+    $("res-ko").textContent = full;
+    $("res-ro").textContent = roman;
+    $("res-han").innerHTML = "";
+    $("res-han").appendChild(document.createTextNode(sur.han + " " + sur.s + " · " + c.hanja.charAt(0) + " " + c.a.s + " · " + c.hanja.charAt(1) + " " + c.b.s));
+    $("res-han").appendChild(el("em", null, "   " + c.g.jeong + "획 total"));
+    $("res-meaning").textContent = c.a.m + " + " + c.b.m + ".";
+    $("res-source").textContent = "Saju track · " + sur.ko + " " + sur.share + "% of Korea";
+    $("stamp").textContent = c.hangul.slice(-1);
+    $("res-tags").innerHTML = "";
+    addTag(ELEM[c.elA].en + " + " + ELEM[c.elB].en, "warm");
+    addTag(c.g.won + " · " + c.g.hyeong + " · " + c.g.i + " · " + c.g.jeong);
+    addTag(c.goodN >= 4 ? "4/4 auspicious" : (c.goodN === 3 ? "3/4 auspicious" : "mixed"), c.goodN >= 4 ? "good" : "half");
+
+    renderShift(ch, c);
+    renderArc(ch, c);
+
+    box.classList.remove("hidden");
+  }
+
+  function renderShift(ch, c) {
+    var wrap = $("shift");
+    $("shift-title").innerHTML = "";
+    $("shift-title").appendChild(document.createTextNode("How "));
+    $("shift-title").appendChild(el("span", "ko", SURNAMES[state.surname].ko + c.hangul));
+    $("shift-title").appendChild(document.createTextNode(" shifts your life's energy"));
+
+    var before = {};
+    ORDER.forEach(function (k) { before[k] = ch.share[k]; });
+
+    var aw = { wood: ch.w.wood, fire: ch.w.fire, earth: ch.w.earth, metal: ch.w.metal, water: ch.w.water };
+    aw[elemOfSyllable(c.hangul.charAt(0))] += 1.2;
+    aw[strokeEl(c.a.s)] += 0.8;
+    aw[elemOfSyllable(c.hangul.charAt(1))] += 1.2;
+    aw[strokeEl(c.b.s)] += 0.8;
+    var totalAfter = 12;
+    var after = {};
+    ORDER.forEach(function (k) { after[k] = aw[k] / totalAfter * 100; });
+
+    var cmp = $("cmp");
+    cmp.innerHTML = "";
+    ORDER.forEach(function (k) {
+      var row = el("div", "crow");
+      var lab = el("span", "clab", ELEM[k].en);
+      lab.style.color = ELEM[k].c;
+
+      var bars = el("span", "cbars");
+      var cb1 = el("span", "cb before");
+      var i1 = el("i");
+      i1.style.width = Math.max(1, before[k]).toFixed(1) + "%";
+      cb1.appendChild(i1);
+      var cb2 = el("span", "cb after");
+      var i2 = el("i");
+      i2.style.width = Math.max(1, after[k]).toFixed(1) + "%";
+      i2.style.background = ELEM[k].c;
+      cb2.appendChild(i2);
+      bars.appendChild(cb1);
+      bars.appendChild(cb2);
+
+      var num = el("span", "cnum");
+      num.appendChild(document.createTextNode(Math.round(before[k]) + "% → "));
+      num.appendChild(el("em", null, Math.round(after[k]) + "%"));
+
+      row.appendChild(lab);
+      row.appendChild(bars);
+      row.appendChild(num);
+      cmp.appendChild(row);
+    });
+
+    var topBefore = ch.dom;
+    var thin = ch.deficits[0];
+    var addedKeys = [];
+    [elemOfSyllable(c.hangul.charAt(0)), elemOfSyllable(c.hangul.charAt(1))].forEach(function (k) {
+      if (addedKeys.indexOf(k) < 0) { addedKeys.push(k); }
+    });
+
+    var s1 = "You were born a " + ELEM[ch.dayEl].en + " day — " + ELEM[ch.dayEl].day + ". "
+      + ELEM[topBefore].en + " runs strongest at " + Math.round(before[topBefore]) + "%, while "
+      + ELEM[thin].en + " sits thinnest at " + Math.round(before[thin]) + "%. ";
+
+    var gained = Math.round(after[thin]) - Math.round(before[thin]);
+    var clauses = addedKeys.map(function (k) {
+      return ELEM[k].en + " brings " + ELEM[k].adds;
+    });
+    var domBefore = Math.round(before[topBefore]);
+    var domAfter = Math.round(after[topBefore]);
+    var s2 = clauses.join(". ") + ". "
+      + ELEM[thin].en + " lifts from " + Math.round(before[thin]) + "% to " + Math.round(after[thin]) + "%"
+      + (gained >= 4 ? ", and the field evens out." : " — the lean is gentler, not gone.");
+    if (addedKeys.indexOf(topBefore) < 0 && domBefore - domAfter >= 2) {
+      s2 += " " + ELEM[topBefore].en + " gives up a little room (" + domBefore + "% to " + domAfter + "%) so the rest can breathe.";
+    }
+
+    $("shift-read").textContent = s1 + s2;
+
+    var bBefore = 100 - Math.round(Math.max.apply(null, ORDER.map(function (k) { return before[k]; })) - Math.min.apply(null, ORDER.map(function (k) { return before[k]; })));
+    var bAfter = 100 - Math.round(Math.max.apply(null, ORDER.map(function (k) { return after[k]; })) - Math.min.apply(null, ORDER.map(function (k) { return after[k]; })));
+    $("bal-num").textContent = bBefore + " → " + bAfter + (bAfter > bBefore ? "  ↑" : (bAfter < bBefore ? "  ↓" : "  –"));
+
+    wrap.classList.remove("hidden");
+  }
+
+  function renderArc(ch, c) {
+    var g = c.g;
+    var stages = [
+      { label: "Early years", range: "1–20 · 원격", nums: [g.won], note: "How you are seen before you have a say in it." },
+      { label: "Prime years", range: "21–60 · 형격 · 이격", nums: [g.hyeong, g.i], note: "Career and love, read side by side." },
+      { label: "Later years", range: "61+ · 정격", nums: [g.jeong], note: "What stays when the noise stops." }
+    ];
+
+    var arcs = $("arcs");
+    arcs.innerHTML = "";
+
+    stages.forEach(function (st, si) {
+      var primary = normNum(st.nums[0]);
+      var num = NUMS[primary] || NUMS[1];
+      var elKey = strokeEl(st.nums[0]);
+      var tone = toneOf(st.nums[0]);
+
+      var card = el("div", "arc");
+      card.style.borderLeftColor = ELEM[elKey].c;
+
+      var head = el("div", "arc-stage");
+      head.appendChild(el("span", null, st.label + " · " + st.range.replace(" · ", " ")));
+      var chip = el("span", "arc-el", ELEM[elKey].han + " " + ELEM[elKey].en);
+      chip.style.background = ELEM[elKey].c;
+      head.appendChild(chip);
+      card.appendChild(head);
+
+      var line = el("p", "arc-num");
+      line.appendChild(document.createTextNode(String(st.nums[0])));
+      var extra = st.nums.length > 1 ? " " + num[0] + " · " + (NUMS[normNum(st.nums[1])] || NUMS[1])[0] : " " + num[0];
+      line.appendChild(el("span", null, extra));
+      card.appendChild(line);
+
+      card.appendChild(el("p", "arc-title", num[1]));
+
+      var body = (tone === "bad" ? "A stretch to handle with care. " : "") + num[2]
+        + " Written in " + ELEM[elKey].en + ", this chapter moves by " + ELEM[elKey].stage + ".";
+      card.appendChild(el("p", "arc-body", body));
+
+      if (st.nums.length > 1) {
+        var second = NUMS[normNum(st.nums[1])] || NUMS[1];
+        card.appendChild(el("p", "arc-note", "Relationships read as " + st.nums[1] + " " + second[0] + " — " + second[1].toLowerCase() + "."));
+      }
+      arcs.appendChild(card);
+    });
+
+    var kws = $("arc-kws");
+    kws.innerHTML = "";
+    var first = (NUMS[normNum(g.won)] || NUMS[1])[1];
+    var second = (NUMS[normNum(g.hyeong)] || NUMS[1])[1];
+    var third = (NUMS[normNum(g.jeong)] || NUMS[1])[1];
+    [first, second, third, ELEM[ch.dayEl].en].forEach(function (t) {
+      kws.appendChild(el("span", null, t));
+    });
+
+    $("arc-title").textContent = SURNAMES[state.surname].ko + c.hangul + ", read across a lifetime";
+    $("arcwrap").classList.remove("hidden");
+  }
+
+  /* ================= pure track ================= */
   var pureButtons = [];
 
   function renderPureChips() {
     var box = $("pure-chips");
     PURE_CATS.forEach(function (c) {
-      var b = document.createElement("button");
+      var b = el("button", "chip", c.label);
       b.type = "button";
-      b.className = "chip";
-      b.textContent = c.label;
       b.setAttribute("aria-pressed", c.key === state.pureCat ? "true" : "false");
       b.addEventListener("click", function () {
         state.pureCat = c.key;
@@ -871,35 +1751,21 @@
       b.setAttribute("aria-label", w[0] + ", " + w[1] + ", " + w[2]);
 
       if (w[4]) {
-        var rk = document.createElement("span");
-        rk.className = "word-rank";
-        rk.textContent = "#" + (idx + 1);
-        b.appendChild(rk);
+        b.appendChild(el("span", "word-rank", "#" + (idx + 1)));
       }
 
-      var ko = document.createElement("span");
-      ko.className = "word-ko";
+      var ko = el("span", "word-ko", w[0]);
       ko.lang = "ko";
-      ko.textContent = w[0];
-
-      var ro = document.createElement("span");
-      ro.className = "word-ro";
-      ro.textContent = w[1];
-
-      var m = document.createElement("span");
-      m.className = "word-m";
-      m.textContent = w[2];
-
       b.appendChild(ko);
-      b.appendChild(ro);
-      b.appendChild(m);
+      b.appendChild(el("span", "word-ro", w[1]));
+      b.appendChild(el("span", "word-m", w[2]));
 
       b.addEventListener("click", function () {
-        state.pure = { index: idx, rank: idx + 1, births: w[4] };
+        state.pure = { index: idx, births: w[4] };
         Array.prototype.forEach.call(grid.children, function (c) {
           c.setAttribute("aria-pressed", c === b ? "true" : "false");
         });
-        renderResult(pillarFor($("dob").value));
+        renderResult(buildChart($("dob").value));
         scrollToResult();
       });
 
@@ -908,20 +1774,17 @@
     });
   }
 
-  /* ---------------- fonts ---------------- */
+  /* ================= fonts ================= */
   var fontButtons = [];
 
   function renderFonts() {
     var box = $("font-pills");
     FONTS.forEach(function (f, i) {
-      var b = document.createElement("button");
+      var b = el("button", "pill");
       b.type = "button";
-      b.className = "pill";
       b.setAttribute("aria-pressed", i === state.font ? "true" : "false");
       b.appendChild(document.createTextNode(f.label + " "));
-      var small = document.createElement("small");
-      small.textContent = f.tag;
-      b.appendChild(small);
+      b.appendChild(el("small", null, f.tag));
       b.addEventListener("click", function () {
         state.font = i;
         fontButtons.forEach(function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
@@ -932,58 +1795,14 @@
     });
   }
 
-  /* ---------------- result ---------------- */
-  function renderResult(p) {
-    var koEl = $("res-ko");
-    var roEl = $("res-ro");
-    var mEl = $("res-meaning");
-    var tags = $("res-tags");
-    var src = $("res-source");
-    var stamp = $("stamp");
-
-    tags.innerHTML = "";
-
-    if (state.track === "pure" && state.pure) {
-      var w = PURE[state.pure.index];
-      koEl.textContent = w[0];
-      roEl.textContent = w[1];
-      mEl.textContent = w[2] + ".";
-      src.textContent = "Pure Korean · " + (w[4] ? "rank #" + (state.pure.index + 1) : "rare");
-
-      addTag("Pure Korean word");
-      if (w[4]) { addTag("#" + (state.pure.index + 1) + " in births"); addTag(w[4].toLocaleString("en-US") + " births 2008–2019"); }
-      else { addTag("Outside the registered list"); }
-      stamp.textContent = w[0].slice(-1);
-      return;
-    }
-
-    var sur = SURNAMES[state.surname];
-    var n = state.two[state.pick] || GIVEN[0];
-    koEl.textContent = sur.ko + n.ko;
-    roEl.textContent = sur.ro + " " + n.ro;
-    mEl.textContent = n.m;
-    src.textContent = "Saju track · " + sur.ko + " " + sur.share + "% of Korea";
-
-    addTag(EL_EN[n.el[0]] + " + " + EL_EN[n.el[1]]);
-    addTag(p.year + " " + p.stem.ko + p.branch.ko);
-    addTag(p.pair);
-    stamp.textContent = n.ko.slice(-1);
-  }
-
-  function addTag(text) {
-    var s = document.createElement("span");
-    s.textContent = text;
-    $("res-tags").appendChild(s);
-  }
-
+  /* ================= misc ================= */
   function scrollToResult() {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var el = $("result");
-    if (!el) { return; }
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var node = $("result");
+    if (!node) { return; }
+    node.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
-  /* ---------------- tabs ---------------- */
   function switchTrack(track) {
     state.track = track;
     var isSaju = track === "saju";
@@ -991,10 +1810,9 @@
     $("tab-pure").setAttribute("aria-selected", isSaju ? "false" : "true");
     $("panel-saju").classList.toggle("hidden", !isSaju);
     $("panel-pure").classList.toggle("hidden", isSaju);
-    renderResult(pillarFor($("dob").value));
+    renderResult(buildChart($("dob").value));
   }
 
-  /* ---------------- copy ---------------- */
   function copyName() {
     var text = $("res-ko").textContent + " (" + $("res-ro").textContent + ")";
     var btn = $("btn-copy");
@@ -1002,14 +1820,7 @@
       btn.textContent = "Copied ✓";
       window.setTimeout(function () { btn.textContent = "Copy my name"; }, 1600);
     };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
-
-    function fallback() {
+    var fallback = function () {
       var ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "readonly");
@@ -1019,64 +1830,50 @@
       ta.select();
       try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Press and hold to copy"; }
       document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
     }
   }
 
-  /* ---------------- init ---------------- */
+  /* ================= init ================= */
   function init() {
     renderSurnames();
-    renderStyles();
+    renderMoods();
     renderPureChips();
     renderWords();
     renderFonts();
-    buildTwo();
-    updatePillarLine();
+    state.dob = $("dob").value || "2003-08-21";
+    rebuildCands();
 
     $("dob").addEventListener("change", function () {
-      updatePillarLine();
-      buildTwo();
+      state.dob = $("dob").value;
+      rebuildCands();
     });
-    $("dob").addEventListener("input", updatePillarLine);
+    $("dob").addEventListener("input", function () {
+      if (!$("dob").value) { return; }
+      state.dob = $("dob").value;
+      rebuildCands();
+    });
 
     $("tab-saju").addEventListener("click", function () { switchTrack("saju"); });
     $("tab-pure").addEventListener("click", function () { switchTrack("pure"); });
 
-    $("btn-saju").addEventListener("click", function () {
-      buildTwo();
-      scrollToResult();
-    });
-
     $("btn-again").addEventListener("click", function () {
       if (state.track === "pure" && state.pure) {
-        state.pure = { index: (state.pure.index + 7) % PURE.length, rank: 0, births: null };
+        state.pure = { index: (state.pure.index + 7) % PURE.length, births: null };
         renderWords();
-        renderResult(pillarFor($("dob").value));
-      } else {
-        state.pick = state.pick === 0 ? 1 : 0;
-        renderTwoPicks(pillarFor($("dob").value));
-        renderResult(pillarFor($("dob").value));
+        renderResult(buildChart($("dob").value));
+      } else if (state.cands.length) {
+        state.pick = (state.pick + 1) % state.cands.length;
+        renderCands(buildChart($("dob").value));
+        renderResult(buildChart($("dob").value));
       }
     });
 
     $("btn-copy").addEventListener("click", copyName);
-  }
-
-  function updatePillarLine() {
-    var p = pillarFor($("dob").value);
-    var line = $("year-pillar");
-    line.innerHTML = "";
-    var k = document.createElement("span");
-    k.className = "k";
-    k.textContent = p.label;
-    var t1 = document.createElement("span");
-    t1.className = "tag";
-    t1.textContent = p.pair;
-    var t2 = document.createElement("span");
-    t2.className = "tag";
-    t2.textContent = "looking for " + EL_EN[p.feeds] + " + " + EL_EN[p.produces];
-    line.appendChild(k);
-    line.appendChild(t1);
-    line.appendChild(t2);
   }
 
   if (document.readyState === "loading") {
@@ -1084,6 +1881,19 @@
   } else {
     init();
   }
+
+  /* quiet QA hook — no user data, nothing sent anywhere */
+  window.__knaming = {
+    chart: buildChart,
+    generate: function (si, iso, mood) {
+      var ch = buildChart(iso);
+      if (mood) { state.mood = mood; }
+      var list = generate(SURNAMES[si].s, ch.targets);
+      return { surname: SURNAMES[si].ko, targets: ch.targets, count: list.length, names: list.map(function (r) { return r.hangul; }) };
+    },
+    errors: ERRORS,
+    state: state
+  };
 })();
 </script>
 </body>
