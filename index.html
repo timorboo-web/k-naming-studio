@@ -114,7 +114,7 @@
   .hero h1{
     margin:0 0 10px;font-size:26px;line-height:1.24;font-weight:800;letter-spacing:-0.025em;
   }
-  .hero h1 .hl{color:var(--terra);}
+  .hero h1 .hl{color:var(--terra);background:linear-gradient(transparent 64%, #F9DDD4 64%);padding:0 2px;border-radius:4px;}
   .hero .lede{
     margin:10px auto 0;max-width:344px;font-size:12.5px;line-height:1.62;color:var(--muted);
   }
@@ -166,9 +166,10 @@
   .step{display:flex;align-items:flex-start;gap:9px;margin:0 0 9px;}
   .step + .step,.block-start{margin-top:20px;}
   .step-no{
-    flex:0 0 auto;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;
-    border-radius:50%;background:var(--terra-soft);color:var(--terra);
-    font-size:11px;font-weight:800;line-height:1;
+    flex:0 0 auto;display:grid;place-items:center;width:21px;height:21px;margin-top:1px;
+    border-radius:6px;background:var(--terra);color:#fff;
+    font-size:11px;font-weight:800;line-height:1;transform:rotate(-4deg);
+    box-shadow:0 2px 6px -2px rgba(200,75,49,.55);
   }
   .step h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-0.01em;}
   .step p{margin:1px 0 0;font-size:11.5px;color:var(--muted);}
@@ -290,14 +291,14 @@
   /* ---------- buttons ---------- */
   .btn{
     display:flex;align-items:center;justify-content:center;gap:6px;
-    width:100%;padding:13px 14px;border:0;border-radius:12px;cursor:pointer;
+    width:100%;padding:13px 14px;border:0;border-radius:14px;cursor:pointer;
     font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.3;
     text-align:center;text-decoration:none;
-    transition:transform .12s ease,background .15s ease;
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .15s ease,box-shadow .15s ease;
   }
-  .btn:active{transform:translateY(1px);}
-  .btn-primary{background:var(--terra);color:#fff;box-shadow:0 6px 16px -12px rgba(200,75,49,.9);}
-  .btn-primary:hover{background:var(--terra-deep);}
+  .btn:active{transform:scale(.97) translateY(1px);}
+  .btn-primary{background:linear-gradient(180deg,#D6593E 0%,#C84B31 100%);color:#fff;box-shadow:0 8px 18px -10px rgba(200,75,49,.85);}
+  .btn-primary:hover{background:linear-gradient(180deg,#C84B31 0%,#A93D26 100%);transform:translateY(-1px);}
   .btn-ghost{background:var(--card-soft);color:var(--ink);border:1px solid var(--line);}
   .btn-ghost:hover{background:#F3EDE1;}
   .btn-block{margin-top:14px;}
@@ -307,26 +308,32 @@
   .cand{
     appearance:none;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
     display:grid;grid-template-columns:1fr auto;gap:0 8px;
-    background:var(--card-soft);border:1.5px solid var(--line-soft);border-radius:13px;
-    padding:11px 12px;transition:all .15s ease;
+    background:var(--card-soft);border:1.5px solid var(--line-soft);border-radius:15px;
+    padding:12px 13px;
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1),border-color .15s ease,background .15s ease,box-shadow .15s ease;
   }
-  .cand-ko{font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.25;}
+  .cand:hover{border-color:#D9CDB8;transform:translateY(-1px);}
+  .cand:active{transform:scale(.985);}
+  .cand-ko{font-size:21px;font-weight:800;letter-spacing:.01em;line-height:1.25;}
   .cand-ko small{font-size:11px;font-weight:700;color:#8B8578;margin-left:4px;letter-spacing:0;}
   .cand-badge{
     align-self:start;font-size:9px;font-weight:800;letter-spacing:.04em;
     color:#4C6683;background:#EDF2F7;border-radius:999px;padding:3px 7px;white-space:nowrap;
   }
   .cand-badge.top{color:#fff;background:var(--celadon);}
-  .cand-ro{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px;}
-  .cand-hj{grid-column:1 / -1;font-family:"Gowun Batang",serif;font-size:12px;color:#4B4740;margin-top:5px;line-height:1.45;}
+  .cand-ro{font-size:11px;color:var(--muted);font-weight:700;margin-top:1px;letter-spacing:.01em;}
+  /* card stays light: letters, sound and meaning first; stroke details open on pick */
+  .cand-hj{display:none;grid-column:1 / -1;font-family:"Gowun Batang",serif;font-size:12px;color:#4B4740;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line-soft);line-height:1.45;}
   .cand-hj em{font-style:normal;color:#8B8578;font-size:10.5px;font-family:"Noto Sans KR",sans-serif;}
-  .cand-mean{grid-column:1 / -1;font-size:11px;line-height:1.45;color:#4B4740;margin-top:2px;}
+  .cand-mean{grid-column:1 / -1;font-size:12.5px;line-height:1.45;color:#3F3B35;font-weight:600;margin-top:3px;}
   .cand-num{
-    grid-column:1 / -1;margin-top:5px;font-size:9.5px;line-height:1.5;color:#8B8578;
+    display:none;grid-column:1 / -1;margin-top:4px;font-size:9.5px;line-height:1.5;color:#8B8578;
     font-variant-numeric:tabular-nums;letter-spacing:.01em;
   }
   .cand-num b{color:var(--terra);font-weight:800;}
-  .cand[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);}
+  .cand[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);box-shadow:0 6px 16px -12px rgba(200,75,49,.55);animation:kn-pop .18s ease;}
+  .cand[aria-pressed="true"] .cand-hj,.cand[aria-pressed="true"] .cand-num{display:block;}
+  @keyframes kn-pop{0%{transform:scale(.98);}100%{transform:scale(1);}}
 
   /* ---------- two picks (pure track reuse) ---------- */
   .two-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
@@ -405,15 +412,17 @@
   }
   .word{
     appearance:none;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);
-    position:relative;padding:9px 9px 10px;border-radius:10px;
-    background:var(--card-soft);border:1px solid var(--line-soft);
-    transition:all .15s ease;
+    position:relative;padding:10px 10px 11px;border-radius:12px;
+    background:var(--card-soft);border:1.5px solid var(--line-soft);
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1),border-color .15s ease,background .15s ease,box-shadow .15s ease;
   }
-  .word-ko{display:block;font-size:14.5px;font-weight:800;line-height:1.3;}
+  .word:hover{border-color:#D9CDB8;transform:translateY(-1px);}
+  .word:active{transform:scale(.985);}
+  .word-ko{display:block;font-size:16px;font-weight:800;line-height:1.3;}
   .word-ro{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;}
-  .word-m{display:block;font-size:10px;line-height:1.35;color:#4B4740;margin-top:3px;}
+  .word-m{display:block;font-size:10.5px;font-weight:600;line-height:1.4;color:#3F3B35;margin-top:3px;}
   .word-rank{position:absolute;top:7px;right:8px;font-size:9px;font-weight:800;color:var(--celadon);}
-  .word[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);}
+  .word[aria-pressed="true"]{background:#FDF3EF;border-color:var(--terra);box-shadow:0 6px 16px -12px rgba(200,75,49,.55);}
   .word[aria-pressed="true"] .word-rank{color:var(--terra);}
 
   /* ---------- result ---------- */
@@ -553,6 +562,41 @@
   .share .btn + .btn{margin-top:8px;}
   .share .tiny{margin:10px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);}
 
+  /* ---------- tip badge & collapsible notes ---------- */
+  .tip{
+    display:flex;align-items:flex-start;gap:8px;
+    margin:10px 0 12px;padding:10px 12px;border-radius:13px;
+    background:linear-gradient(180deg,#FFF9EA 0%,#FCF2DC 100%);
+    border:1px solid #F1DDB0;
+    font-size:11.5px;font-weight:700;line-height:1.55;color:#5A4A28;
+  }
+  .tip-badge{
+    flex:none;display:inline-block;margin-top:1px;padding:2px 7px;border-radius:6px;
+    background:var(--terra);color:#fff;font-size:9px;font-weight:800;letter-spacing:.05em;
+    line-height:1.35;transform:rotate(-4deg);box-shadow:0 2px 5px -2px rgba(200,75,49,.6);
+  }
+  .tip-text{display:block;min-width:0;overflow-wrap:break-word;}
+
+  details.more{
+    margin:10px 0 0;padding:0 12px;border-radius:12px;
+    background:var(--card-soft);border:1px solid var(--line-soft);
+  }
+  details.more summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 0;font-size:11px;font-weight:800;color:var(--muted);
+  }
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more summary::after{content:"+";color:var(--terra);font-size:15px;line-height:1;font-weight:800;}
+  details.more[open] summary::after{content:"–";}
+  details.more summary:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;border-radius:6px;}
+  details.more > .note{margin:0 0 11px;padding-top:8px;border-top:1px dashed var(--line-soft);}
+  details.more > .lede{margin:0 0 12px;padding-top:8px;border-top:1px dashed var(--line-soft);max-width:none;text-align:left;font-size:12px;line-height:1.62;color:var(--muted);}
+  details.more.hero-more{max-width:352px;margin:10px auto 0;text-align:center;}
+  details.more.hero-more summary{justify-content:center;gap:5px;color:var(--celadon);}
+  details.more.hero-more summary::after{content:"▾";font-size:11px;}
+  details.more.hero-more[open] summary::after{content:"▴";}
+  details.more.hero-more[open] summary{justify-content:flex-start;text-align:left;}
+
   /* ---------- footer ---------- */
   details.how{
     background:var(--card-soft);border:1px solid var(--line-soft);border-radius:13px;
@@ -607,7 +651,10 @@
       <p data-i18n="formula1"><b>Saju &amp; Five Elements</b> = your natural energy map.</p>
       <p data-i18n="formula2"><b>Your Korean name</b><span class="arrow">=</span>the keyword that tunes it.</p>
     </div>
-    <p class="lede" data-i18n="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — or let you pick from 100 pure Korean words. Compare both and see what the name does to that balance.</p>
+    <details class="more hero-more">
+      <summary data-i18n="moreHow">How it works</summary>
+      <p class="lede" data-i18n="lede">Your birthday holds a balance of Wood, Fire, Earth, Metal and Water. We read it, then build five names from real hanja and classical stroke counts — or let you pick from 100 pure Korean words. Compare both and see what the name does to that balance.</p>
+    </details>
     <ul class="free-row">
       <li data-i18n="pillFree">100% free</li>
       <li data-i18n="pillNoSignup">No sign-up</li>
@@ -621,11 +668,15 @@
       <span class="step-no" aria-hidden="true">1</span>
       <div>
         <h2 data-i18n="step1Title">Pick your surname</h2>
-        <p data-i18n="step1Sub">Bar = share of Korea's population (통계청 2015) · hanja + classical stroke count</p>
+        <p data-i18n="step1Sub">Top 20 surnames · tap one to start</p>
       </div>
     </div>
+    <div class="tip"><span class="tip-badge" data-i18n="tipBadge">TIP</span><span class="tip-text" data-i18n="surnameTip">Can't decide? ① Pick the surname of a Korean singer or actor you like · ② Go with the most common — Kim, Lee, Park · ③ Or just pick the one whose letter shape you like best!</span></div>
     <div class="surname-list" id="surname-bars" role="group" aria-label="Korean surnames, top 20 by share of population" data-i18n-aria="ariaSurnames"></div>
-    <p class="note" data-i18n="surnameNote">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans. The stroke count beside each hanja is the <b>원획</b> number a naming studio uses, not the number in a pocket dictionary.</p>
+    <details class="more">
+      <summary data-i18n="moreSurname">About these numbers &amp; strokes</summary>
+      <p class="note" data-i18n="surnameNote">The top 20 surnames cover about <b>78%</b> of Korea. 김 alone is <b>1 in 5</b> Koreans. The stroke count beside each hanja is the <b>원획</b> number a naming studio uses, not the number in a pocket dictionary.</p>
+    </details>
   </section>
 
   <!-- ============ STEP 2 · BIRTHDAY ============ -->
@@ -634,7 +685,7 @@
       <span class="step-no" aria-hidden="true">2</span>
       <div>
         <h2 data-i18n="step2Title">Your birthday</h2>
-        <p data-i18n="step2Sub">The day you were born carries its own element — the starting point of a saju reading</p>
+        <p data-i18n="step2Sub">Your birthday sets the starting point</p>
       </div>
     </div>
     <label class="field" for="dob" data-i18n="dobLabel">Birth date</label>
@@ -643,7 +694,10 @@
     <p class="pill-line" id="pill-season"></p>
     <div class="map" id="energy-map" role="img" aria-label="Your five element balance" data-i18n-aria="ariaMap"></div>
     <div class="need" id="need-box"></div>
-    <p class="note" data-i18n="chartNote">Five positions are read here — year stem, year branch, month branch, day stem (you) and day branch. No birth time is needed. The 100 pure Korean words do not depend on this date.</p>
+    <details class="more">
+      <summary data-i18n="moreChart">How this chart is read</summary>
+      <p class="note" data-i18n="chartNote">Five positions are read here — year stem, year branch, month branch, day stem (you) and day branch. No birth time is needed. The 100 pure Korean words do not depend on this date.</p>
+    </details>
   </section>
 
   <!-- ============ STEP 3 · TWO TRACKS ============ -->
@@ -652,7 +706,7 @@
       <span class="step-no" aria-hidden="true">3</span>
       <div>
         <h2 data-i18n="step3Title">Pick one from each track</h2>
-        <p data-i18n="step3Sub">A hanja name built for your chart, a pure Korean word, or both — then compare them. Hanja-based names are still the majority in every generation in Korea, and pure Korean names without hanja are on the rise.</p>
+        <p data-i18n="step3Sub">Pick a hanja name built for your chart, a pure Korean word, or both.</p>
       </div>
     </div>
 
@@ -669,16 +723,20 @@
 
     <div id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
       <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference" data-i18n-aria="ariaMoods"></div>
+      <div class="tip"><span class="tip-badge" data-i18n="tipBadge">TIP</span><span class="tip-text" id="cand-note">Tap the name that sounds most like you ✨</span></div>
       <div class="cands" id="cands"></div>
-      <p class="note" id="cand-note">Pick one to see what it does to your balance — and how it reads across a lifetime.</p>
     </div>
 
     <div id="panel-pure" class="hidden" role="tabpanel" aria-labelledby="tab-pure">
       <div class="chips" id="pure-chips" role="group" aria-label="Filter pure Korean words" data-i18n-aria="ariaPureFilter"></div>
       <div class="pager" id="pure-pager" role="group" aria-label="Pages of pure Korean names" data-i18n-aria="ariaPager"></div>
+      <div class="tip"><span class="tip-badge" data-i18n="tipBadge">TIP</span><span class="tip-text" data-i18n="pureTip">Tap the word that makes you smile ✨</span></div>
       <div class="grid-50" id="pure-grid" role="group" aria-label="Pure Korean word names" data-i18n-aria="pureAria"></div>
       <p class="count-line" id="pure-count"></p>
-      <p class="note" data-i18n="pureNote">Names 1–50 carry the number of registered births in Korea (2008–2019, 대법원). 51–100 are words Koreans still name children after that fall outside that published list — kept for their meaning, not their count. Pure Korean names are still a growing minority: hanja-based names remain the majority in every generation (about 85% or more), while Hangul-only names rose from 3.5% of newborns in 2008 to 14.8% in 2022 (Supreme Court birth records).</p>
+      <details class="more">
+        <summary data-i18n="morePure">About these 100 words</summary>
+        <p class="note" data-i18n="pureNote">Names 1–50 carry the number of registered births in Korea (2008–2019, 대법원). 51–100 are words Koreans still name children after that fall outside that published list — kept for their meaning, not their count. Pure Korean names are still a growing minority: hanja-based names remain the majority in every generation (about 85% or more), while Hangul-only names rose from 3.5% of newborns in 2008 to 14.8% in 2022 (Supreme Court birth records).</p>
+      </details>
     </div>
 
     <div class="tray">
@@ -811,7 +869,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=16"></script>
+<script src="i18n.js?v=17"></script>
 <script>
 (function () {
   "use strict";
