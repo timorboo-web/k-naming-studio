@@ -15,6 +15,7 @@
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="pt_BR" />
 <meta property="og:image" content="https://timorboo-web.github.io/k-naming-studio/og-image.png" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="720" />
@@ -90,7 +91,7 @@
 
   /* ---------- language switch ---------- */
   .langbar{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
     background:var(--card-soft);border:1px solid var(--line-soft);
     padding:3px;border-radius:11px;margin:4px 0 0;
   }
@@ -106,6 +107,7 @@
   html[lang="ja"] body{font-family:"Noto Sans JP","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
   html[lang="ja"] .mrow.is-day .mlab::after{content:"本人";}
   html[lang="es"] .mrow.is-day .mlab::after{content:"tú";}
+  html[lang="pt"] .mrow.is-day .mlab::after{content:"você";}
 
   /* ---------- hero ---------- */
   .hero{text-align:center;padding:12px 4px 14px;}
@@ -586,6 +588,7 @@
     <button class="lang" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
     <button class="lang" type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
     <button class="lang" type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+    <button class="lang" type="button" data-lang="pt" aria-pressed="false" lang="pt">PT</button>
   </div>
 
   <header class="hero">
@@ -795,7 +798,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
 <script>
 (function () {
   "use strict";
@@ -823,7 +826,7 @@
 
   /* ================= language ================= */
   var I18N = window.KN_I18N || { ui: {}, en: {}, elem: {}, hanja: {}, nums: {}, pure: {}, months: {} };
-  var LANGS = ["en", "ja", "es"];
+  var LANGS = ["en", "ja", "es", "pt"];
   var LANG = "en";
   var HEAD_EN = null;
 
@@ -902,10 +905,10 @@
     return s ? s.replace(/[a-zA-Z\u00C0-\u00FF]/, function (m) { return m.toUpperCase(); }) : s;
   }
 
-  /* element name as the subject of a sentence (Spanish needs its article) */
+  /* element name as the subject of a sentence (Spanish and Portuguese need the article) */
   function elemS(k) {
-    if (LANG !== "es") { return elemName(k); }
-    var e = I18N.elem[k] && I18N.elem[k].es;
+    if (LANG !== "es" && LANG !== "pt") { return elemName(k); }
+    var e = I18N.elem[k] && I18N.elem[k][LANG];
     return (e && e.def) || elemName(k);
   }
 
@@ -955,11 +958,12 @@
 
   function detectLang() {
     var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-    var hit = String(location.search + location.hash).match(/lang=(en|ja|es)/i);
+    var hit = String(location.search + location.hash).match(/lang=(en|ja|es|pt)/i);
     if (hit) { return hit[1].toLowerCase(); }
     nav = String(nav).toLowerCase();
     if (nav.indexOf("ja") === 0) { return "ja"; }
     if (nav.indexOf("es") === 0) { return "es"; }
+    if (nav.indexOf("pt") === 0) { return "pt"; }
     return "en";
   }
 
@@ -1896,6 +1900,7 @@
     var d = new Date(ch.y, ch.m - 1, ch.d);
     if (LANG === "ja") { return ch.y + "年" + ch.m + "月" + ch.d + "日"; }
     if (LANG === "es") { return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }); }
+    if (LANG === "pt") { return d.toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }); }
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
