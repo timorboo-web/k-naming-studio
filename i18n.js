@@ -80,6 +80,7 @@ window.KN_I18N = {
       shareShare: 'IGストーリーでシェア＆@k.naming.studio をタグ 🤍',
       shareDM: 'IGのユーザー名も欲しい？ @k.naming.studio にDM',
       shareTiny: 'ここで出た名前はすべて無料で持って帰れます。保存もされず、メールも聞きません。ページを閉じれば忘れられます。',
+      viralShare: '名前が決まったら、韓国人の友達に教えてみてください。きっとびっくりしてひっくり返りますよ。😄',
 
       howSummary: 'この名前の根拠',
       how1: '<b>姓の割合</b>は統計庁2015年の人口センサス（姓の全数調査は15年周期）。上位20姓で国の約78%を占めます。',
@@ -265,6 +266,7 @@ window.KN_I18N = {
       shareShare: 'Comparte en tu story de IG y etiqueta a @k.naming.studio 🤍',
       shareDM: '¿Quieres un usuario de IG a medida? DM a @k.naming.studio',
       shareTiny: 'Cada nombre de aquí es gratis y tuyo. No se guarda nada y no pedimos correo: la página te olvida al cerrar.',
+      viralShare: 'Cuando tengas tu nombre, díselo a un amigo coreano: ¡se va a quedar boquiabierto! 😄',
 
       howSummary: 'Cómo se revisan estos nombres',
       how1: '<b>Los porcentajes de apellidos</b> vienen del censo de población de 통계청 de 2015 (el recuento completo de apellidos va en ciclos de 15 años). Los 20 primeros cubren cerca del 78% del país.',
@@ -450,6 +452,7 @@ window.KN_I18N = {
       shareShare: 'Compartilhe no story do IG e marque @k.naming.studio 🤍',
       shareDM: 'Quer um @ de IG só seu? Mande DM para @k.naming.studio',
       shareTiny: 'Todo nome daqui é grátis e fica com você. Nada é salvo e não pedimos e-mail: a página esquece você quando você fecha.',
+      viralShare: 'Quando escolher seu nome, conte para um amigo coreano — ele vai cair para trás de surpresa! 😄',
 
       howSummary: 'Como esses nomes são verificados',
       how1: '<b>As porcentagens de sobrenomes</b> vêm do censo populacional de 통계청 de 2015 (a contagem completa de sobrenomes acontece a cada 15 anos). Os 20 primeiros cobrem cerca de 78% do país.',

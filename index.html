@@ -494,6 +494,16 @@
   }
   .linkbtn:hover{color:var(--ink);border-color:#CFC4AE;}
 
+  /* playful nudge under the copy button: tell a Korean friend */
+  .viral-share{
+    display:flex;align-items:flex-start;justify-content:center;gap:7px;
+    margin:12px 0 0;padding:9px 12px;border-radius:12px;
+    background:var(--terra-soft);border:1px solid rgba(200,75,49,.16);
+    font-size:11.5px;font-weight:700;line-height:1.55;color:var(--terra-deep);
+    text-align:left;overflow-wrap:break-word;
+  }
+  .viral-share .viral-emoji{flex:none;font-size:14px;line-height:1.35;}
+
   /* ---------- before → after ---------- */
   .shift{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);}
   .shift-title{margin:3px 0 0;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
@@ -737,6 +747,8 @@
     </div>
     <button class="linkbtn back-cmp" id="btn-back-cmp" type="button" data-i18n="btnBackCmp">← Compare again</button>
 
+    <p class="viral-share" id="viral-share"><span class="viral-emoji" aria-hidden="true">💬</span><span data-i18n="viralShare">Tell a Korean friend your new name—watch their jaw drop. 😄</span></p>
+
     <!-- Before → After -->
     <div class="shift hidden" id="shift">
       <p class="eyebrow" data-i18n="shiftEye">Before → After</p>
@@ -799,7 +811,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=15"></script>
+<script src="i18n.js?v=16"></script>
 <script>
 (function () {
   "use strict";
