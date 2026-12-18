@@ -682,6 +682,26 @@
   }
   .fb-empty,.fb-loading,.fb-loaderr{margin:10px 0 0;font-size:11.5px;color:var(--muted);text-align:center;}
   .fb-loaderr .fb-toggle{font-size:11.5px;}
+  /* creator reply under a note — hanji box with a seal-red edge */
+  .fb-reply{
+    margin:9px 0 0 12px;padding:9px 11px 8px;
+    background:var(--hangi);border:1px solid var(--line);
+    border-left:3px solid var(--terra);border-radius:4px 12px 12px 4px;
+  }
+  .fb-reply-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+  .fb-reply-seal{
+    flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;
+    background:var(--terra);color:var(--hangi);
+    font-family:"Gowun Batang",serif;font-size:10px;line-height:1;transform:rotate(-3deg);
+  }
+  .fb-reply-badge{font-size:11.5px;font-weight:800;color:var(--terra-deep);letter-spacing:.01em;overflow-wrap:anywhere;}
+  .fb-reply-label{
+    font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--terra-deep);background:var(--terra-soft);border-radius:999px;padding:1px 7px;
+  }
+  .fb-reply-time{font-size:10px;color:var(--muted);}
+  .fb-reply-msg{margin:6px 0 0;font-size:12px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--ink);}
+  .fb-reply .fb-foot{margin-top:6px;}
 
   /* ---------- viral extras: story card, ask friend, share link, chemistry ---------- */
   .btn-example{
@@ -1307,7 +1327,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=23"></script>
+<script src="i18n.js?v=24"></script>
 <script>
 (function () {
   "use strict";
@@ -3354,6 +3374,52 @@
         toggle.textContent = T("fbShowOriginal");
       }
     });
+
+    if (row.reply_text) {
+      var replyOriginal = String(row.reply_text || "");
+      var replySrc = fbDetectLang(replyOriginal);
+      var replyShown = (row.reply_translated && row.reply_translated_text && String(row.reply_translated_text) !== replyOriginal) ? String(row.reply_translated_text) : "";
+      var replyBox = el("div", "fb-reply");
+      var rHead = el("div", "fb-reply-head");
+      var rSeal = el("span", "fb-reply-seal", "答");
+      rSeal.setAttribute("aria-hidden", "true");
+      rHead.appendChild(rSeal);
+      rHead.appendChild(el("span", "fb-reply-badge", String(row.reply_by || "k-naming-studio")));
+      rHead.appendChild(el("span", "fb-reply-label", T("fbReplyLabel")));
+      var replyTime = fbTimeText(row.reply_at);
+      if (replyTime) { rHead.appendChild(el("span", "fb-reply-time", replyTime)); }
+      replyBox.appendChild(rHead);
+
+      var rp = el("p", "fb-reply-msg", replyShown ? replyShown : replyOriginal);
+      rp.setAttribute("lang", replyShown ? LANG : (replySrc === "zh" ? "zh" : replySrc));
+      replyBox.appendChild(rp);
+
+      var rFoot = el("div", "fb-foot");
+      var rBadge = el("span", "fb-tr-badge", "🌐 " + T("fbTranslated"));
+      rBadge.hidden = !replyShown;
+      var rToggle = el("button", "fb-toggle", T("fbShowOriginal"));
+      rToggle.type = "button";
+      rToggle.hidden = !replyShown;
+      rFoot.appendChild(rBadge);
+      rFoot.appendChild(rToggle);
+      replyBox.appendChild(rFoot);
+
+      rToggle.addEventListener("click", function () {
+        var showingReplyOriginal = rToggle.getAttribute("aria-pressed") === "true";
+        if (!showingReplyOriginal) {
+          rToggle.setAttribute("aria-pressed", "true");
+          rp.textContent = replyOriginal;
+          rp.setAttribute("lang", replySrc === "zh" ? "zh" : replySrc);
+          rToggle.textContent = T("fbShowTrans");
+        } else {
+          rToggle.setAttribute("aria-pressed", "false");
+          rp.textContent = replyShown;
+          rp.setAttribute("lang", LANG);
+          rToggle.textContent = T("fbShowOriginal");
+        }
+      });
+      li.appendChild(replyBox);
+    }
     return li;
   }
 
