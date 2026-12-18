@@ -28,7 +28,7 @@ window.KN_I18N = {
       ariaMap: '五行のバランス',
 
       step3Title: 'それぞれのコースから1つずつ',
-      step3Sub: '命式からつくった漢字の名前と、純韓国語の名前。両方選んで並べて比べられます。',
+      step3Sub: '命式からつくった漢字の名前と、純韓国語の名前。両方選んで並べて比べられます。韓国では今もどの世代でも漢字ベースの名前が多数派で、漢字を使わない純韓国語の名前が増えています。',
       candNote: '1つ選ぶと、その名前が五行バランスと一生の流れをどう変えるかが見られます。',
       ariaMoods: '名前の雰囲気',
 
@@ -36,7 +36,7 @@ window.KN_I18N = {
 
       pureTitle: '純韓国語の名前 100',
       pureSub: '実際に名前として使われている言葉を、人気順に（出生届 2008〜2019）',
-      pureNote: '1〜50位には韓国の出生届の件数（2008〜2019・大法院）がついています。51〜100位は、その公表リストには入らないけれど今も名前として使われる言葉で、件数ではなく意味で選んだものです。',
+      pureNote: '1〜50位には韓国の出生届の件数（2008〜2019・大法院）がついています。51〜100位は、その公表リストには入らないけれど今も名前として使われる言葉で、件数ではなく意味で選んだものです。純韓国語の名前はまだ少数派で、漢字ベースの名前はどの世代でも多数派（約85%以上）。漢字なしの名前は2008年生まれの3.5%から2022年には14.8%へ増えました（大法院の出生届統計）。',
       pureAria: '純韓国語の名前',
       ariaPureFilter: '純韓国語の絞り込み',
       ariaPager: '純韓国語の名前のページ',
@@ -92,6 +92,7 @@ window.KN_I18N = {
       how8: '<b>重複はご自身で確認を。</b>ハンドル名を決める前にInstagramとTikTokのアプリで検索してください。IDが空いている保証はしていません。',
       how9: '<b>純韓国語の名前100</b>は、実際に名づけに使われている言葉です。1〜50位は2008〜2019年の出生届の件数（大法院・電子家族関係登録システム、2〜3字で30件以上の名前）がついています。51〜100位はその公開リストの外なので件数はなく、今も使われる古い言葉や作られた名前です。意味は標準国語大辞典に拠り、純韓国語の名前には漢字がありません。',
       how10: '<b>性別バッジ</b>（♂ 男性・♀ 女性・✦ 中性）は、その名前が韓国で実際にどう使われているかを示します。男子と女子の両方につけられる名前——2008〜2026年の大法院の出生届データで男女それぞれが約4分の1以上——を<b>中性</b>とし、古くからの名前は一般的な使われ方で判断しました。<b>男性</b>・<b>女性</b>の絞り込みには中性の名前も含まれます。',
+      how11: '<b>漢字の名前と純韓国語の名前——世代ごとの違い。</b>韓国ではどの世代でも漢字ベースの名前が多数派です。全体で85%以上、1990〜2000年代生まれで約83〜98%、10代（2008〜2015年生まれ）で92%以上、2022年生まれでも約85%。若い世代で変わったのはスタイルです。40代以上では世代を表す行列字（항렬자）や漢字の伝統的な意味を重んじる例が多かったのに対し、最近の親はやわらかい響きと現代的な名前を好むようになりました。漢字を使わない純韓国語の名前は、2008年の出生児の3.5%から2022年には14.8%へ約4倍に増えています（大法院の出生届統計、2022年が公表されている最新の年間比率。1990〜2000年代生まれは学術調査）。',
 
       madeIn: '済州（チェジュ）より ·',
       disclaimer: '名前はスタイルと物語であり、何かを保証するものではありません。',
@@ -212,7 +213,7 @@ window.KN_I18N = {
       ariaMap: 'Tu equilibrio de cinco elementos',
 
       step3Title: 'Elige uno de cada pista',
-      step3Sub: 'Un nombre de hanja hecho para tu carta, una palabra coreana pura, o los dos: luego los comparas.',
+      step3Sub: 'Un nombre de hanja hecho para tu carta, una palabra coreana pura, o los dos: luego los comparas. En Corea los nombres con hanja siguen siendo mayoría en todas las generaciones, y los nombres coreanos puros sin hanja van en aumento.',
       candNote: 'Elige uno para ver qué le hace a tu equilibrio y cómo se lee a lo largo de la vida.',
       ariaMoods: 'Sensación del nombre',
 
@@ -220,7 +221,7 @@ window.KN_I18N = {
 
       pureTitle: '100 palabras coreanas puras',
       pureSub: 'Palabras reales usadas como nombres, por popularidad (nacimientos 2008–2019)',
-      pureNote: 'Del 1 al 50 verás el número de nacimientos registrados en Corea (2008–2019, Corte Suprema). Del 51 al 100 son palabras que todavía se usan como nombre pero quedan fuera de esa lista publicada: las elegimos por su significado, no por su número.',
+      pureNote: 'Del 1 al 50 verás el número de nacimientos registrados en Corea (2008–2019, Corte Suprema). Del 51 al 100 son palabras que todavía se usan como nombre pero quedan fuera de esa lista publicada: las elegimos por su significado, no por su número. Los nombres coreanos puros siguen siendo minoría: los nombres con hanja son mayoría en todas las generaciones (alrededor del 85% o más), mientras que los nombres solo en hangul pasaron del 3,5% de los recién nacidos en 2008 al 14,8% en 2022 (registros de nacimiento del Tribunal Supremo).',
       pureAria: 'Palabras coreanas puras',
       ariaPureFilter: 'Filtro de palabras coreanas puras',
       ariaPager: 'Páginas de nombres coreanos puros',
@@ -276,6 +277,7 @@ window.KN_I18N = {
       how8: '<b>La exclusividad la revisas tú.</b> Antes de quedarte con un usuario, búscalo en las apps de Instagram y TikTok: nunca prometemos que un ID esté libre.',
       how9: '<b>Las 100 palabras coreanas puras</b> son nombres que los coreanos de verdad ponen. Del 1 al 50 llevan el número de nacimientos registrados entre 2008 y 2019 (Corte Suprema, nombres de dos y tres sílabas con 30 registros o más). Del 51 al 100 quedan fuera de esa lista publicada, así que no muestran cifra: son palabras antiguas y nombres inventados que se siguen usando. Los significados siguen el diccionario estándar coreano, y un nombre coreano puro no lleva hanja.',
       how10: '<b>Las etiquetas de género</b> (♂ Masculino · ♀ Femenino · ✦ Unisex) siguen el uso real de cada nombre en Corea. Se marca <b>Unisex</b> cuando lo reciben tanto niños como niñas —alrededor de una cuarta parte o más de los nacimientos registrados para cada género entre 2008 y 2026 en los datos del Tribunal Supremo—, y los nombres más antiguos se clasificaron por su uso común. <b>Masculino</b> y <b>Femenino</b> incluyen también los nombres unisex.',
+      how11: '<b>Nombres con hanja y nombres coreanos puros por generación.</b> En Corea los nombres con hanja siguen siendo mayoría en todas las generaciones: más del 85% en conjunto, entre el 83% y el 98% de quienes nacieron en los años 1990 y 2000, más del 92% de los adolescentes (nacidos en 2008–2015) y alrededor del 85% de los bebés nacidos en 2022. Lo que ha cambiado en las generaciones jóvenes es el estilo: mientras muchas personas de 40 años o más elegían hanja por los caracteres generacionales (항렬자) y sus significados clásicos, los padres de hoy prefieren sonidos más suaves y nombres de aire moderno. Los nombres coreanos puros sin hanja subieron del 3,5% de los recién nacidos en 2008 al 14,8% en 2022, unas cuatro veces más (datos de nacimiento del Tribunal Supremo de Corea; el 14,8% de 2022 es el último dato anual publicado, y para los nacidos en 1990–2000 se citan encuestas académicas).',
 
       madeIn: 'Hecho en Jeju ·',
       disclaimer: 'Un nombre es un estilo y una historia, no una garantía de nada.',
@@ -396,7 +398,7 @@ window.KN_I18N = {
       ariaMap: 'Seu equilíbrio dos cinco elementos',
 
       step3Title: 'Escolha um de cada trilha',
-      step3Sub: 'Um nome de hanja feito para o seu mapa, uma palavra coreana pura, ou os dois: depois você compara.',
+      step3Sub: 'Um nome de hanja feito para o seu mapa, uma palavra coreana pura, ou os dois: depois você compara. Na Coreia, nomes com hanja continuam sendo maioria em todas as gerações, e os nomes coreanos puros sem hanja estão crescendo.',
       candNote: 'Escolha um para ver o que ele faz com o seu equilíbrio e como é lido ao longo da vida.',
       ariaMoods: 'Sensação do nome',
 
@@ -404,7 +406,7 @@ window.KN_I18N = {
 
       pureTitle: '100 palavras coreanas puras',
       pureSub: 'Palavras de verdade usadas como nome, por popularidade (nascimentos 2008–2019)',
-      pureNote: 'Da 1ª à 50ª aparece o número de nascimentos registrados na Coreia (2008–2019, Suprema Corte). Da 51ª à 100ª são palavras que ainda viram nome mas ficam fora dessa lista publicada: escolhemos pelo significado, não pelo número.',
+      pureNote: 'Da 1ª à 50ª aparece o número de nascimentos registrados na Coreia (2008–2019, Suprema Corte). Da 51ª à 100ª são palavras que ainda viram nome mas ficam fora dessa lista publicada: escolhemos pelo significado, não pelo número. Nomes coreanos puros ainda são minoria: nomes com hanja são maioria em todas as gerações (cerca de 85% ou mais), enquanto nomes só em hangul passaram de 3,5% dos recém-nascidos em 2008 para 14,8% em 2022 (registros de nascimento da Suprema Corte).',
       pureAria: 'Palavras coreanas puras',
       ariaPureFilter: 'Filtro de palavras coreanas puras',
       ariaPager: 'Páginas de nomes coreanos puros',
@@ -460,6 +462,7 @@ window.KN_I18N = {
       how8: '<b>A exclusividade é você quem confere.</b> Antes de ficar com um @, procure nas apps do Instagram e do TikTok: nunca prometemos que um ID está livre.',
       how9: '<b>As 100 palavras coreanas puras</b> são nomes que coreanos de verdade dão. Da 1ª à 50ª vêm com o número de nascimentos registrados entre 2008 e 2019 (Suprema Corte, nomes de duas e três sílabas com 30 registros ou mais). Da 51ª à 100ª ficam fora dessa lista publicada, então não mostram número: são palavras antigas e nomes inventados que continuam em uso. Os significados seguem o dicionário padrão coreano, e nome coreano puro não tem hanja.',
       how10: '<b>As etiquetas de gênero</b> (♂ Masculino · ♀ Feminino · ✦ Unissex) seguem o uso real de cada nome na Coreia. Um nome é marcado como <b>Unissex</b> quando é dado tanto a meninos quanto a meninas — cerca de um quarto ou mais dos nascimentos registrados para cada gênero entre 2008 e 2026 nos dados da Suprema Corte —, e os nomes mais antigos foram classificados pelo uso comum. <b>Masculino</b> e <b>Feminino</b> incluem também os nomes unissex.',
+      how11: '<b>Nomes com hanja e nomes coreanos puros por geração.</b> Na Coreia, nomes com hanja continuam sendo maioria em todas as gerações — mais de 85% no total, cerca de 83–98% dos nascidos nas décadas de 1990 e 2000, mais de 92% dos adolescentes (nascidos entre 2008 e 2015) e cerca de 85% dos bebês nascidos em 2022. O que mudou nas gerações mais jovens é o estilo: enquanto muitas pessoas de 40 anos ou mais escolhiam hanja por causa dos caracteres geracionais (항렬자) e dos significados clássicos, os pais de hoje preferem sons mais suaves e nomes com ar moderno. Nomes coreanos puros sem hanja passaram de 3,5% dos recém-nascidos em 2008 para 14,8% em 2022 — cerca de quatro vezes mais (dados de nascimento da Suprema Corte da Coreia; o dado de 2022 é o último percentual anual publicado, e para os nascidos em 1990–2000 são citadas pesquisas acadêmicas).',
 
       madeIn: 'Feito em Jeju ·',
       disclaimer: 'Um nome é um estilo e uma história, não garantia de nada.',
