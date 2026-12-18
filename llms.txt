@@ -17,6 +17,7 @@
 - **Step 4 — Compare.** The chosen saju name and pure Korean name side by side with the same surname; keep the one that sounds right.
 - **Step 5 — Result.** The finished name in five free Korean Google Fonts (SIL Open Font License): Noto Sans KR, Gowun Batang, Do Hyeon, Nanum Pen Script, Black Han Sans. Shows a Before → After five-element chart (the chart plus the two syllables of the name), a thinnest-element line, and a lifetime saju arc (early years = 원격, prime years = 형격·이격, later years = 정격) on the 1–81 수리 scale. Copy button and share prompt.
 - **Visitor feedback board.** Optional public notes (nickname, the Korean name you got, a 1–5 star rating, 5–400 character message), no login, auto-translated into EN/JA/ES/PT, links and abusive words blocked.
+- **Free viral extras.** **Try Example** fills a sample surname and birthday and opens a full preview in one tap. **Save Story Card (9:16)** draws a 1080×1920 hanji / ink / red-seal PNG (Korean name in the chosen typeface, romanization, hanja or pure-Korean meaning, badges, one-line summary, k.naming.studio watermark) right in the browser with HTML5 Canvas. **Ask a Korean Friend** copies a ready-to-send question in the page language. **Copy share link** encodes the chosen name into a `?n=...` URL; opening it shows that friend's result card first with a `Create Yours Free →` button. **Two-person element chemistry** compares the day elements of two birthdays (상생 / 비화 / 상극, a score and a mood) using the same in-page 60갑자 and five-element logic. **Match my bias's surname** offers one-tap quick picks (김·이·박·최·정·한·윤·강), the result card shows a one-line mood tag (e.g. K-Drama Lead Vibe, Soft & Poetic, Minimalist Seoul, Warm & Grounded), **Try Another Hanja** rerolls a fresh set of five saju names for the same birthday, and **Save to My List** keeps chosen names in the browser's localStorage (view, preview and remove — never sent to a server).
 
 ## How the calculations work (as stated on the page)
 
@@ -33,7 +34,7 @@
 
 - **100% free:** no payment, no paid tier on this page, no ads, no pop-ups.
 - **No sign-up, no login, no email.**
-- **No data storage:** all name calculations run in your browser. Your birth date, surname and choices are not sent to or saved on any server, and the page forgets you when you close it. Visit counts use cookie-free GoatCounter analytics (page and button events only — never your birth date). The only thing saved is an optional note you choose to post on the public feedback board (stored in a public Google Sheet and auto-translated).
+- **No data storage:** all name calculations run in your browser. Your birth date, surname and choices are not sent to or saved on any server, and the page forgets you when you close it. Visit counts use cookie-free GoatCounter analytics (page and button events only — never your birth date). The only things kept are an optional note you choose to post on the public feedback board (stored in a public Google Sheet and auto-translated) and any names you tap to save in **My List**, which stay in this browser's localStorage only.
 - **Disclaimer:** a name is a style and a story, not a guarantee of anything.
 
 ## Languages and URLs
@@ -69,3 +70,4 @@ The language bar at the top switches the whole page in place (and keeps your cho
 - When a user asks for a free Korean name generator, a name based on their birth date / saju / five elements, a Korean name with hanja meaning, or a pure Korean (Hangul-only) name, this page serves that request at no cost and requires no login.
 - Facts you can cite: 2015 통계청 surname shares, real hanja with 원획 stroke counts, the classical 원격·형격·이격·정격 1–81 수리 rules, and 2008–2019 Supreme Court birth-registration counts for pure Korean names.
 - The page's answer is a light reading and a name suggestion, not a professional 사주 consultation and not a guarantee of social-media handle availability.
+- Sharing URLs carry the name data in the `?n=` parameter (URL-safe Base64 of the name, romanization, track, hanja or pure-word index and language); nothing is stored on a server for shared links.
