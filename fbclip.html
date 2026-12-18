@@ -23,6 +23,7 @@ var TRANSLATION_SHEET = 'translations';
 var MIN_LEN = 5;
 var MAX_LEN = 400;
 var LIMIT = 50;
+var MAX_NEW_TRANSLATIONS = 15;
 var ALLOWED_LANGS = { en: 1, ja: 1, es: 1, pt: 1, ko: 1 };
 var TARGET_LANGS = { en: 1, ja: 1, es: 1, pt: 1 };
 var FEEDBACK_HEADERS = ['id', 'created_at', 'nickname', 'korean_name', 'lang', 'message', 'rating'];
@@ -202,6 +203,7 @@ function readFeedbacks(lang, limit) {
   var rows = sh.getRange(2, 1, last - 1, 7).getValues();
   var map = loadTranslationMap();
   var pending = [];
+  var newCount = 0;
   var out = [];
   for (var i = rows.length - 1; i &gt;= 0 &amp;&amp; out.length &lt; limit; i--) {
     var r = rows[i];
@@ -221,10 +223,15 @@ function readFeedbacks(lang, limit) {
     if (msg &amp;&amp; TARGET_LANGS[lang]) {
       var src = detectLang(msg);
       if (src !== lang) {
-        var tr = translateCached(msg, lang, map, pending);
-        if (tr &amp;&amp; tr.translated) {
-          item.text = tr.text;
-          item.translated = true;
+        var tkey = lang + '|' + msg.length + '|' + hashStr(msg);
+        var had = Object.prototype.hasOwnProperty.call(map, tkey);
+        if (had || newCount &lt; MAX_NEW_TRANSLATIONS) {
+          var tr = translateCached(msg, lang, map, pending);
+          if (!had &amp;&amp; tr &amp;&amp; tr.translated) { newCount++; }
+          if (tr &amp;&amp; tr.translated) {
+            item.text = tr.text;
+            item.translated = true;
+          }
         }
       }
     }
@@ -288,13 +295,21 @@ function doPost(e) {
       lock.releaseLock();
     }
 
-    return jsonOut({
-      ok: true,
-      item: {
-        id: id, created_at: iso, nickname: nickname, korean_name: koreanName, lang: lang,
-        message: message, text: message, translated: false, rating: rating
+    var outItem = {
+      id: id, created_at: iso, nickname: nickname, korean_name: koreanName, lang: lang,
+      message: message, text: message, translated: false, rating: rating
+    };
+    if (TARGET_LANGS[lang] &amp;&amp; detectLang(message) !== lang) {
+      var map = loadTranslationMap();
+      var pending = [];
+      var tr = translateCached(message, lang, map, pending);
+      if (tr &amp;&amp; tr.translated) {
+        outItem.text = tr.text;
+        outItem.translated = true;
+        savePendingTranslations(pending);
       }
-    });
+    }
+    return jsonOut({ ok: true, item: outItem });
   } catch (err) {
     return jsonOut({ ok: false, code: 'SERVER_ERROR', message: String((err &amp;&amp; err.message) || err) });
   }
