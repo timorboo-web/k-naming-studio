@@ -15,7 +15,15 @@
 <iframe id="f" src="./index.html?lang=en" title="k.naming.studio at 390px"></iframe>
 <script>
   var q = location.search || "?lang=en";
-  document.getElementById("f").src = "./index.html" + q;
+  var f = document.getElementById("f");
+  f.src = "./index.html" + q;
+  f.addEventListener("load", function () {
+    try {
+      var st = f.contentDocument.createElement("style");
+      st.textContent = "html{scrollbar-width:none;}::-webkit-scrollbar{display:none;width:0;height:0;}";
+      f.contentDocument.head.appendChild(st);
+    } catch (e) {}
+  });
 </script>
 </body>
 </html>
