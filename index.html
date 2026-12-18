@@ -617,6 +617,71 @@
   .colophon{text-align:center;font-size:10.5px;line-height:1.6;color:#8B8578;padding:2px 6px 8px;}
   .colophon a{color:var(--celadon);text-decoration:none;font-weight:700;}
 
+  /* ---------- feedback board ---------- */
+  .feedback .step-no{background:var(--ink);transform:rotate(3deg);font-size:11px;}
+  .fb-form{margin:2px 0 0;}
+  .fb-row{margin:0 0 10px;}
+  .fb-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 5px;}
+  .fb-label-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .fb-count{font-size:10.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .fb-count.is-over{color:var(--terra);}
+  .fb-input{
+    width:100%;appearance:none;font-family:inherit;
+    padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card-soft);color:var(--ink);font-size:14px;font-weight:600;
+  }
+  .fb-input::placeholder{color:#A69E8E;font-weight:500;opacity:1;}
+  .fb-input:focus-visible{outline:2px solid var(--celadon);outline-offset:1px;}
+  .fb-textarea{resize:vertical;min-height:84px;line-height:1.5;font-weight:500;}
+  .fb-stars{display:flex;gap:4px;}
+  .fb-star{
+    appearance:none;border:1px solid var(--line);background:var(--card-soft);border-radius:9px;
+    cursor:pointer;font-size:18px;line-height:1;padding:6px 10px;color:#CFC4AE;font-family:inherit;
+    transition:transform .12s ease,background .12s ease,color .12s ease;
+  }
+  .fb-star[aria-pressed="true"]{
+    color:#fff;background:linear-gradient(180deg,#D6593E 0%,#C84B31 100%);border-color:transparent;
+    transform:translateY(-1px) rotate(-2deg);box-shadow:0 4px 10px -6px rgba(200,75,49,.8);
+  }
+  .fb-star:hover{transform:translateY(-1px);}
+  .fb-star:focus-visible,.fb-toggle:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;}
+  .fb-hint{margin:0 0 10px;font-size:10.5px;line-height:1.5;color:var(--muted);}
+  .fb-submit{width:100%;}
+  .fb-status{margin:9px 0 0;min-height:1.2em;font-size:11.5px;font-weight:700;line-height:1.45;color:#3E6A4B;}
+  .fb-status.is-err{color:var(--terra-deep);}
+  .fb-list-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    margin:16px 0 8px;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  .fb-list-title{font-size:12px;font-weight:800;letter-spacing:.01em;}
+  .fb-list-count{font-size:10.5px;font-weight:700;color:var(--muted);}
+  .fb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .fb-item{background:var(--card-soft);border:1px solid var(--line-soft);border-radius:13px;padding:11px 12px;}
+  .fb-head{display:flex;align-items:center;gap:8px;}
+  .fb-avatar{
+    flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+    background:var(--terra-soft);color:var(--terra-deep);font-size:12px;font-weight:800;
+  }
+  .fb-who{min-width:0;flex:1;display:flex;flex-direction:column;}
+  .fb-nick{font-size:12px;font-weight:800;overflow-wrap:anywhere;}
+  .fb-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:10px;color:var(--muted);}
+  .fb-koname{font-weight:700;color:#4C6683;background:var(--celadon-soft);border-radius:999px;padding:1px 7px;font-size:10px;}
+  .fb-stars-static{flex:none;font-size:11px;letter-spacing:1px;color:var(--terra);}
+  .fb-stars-static .off{color:#DED4C2;}
+  .fb-msg{margin:7px 0 0;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;}
+  .fb-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;}
+  .fb-tr-badge{
+    display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;
+    color:#4C6683;background:var(--celadon-soft);border-radius:999px;padding:2px 7px;
+  }
+  .fb-tr-badge[hidden],.fb-toggle[hidden]{display:none;}
+  .fb-toggle{
+    appearance:none;border:0;background:transparent;padding:2px 4px;font-family:inherit;
+    font-size:10.5px;font-weight:800;color:var(--celadon);cursor:pointer;text-decoration:underline;text-underline-offset:2px;
+  }
+  .fb-empty,.fb-loading,.fb-loaderr{margin:10px 0 0;font-size:11.5px;color:var(--muted);text-align:center;}
+  .fb-loaderr .fb-toggle{font-size:11.5px;}
+
   @media (max-width:359px){
     .two-picks{grid-template-columns:1fr;}
     .grid-50{grid-template-columns:1fr;}
@@ -841,6 +906,51 @@
     <p class="tiny" data-i18n="shareTiny">Every name here is free to keep. Nothing is saved and no email is asked for — the page forgets you when you close it.</p>
   </section>
 
+  <!-- ============ FEEDBACK BOARD ============ -->
+  <section class="card feedback" id="feedback" aria-labelledby="fb-title">
+    <div class="step">
+      <span class="step-no" aria-hidden="true">💬</span>
+      <div>
+        <h2 id="fb-title" data-i18n="fbTitle">Leave a note ✨</h2>
+        <p data-i18n="fbSub">No login needed. Write in any language — your note goes on the public wall, translated for everyone.</p>
+      </div>
+    </div>
+
+    <form class="fb-form" id="fb-form" novalidate="novalidate">
+      <div class="fb-row">
+        <label class="fb-label" for="fb-nick" data-i18n="fbNickLabel">Nickname (optional)</label>
+        <input class="fb-input" id="fb-nick" name="nickname" type="text" maxlength="30" autocomplete="nickname" placeholder="Anonymous" data-i18n-ph="fbNickPh" />
+      </div>
+      <div class="fb-row">
+        <label class="fb-label" for="fb-name" data-i18n="fbNameLabel">The Korean name you got (optional)</label>
+        <input class="fb-input" id="fb-name" name="korean_name" type="text" maxlength="40" placeholder="e.g. 김하늘" data-i18n-ph="fbNamePh" />
+      </div>
+      <div class="fb-row">
+        <span class="fb-label" id="fb-rate-label" data-i18n="fbRateLabel">How did it feel?</span>
+        <div class="fb-stars" id="fb-stars" role="group" aria-labelledby="fb-rate-label"></div>
+      </div>
+      <div class="fb-row">
+        <div class="fb-label-line">
+          <label class="fb-label" for="fb-msg" data-i18n="fbMsgLabel">Your message</label>
+          <span class="fb-count" id="fb-count">0 / 400</span>
+        </div>
+        <textarea class="fb-input fb-textarea" id="fb-msg" name="message" rows="3" maxlength="400" placeholder="What do you think of your name or this page? ✨" data-i18n-ph="fbMsgPh"></textarea>
+      </div>
+      <p class="fb-hint" data-i18n="fbRules">Public note · 5–400 characters · No links · Please be kind — spam and rude words are blocked automatically.</p>
+      <button class="btn btn-primary fb-submit" id="fb-submit" type="submit" data-i18n="fbSubmit">Post ✨</button>
+      <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="fb-list-head">
+      <span class="fb-list-title" data-i18n="fbListTitle">Recent notes</span>
+      <span class="fb-list-count" id="fb-list-count"></span>
+    </div>
+    <p class="fb-loading" id="fb-loading" data-i18n="fbLoading">Loading notes…</p>
+    <p class="fb-empty" id="fb-empty" hidden="hidden" data-i18n="fbEmpty">No notes yet — be the first ✨</p>
+    <p class="fb-loaderr" id="fb-loaderr" hidden="hidden"><span data-i18n="fbLoadErr">Couldn't load the notes.</span> <button class="fb-toggle" id="fb-retry" type="button" data-i18n="fbRetry">Try again</button></p>
+    <ul class="fb-list" id="fb-list" role="list" aria-label="Visitor feedback" data-i18n-aria="fbListAria"></ul>
+  </section>
+
   <details class="how">
     <summary data-i18n="howSummary">How these names are checked</summary>
     <ul>
@@ -870,7 +980,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=17"></script>
+<script src="i18n.js?v=18"></script>
 <script>
 (function () {
   "use strict";
@@ -992,6 +1102,9 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (n) {
       if (n.__knEnAria == null) { n.__knEnAria = n.getAttribute("aria-label") || ""; }
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (n) {
+      if (n.__knEnPh == null) { n.__knEnPh = n.getAttribute("placeholder") || ""; }
+    });
   }
 
   function applyStatic() {
@@ -1002,6 +1115,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (n) {
       var key = n.getAttribute("data-i18n-aria");
       n.setAttribute("aria-label", LANG === "en" ? n.__knEnAria : T(key));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (n) {
+      var key = n.getAttribute("data-i18n-ph");
+      n.setAttribute("placeholder", LANG === "en" ? n.__knEnPh : T(key));
     });
   }
 
@@ -1082,6 +1199,7 @@
     renderCompare();
     renderResult(ch);
     switchTrack(keepTrack);
+    renderFeedbackList();
   }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
@@ -2143,6 +2261,7 @@
 
   function renderResult(ch) {
     var box = $("result");
+    syncFeedbackName();
 
     if (state.final === "pure") {
       var pw = fullPure();
@@ -2686,6 +2805,364 @@
     }
   }
 
+  /* ================= feedback board (Google Sheets + Apps Script web app) ================= */
+  var FB_URL = "https://script.google.com/macros/s/AKfycbzSZ3KsRjqhuYwKn-3ymjHru5neATLI9GEUXVR3iR-1b6pmg5DC1aL7wkjiAfkCpj3VzQ/exec";
+  var FB_LIMIT = 50;
+  var FB_MIN = 5;
+  var FB_MAX = 400;
+  var FB_ROWS = [];
+  var FB_LOADED = false;
+  var FB_LOAD_ERR = false;
+  var FB_RATE = 5;
+  var FB_SENDING = false;
+  var FB_GEN = 0;
+  var fbNameAuto = true;
+
+  /* --- what language is this note written in? --- */
+  var FB_ES_WORDS = { el:1, la:1, los:1, las:1, que:1, y:1, en:1, un:1, una:1, es:1, mi:1, me:1, gusta:1, encanta:1, gracias:1, muy:1, por:1, para:1, con:1, pero:1, como:1, mas:1, esta:1, este:1, bonito:1, hermoso:1, pagina:1, nombre:1, coreano:1, super:1, buenisimo:1, increible:1, adoro:1, hola:1 };
+  var FB_PT_WORDS = { o:1, a:1, os:1, as:1, que:1, e:1, em:1, um:1, uma:1, meu:1, minha:1, gostei:1, amo:1, obrigado:1, obrigada:1, muito:1, por:1, para:1, com:1, mas:1, como:1, mais:1, esta:1, este:1, nome:1, coreano:1, pagina:1, legal:1, incrivel:1, adorei:1, oi:1, tudo:1, bem:1, nao:1, aqui:1, voce:1 };
+  var FB_EN_WORDS = { the:1, and:1, this:1, is:1, my:1, i:1, love:1, name:1, thank:1, thanks:1, you:1, so:1, very:1, great:1, cool:1, nice:1, really:1, it:1, to:1, of:1, for:1, with:1, me:1, was:1, am:1, are:1, be:1, awesome:1, beautiful:1, amazing:1, site:1, website:1, generator:1, korean:1, page:1, got:1, best:1, ever:1, wow:1 };
+
+  function fbStripAccents(t) {
+    return String(t).replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i").replace(/ó/g, "o").replace(/ú/g, "u").replace(/ü/g, "u").replace(/ã/g, "a").replace(/õ/g, "o").replace(/ç/g, "c").replace(/â/g, "a").replace(/ê/g, "e").replace(/ô/g, "o").replace(/à/g, "a");
+  }
+
+  function fbDetectLang(text) {
+    var t = String(text || "");
+    var hangul = (t.match(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/g) || []).length;
+    var kana = (t.match(/[\u3040-\u30ff]/g) || []).length;
+    var han = (t.match(/[\u3400-\u4dbf\u4e00-\u9fff]/g) || []).length;
+    if (hangul > 0 && hangul >= kana) { return "ko"; }
+    if (kana > 0) { return "ja"; }
+    if (han > 0) { return "zh"; }
+    if (/[ñ¿¡]/.test(t)) { return "es"; }
+    if (/[ãõç]/.test(t.toLowerCase())) { return "pt"; }
+    var words = fbStripAccents(t.toLowerCase()).match(/[a-z]+/g) || [];
+    var es = 0, pt = 0, en = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (FB_ES_WORDS[words[i]]) { es++; }
+      if (FB_PT_WORDS[words[i]]) { pt++; }
+      if (FB_EN_WORDS[words[i]]) { en++; }
+    }
+    if (es > en && es >= pt) { return "es"; }
+    if (pt > en && pt > es) { return "pt"; }
+    return "en";
+  }
+
+  /* --- client-side guard: mirrors the Postgres trigger so the user hears back instantly --- */
+  var FB_RE_ZERO = /[\u200b\u200c\u200d\ufeff\u00ad]/g;
+  var FB_TLD_FULL = "com|net|org|io|xyz|ly|me|co|app|dev|info|biz|site|shop|link|top|club|online|ru|cn|tk|ml|ga|cf|gq|kr|jp|br|es|ai|gg|tv|cc|ws|studio|page|store|vip|icu|buzz|click|live|pro|monster|to|be";
+  var FB_TLD_STRICT = "com|net|org|xyz|ru|cn|tk|ml|ga|cf|gq|kr|jp|br|vip|icu|buzz|monster|studio";
+  var FB_RE_KO = /씨[이]?발|시[이]?발|씨팔|시팔|씨빨|시빨|씹[년놈새창할색]|좆|좃|병신|지랄|개새끼|개새기|개쉐끼|개쉑|미친년|미친놈|창녀|걸레년|쌍년|쌍놈|호로새끼|호로자식|후레자식|엿먹|꺼져라|닥쳐|빡대가리|또라이|꼴통|염병할|개같은|개같애|니미럴|니미랄|아니미|한남충|김치녀|된장녀|급식충|맘충|틀딱/;
+  var FB_RE_JA = /死ね|氏ね|くたばれ|キチガイ|きちがい|気違い|クソ野郎|クソ|馬鹿野郎|バカ野郎|ばかやろう|クズ|ブス|チンコ|ちんこ|マンコ|まんこ|セックス|レイプ|殺す|ころす|消えろ|うせろ|うざい/;
+  var FB_RE_KO_SPACED = /씨발|씨이발|시발|시이발|씨팔|시팔|씨빨|시빨|좆|좃|병신|지랄|개새끼|개새기|미친년|미친놈|창녀|호로새끼|死ね|キチガイ|クソ野郎|馬鹿野郎|セックス|レイプ/;
+  var FB_RE_EN = / (f+u+c+k+(e+r+|i+n+g+)?|s+h+i+t+|b+i+t+c+h+|a+s+s+h+o+l+e+|b+a+s+t+a+r+d+|c+u+n+t+|d+i+c+k+|p+u+s+s+y+|w+h+o+r+e+|s+l+u+t+|n+i+g+g+e+r+|n+i+g+g+a+|f+a+g+g+o+t+|r+e+t+a+r+d+|m+o+t+h+e+r+f+u+c+k+|s+t+f+u+|k+y+s+|c+h+i+n+k+|k+i+k+e+|s+p+i+c+|g+o+o+k+|t+r+a+n+n+y+|b+u+l+l+s+h+i+t+|p+i+s+s+|w+a+n+k+e+r+|d+i+l+d+o+|b+l+o+w+j+o+b+|k+i+l+l y+o+u+r+s+e+l+f+|k+i+l+l y+o+u r+s+e+l+f+) /;
+  var FB_RE_ESPT = / (put+a|put+o|put+as|put+os|mierda|joder|jodete|cabron|cabrona|chinga|chingar|chingada|pendejo|pendeja|culero|culera|maricon|maricona|marica|zorra|perra|coño|verga|mamada|imbecil|hijo de puta|hijueputa|vete a la mierda|pelotudo|boludo|culiado|culiao|weon|hueon|ctm|qliao|ptm|conchetumare|chupapija|chupaculo|caralho|kct|krl|pqp|foder|foda|fodase|bosta|buceta|boceta|xoxota|putaria|viado|viada|boiola|bicha|corno|cornuda|cuzao|arrombado|arrombada|desgracado|desgracada|escroto|punheta|cacete) /;
+  var FB_RE_COMPACT = /(fuck|shit|bitch|asshole|motherfuck|cunt|nigger|faggot|killyourself|whore|bullshit|dickhead|wanker|slut|pussy)/;
+
+  function fbNorm(s) {
+    var t = String(s || "");
+    if (t.normalize) { t = t.normalize("NFKC"); }
+    return t.replace(FB_RE_ZERO, "").toLowerCase().replace(/hxxps/g, "https").replace(/hxxp/g, "http");
+  }
+
+  function fbBlockReason(nick, name, msg) {
+    var s = fbNorm((nick || "") + " " + (name || "") + " " + (msg || ""));
+    var s2 = s.replace(/\[\s*\.\s*\]|\(\s*\.\s*\)|\{\s*\.\s*\}|（\s*\.\s*）|\(\s*dot\s*\)|\[\s*dot\s*\]/g, ".");
+    s2 = s2.replace(/\s+dot\s+/g, ".");
+    var sq = s2.replace(/\s+/g, "");
+    var urlFull = new RegExp("[a-z0-9][a-z0-9-]*\\.(?:" + FB_TLD_FULL + ")(?:[^a-z0-9]|$)");
+    var urlStrict = new RegExp("[a-z0-9][a-z0-9-]*\\.(?:" + FB_TLD_STRICT + ")(?:[^a-z0-9]|$)");
+    if (/https?:\/\//.test(s2) || /www\./.test(s2) || urlFull.test(s2)) { return "link"; }
+    if (/https?:\/\//.test(sq) || /www\./.test(sq) || urlStrict.test(sq)) { return "link"; }
+    if (FB_RE_KO.test(s) || FB_RE_JA.test(s)) { return "profanity"; }
+    if (FB_RE_KO_SPACED.test(sq)) { return "profanity"; }
+    var lat = fbStripAccents(s.replace(/[^a-z\u00f1]+/g, " "));
+    var latp = " " + lat.replace(/\s+/g, " ").trim() + " ";
+    if (FB_RE_EN.test(latp) || FB_RE_ESPT.test(latp)) { return "profanity"; }
+    if (FB_RE_COMPACT.test(s.replace(/[^a-z]+/g, ""))) { return "profanity"; }
+    return null;
+  }
+
+  function fbValidate(nick, name, msg) {
+    if (msg.length < FB_MIN) { return T("fbErrShort"); }
+    if (msg.length > FB_MAX) { return T("fbErrLong"); }
+    if (nick.length > 30 || name.length > 40) { return T("fbErrNameLong"); }
+    var r = fbBlockReason(nick, name, msg);
+    if (r === "link") { return T("fbErrLink"); }
+    if (r === "profanity") { return T("fbErrProfanity"); }
+    return "";
+  }
+
+  /* --- rendering --- */
+  function fbTimeText(iso) {
+    var t = Date.parse(iso);
+    if (!t) { return ""; }
+    var diff = Date.now() - t;
+    if (diff < 0) { diff = 0; }
+    var m = Math.floor(diff / 60000);
+    if (m < 1) { return T("fbJustNow"); }
+    if (m < 60) { return T("fbMinAgo", { n: m }); }
+    var h = Math.floor(m / 60);
+    if (h < 24) { return T("fbHourAgo", { n: h }); }
+    var d = Math.floor(h / 24);
+    if (d < 7) { return T("fbDayAgo", { n: d }); }
+    var loc = LANG === "ja" ? "ja-JP" : (LANG === "es" ? "es-ES" : (LANG === "pt" ? "pt-BR" : "en-US"));
+    try { return new Date(t).toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" }); }
+    catch (e) { return new Date(t).toISOString().slice(0, 10); }
+  }
+
+  function fbBuildItem(row) {
+    var original = String(row.message || "");
+    var src = fbDetectLang(original);
+    var translatedText = (row.translated && row.text && String(row.text) !== original) ? String(row.text) : "";
+    var li = el("li", "fb-item");
+
+    var head = el("div", "fb-head");
+    var shownNick = String(row.nickname || "").trim() || T("fbAnonymous");
+    var av = el("span", "fb-avatar", (shownNick.charAt(0) || "✦").toUpperCase());
+    av.setAttribute("aria-hidden", "true");
+    var who = el("div", "fb-who");
+    var meta = el("span", "fb-meta");
+    if (row.korean_name) {
+      var kn = el("span", "fb-koname", String(row.korean_name));
+      kn.setAttribute("lang", "ko");
+      meta.appendChild(kn);
+    }
+    meta.appendChild(document.createTextNode(fbTimeText(row.created_at)));
+    who.appendChild(el("b", "fb-nick", shownNick));
+    who.appendChild(meta);
+    head.appendChild(av);
+    head.appendChild(who);
+    if (row.rating) {
+      var stars = el("span", "fb-stars-static");
+      stars.setAttribute("aria-label", T("fbStarAria", { n: row.rating }));
+      var full = Math.max(0, Math.min(5, Number(row.rating) || 0));
+      for (var s = 1; s <= 5; s++) {
+        stars.appendChild(el("span", s <= full ? "" : "off", "★"));
+      }
+      head.appendChild(stars);
+    }
+    li.appendChild(head);
+
+    var p = el("p", "fb-msg", translatedText ? translatedText : original);
+    p.setAttribute("lang", translatedText ? LANG : (src === "zh" ? "zh" : src));
+    li.appendChild(p);
+
+    var foot = el("div", "fb-foot");
+    var badge = el("span", "fb-tr-badge", "🌐 " + T("fbTranslated"));
+    badge.hidden = !translatedText;
+    var toggle = el("button", "fb-toggle", T("fbShowOriginal"));
+    toggle.type = "button";
+    toggle.hidden = !translatedText;
+    foot.appendChild(badge);
+    foot.appendChild(toggle);
+    li.appendChild(foot);
+
+    toggle.addEventListener("click", function () {
+      var showingOriginal = toggle.getAttribute("aria-pressed") === "true";
+      if (!showingOriginal) {
+        toggle.setAttribute("aria-pressed", "true");
+        p.textContent = original;
+        p.setAttribute("lang", src === "zh" ? "zh" : src);
+        toggle.textContent = T("fbShowTrans");
+      } else {
+        toggle.setAttribute("aria-pressed", "false");
+        p.textContent = translatedText;
+        p.setAttribute("lang", LANG);
+        toggle.textContent = T("fbShowOriginal");
+      }
+    });
+    return li;
+  }
+
+  function renderFeedbackList() {
+    var list = $("fb-list");
+    if (!list) { return; }
+    FB_GEN++;
+    var gen = FB_GEN;
+    list.innerHTML = "";
+    fbSyncStars();
+    fbUpdateCount();
+    var loading = $("fb-loading");
+    var empty = $("fb-empty");
+    var err = $("fb-loaderr");
+    var count = $("fb-list-count");
+    if (loading) { loading.hidden = !(!FB_LOADED && !FB_LOAD_ERR); }
+    if (err) { err.hidden = !FB_LOAD_ERR; }
+    if (empty) { empty.hidden = !(FB_LOADED && !FB_LOAD_ERR && !FB_ROWS.length); }
+    if (count) { count.textContent = (FB_LOADED && FB_ROWS.length) ? String(FB_ROWS.length) : ""; }
+    if (!FB_LOADED || FB_LOAD_ERR) { return; }
+    for (var i = 0; i < FB_ROWS.length; i++) {
+      list.appendChild(fbBuildItem(FB_ROWS[i], gen));
+    }
+  }
+
+  function fbSetStatus(text, isErr) {
+    var n = $("fb-status");
+    if (!n) { return; }
+    n.textContent = text || "";
+    n.classList.toggle("is-err", !!isErr);
+  }
+
+  function fbUpdateCount() {
+    var msg = $("fb-msg");
+    var c = $("fb-count");
+    if (!msg || !c) { return; }
+    var n = msg.value.length;
+    c.textContent = T("fbCountTpl", { n: n });
+    c.classList.toggle("is-over", n >= FB_MAX);
+  }
+
+  function fbSyncStars() {
+    var box = $("fb-stars");
+    if (!box) { return; }
+    Array.prototype.forEach.call(box.children, function (b, i) {
+      var n = i + 1;
+      b.setAttribute("aria-pressed", n <= FB_RATE ? "true" : "false");
+      b.setAttribute("aria-label", T("fbStarAria", { n: n }));
+    });
+  }
+
+  function fbRenderStars() {
+    var box = $("fb-stars");
+    if (!box) { return; }
+    box.innerHTML = "";
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var b = el("button", "fb-star", "★");
+        b.type = "button";
+        b.addEventListener("click", function () {
+          FB_RATE = n;
+          fbSyncStars();
+        });
+        box.appendChild(b);
+      })(i);
+    }
+    fbSyncStars();
+  }
+
+  function fbLoad() {
+    FB_LOADED = false;
+    FB_LOAD_ERR = false;
+    renderFeedbackList();
+    var url = FB_URL + "?lang=" + encodeURIComponent(LANG) + "&_=" + Date.now();
+    fetch(url, { method: "GET", cache: "no-store" }).then(function (res) {
+      if (!res.ok) { throw new Error("fb-http-" + res.status); }
+      return res.json();
+    }).then(function (data) {
+      if (!data || !data.ok || !Array.isArray(data.items)) { throw new Error("fb-bad"); }
+      FB_ROWS = data.items;
+      FB_LOADED = true;
+      FB_LOAD_ERR = false;
+      renderFeedbackList();
+    }).catch(function () {
+      FB_LOAD_ERR = true;
+      FB_LOADED = false;
+      renderFeedbackList();
+    });
+  }
+
+  function fbMapError(code) {
+    var c = String(code || "");
+    if (/FEEDBACK_BLOCKED_LINK/i.test(c)) { return T("fbErrLink"); }
+    if (/FEEDBACK_BLOCKED_PROFANITY/i.test(c)) { return T("fbErrProfanity"); }
+    if (/FEEDBACK_TOO_SHORT/i.test(c)) { return T("fbErrShort"); }
+    if (/FEEDBACK_TOO_LONG/i.test(c)) { return T("fbErrLong"); }
+    if (/FEEDBACK_(NICKNAME|NAME)_TOO_LONG/i.test(c)) { return T("fbErrNameLong"); }
+    return T("fbErrGeneric");
+  }
+
+  function fbSubmit(ev) {
+    if (ev && ev.preventDefault) { ev.preventDefault(); }
+    if (FB_SENDING) { return; }
+    var nick = ($("fb-nick").value || "").trim();
+    var name = ($("fb-name").value || "").trim();
+    var msg = ($("fb-msg").value || "").trim();
+    var bad = fbValidate(nick, name, msg);
+    if (bad) { fbSetStatus(bad, true); return; }
+    FB_SENDING = true;
+    var btn = $("fb-submit");
+    btn.disabled = true;
+    btn.textContent = T("fbSending");
+    fbSetStatus("", false);
+    var body = { nickname: nick || "Anonymous", korean_name: name, lang: LANG, message: msg, rating: FB_RATE };
+    fetch(FB_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json();
+    }).then(function (data) {
+      FB_SENDING = false;
+      btn.disabled = false;
+      btn.textContent = T("fbSubmit");
+      if (!data || !data.ok) {
+        fbSetStatus(fbMapError(data && data.code), true);
+        return;
+      }
+      var row = data.item;
+      if (row && row.id) {
+        FB_ROWS.unshift(row);
+        if (FB_ROWS.length > FB_LIMIT) { FB_ROWS.length = FB_LIMIT; }
+        FB_LOADED = true;
+        FB_LOAD_ERR = false;
+      } else {
+        fbLoad();
+      }
+      $("fb-msg").value = "";
+      fbUpdateCount();
+      fbSetStatus(T("fbPosted"), false);
+      renderFeedbackList();
+      trackEvent("post-feedback", "Post feedback");
+    }, function () {
+      FB_SENDING = false;
+      btn.disabled = false;
+      btn.textContent = T("fbSubmit");
+      fbSetStatus(T("fbErrGeneric"), true);
+    });
+  }
+
+  /* --- prefill: the Korean name just chosen on the page --- */
+  function fbCurrentName() {
+    if (state.final === "saju") {
+      var c = pickedSaju();
+      if (c) { return fullSaju(c).ko; }
+    }
+    if (state.final === "pure") {
+      var pw = fullPure();
+      if (pw) { return pw.ko; }
+    }
+    var c2 = pickedSaju();
+    if (c2) { return fullSaju(c2).ko; }
+    var pw2 = fullPure();
+    return pw2 ? pw2.ko : "";
+  }
+
+  function syncFeedbackName() {
+    var inp = $("fb-name");
+    if (!inp || !fbNameAuto) { return; }
+    var v = fbCurrentName();
+    if (inp.value !== v) { inp.value = v; }
+  }
+
+  function initFeedback() {
+    var form = $("fb-form");
+    if (!form) { return; }
+    fbRenderStars();
+    form.addEventListener("submit", fbSubmit);
+    $("fb-msg").addEventListener("input", fbUpdateCount);
+    $("fb-msg").addEventListener("change", fbUpdateCount);
+    $("fb-name").addEventListener("input", function () {
+      fbNameAuto = ($("fb-name").value === fbCurrentName());
+    });
+    var retry = $("fb-retry");
+    if (retry) { retry.addEventListener("click", fbLoad); }
+    fbUpdateCount();
+    syncFeedbackName();
+    fbLoad();
+  }
+
   /* ================= init ================= */
   function init() {
     renderSurnames();
@@ -2794,6 +3271,7 @@
     } else {
       setLang("en");
     }
+    initFeedback();
   }
 
   if (document.readyState === "loading") {
@@ -2815,7 +3293,8 @@
       return { surname: SURNAMES[si].ko, targets: ch.targets, count: list.length, names: list.map(function (r) { return r.hangul; }), genders: list.map(function (r) { return r.gender; }), spread: list.map(function (r) { return Math.round(r.spread * 10) / 10; }) };
     },
     errors: ERRORS,
-    state: state
+    state: state,
+    feedback: { blockReason: fbBlockReason, detect: fbDetectLang, load: fbLoad, rows: function () { return FB_ROWS.slice(); } }
   };
 })();
 </script>
