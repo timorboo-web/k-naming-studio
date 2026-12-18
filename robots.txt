@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timorboo-web.github.io/k-naming-studio/sitemap.xml
