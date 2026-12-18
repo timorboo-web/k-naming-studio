@@ -683,11 +683,56 @@
   .fb-empty,.fb-loading,.fb-loaderr{margin:10px 0 0;font-size:11.5px;color:var(--muted);text-align:center;}
   .fb-loaderr .fb-toggle{font-size:11.5px;}
 
+  /* ---------- viral extras: story card, ask friend, share link, chemistry ---------- */
+  .btn-example{
+    margin:12px auto 0;max-width:300px;background:#fff;color:var(--terra-deep);
+    border:1.5px dashed var(--terra);box-shadow:none;font-size:13px;
+  }
+  .btn-example:hover{background:#FDF3EF;}
+  .viral-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .viral-actions .btn{font-size:12px;padding:11px 8px;border-radius:12px;line-height:1.3;text-wrap:balance;}
+  .btn-story{background:var(--ink);color:#fff;}
+  .btn-story:hover{background:#33333c;}
+  .btn-ask{background:var(--terra-soft);color:var(--terra-deep);border:1px solid rgba(200,75,49,.25);}
+  .btn-ask:hover{background:#F5DAD2;}
+  .btn-share-link{grid-column:1 / -1;background:var(--card-soft);color:var(--ink);border:1px solid var(--line);}
+  .btn-share-link:hover{background:#F3EDE1;}
+
+  .shared-card{border-color:rgba(200,75,49,.38);box-shadow:0 12px 28px -20px rgba(200,75,49,.7);}
+  .shared-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+  .shared-cta{margin-top:12px;}
+  .shared-note{margin:8px 0 0;text-align:center;font-size:10.5px;color:var(--muted);}
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);
+    max-width:calc(100% - 32px);background:var(--ink);color:#fff;
+    font-size:12px;font-weight:700;line-height:1.45;padding:10px 15px;border-radius:999px;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.55);text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .chem{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);}
+  .chem-title{margin:3px 0 0;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
+  .chem-sub{margin:5px 0 0;font-size:11px;line-height:1.55;color:var(--muted);}
+  .chem-row{margin-top:10px;}
+  .chem-row .btn{margin-top:9px;}
+  .chem-err{margin:7px 0 0;font-size:11px;font-weight:700;color:var(--terra-deep);min-height:0;}
+  .chem-out{margin-top:11px;padding:12px;border-radius:13px;background:var(--card-soft);border:1px solid var(--line-soft);}
+  .chem-score{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .chem-pct{font-size:26px;font-weight:800;color:var(--terra-deep);line-height:1;font-variant-numeric:tabular-nums;}
+  .chem-mood{font-size:12px;font-weight:800;color:var(--ink);text-align:right;}
+  .chem-bar{height:8px;border-radius:999px;background:#F0E9DB;overflow:hidden;margin-top:8px;}
+  .chem-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C84B31,#7A93AC);transition:width .35s ease;}
+  .chem-line{margin:9px 0 0;font-size:12.5px;line-height:1.55;color:#3F3B35;font-weight:600;}
+  .chem-tags{justify-content:flex-start;margin-top:8px;}
+
   @media (max-width:359px){
     .two-picks{grid-template-columns:1fr;}
     .grid-50{grid-template-columns:1fr;}
     .duo{grid-template-columns:1fr;}
     .tray-row{grid-template-columns:1fr;}
+    .viral-actions{grid-template-columns:1fr;}
     body{padding-left:12px;padding-right:12px;}
     .mrow{grid-template-columns:50px 1fr 38px;gap:6px;}
     .crow{grid-template-columns:42px 1fr 56px;gap:6px;}
@@ -884,6 +929,24 @@
     <button class="lang" type="button" data-lang="pt" aria-pressed="false" lang="pt">PT</button>
   </div>
 
+  <!-- ============ SHARED NAME LANDING (?n=...) ============ -->
+  <section class="card shared-card hidden" id="shared-card" aria-live="polite">
+    <div class="shared-head">
+      <p class="eyebrow" data-i18n="sharedEyebrow">A friend's Korean name</p>
+      <span class="badge-free" data-i18n="freeBadge">FREE</span>
+    </div>
+    <div class="stage" id="shared-stage">
+      <span class="stamp" id="shared-stamp" aria-hidden="true">名</span>
+      <p class="stage-ko" id="shared-ko" lang="ko"></p>
+      <p class="stage-ro" id="shared-ro"></p>
+      <p class="stage-han" id="shared-han"></p>
+      <p class="stage-meaning" id="shared-meaning"></p>
+      <div class="tags" id="shared-tags"></div>
+    </div>
+    <button class="btn btn-primary shared-cta" id="shared-cta" type="button" data-i18n="sharedCta">Create Yours Free →</button>
+    <p class="shared-note" data-i18n="sharedNote">Free · no sign-up · no email</p>
+  </section>
+
   <header class="hero">
     <h1 data-i18n="h1">Your Korean name,<br /><span class="hl">written for your energy</span></h1>
     <div class="formula">
@@ -899,6 +962,7 @@
       <li data-i18n="pillNoSignup">No sign-up</li>
       <li data-i18n="pillNoEmail">No email</li>
     </ul>
+    <button class="btn btn-example" id="btn-example" type="button" data-i18n="btnExample">Try Example ✨</button>
   </header>
 
   <!-- ============ STEP 1 · SURNAME ============ -->
@@ -1042,6 +1106,11 @@
       <button class="btn btn-primary" id="btn-copy" type="button" data-i18n="btnCopy">Copy my name</button>
       <button class="linkbtn" id="btn-again" type="button" data-i18n="btnAnother">Another</button>
     </div>
+    <div class="viral-actions">
+      <button class="btn btn-story" id="btn-story" type="button" data-i18n="btnStory">📸 Save Story Card (9:16)</button>
+      <button class="btn btn-ask" id="btn-ask" type="button" data-i18n="btnAskFriend">Ask a Korean Friend 👀</button>
+      <button class="btn btn-share-link" id="btn-share-link" type="button" data-i18n="btnShareLink">🔗 Copy share link</button>
+    </div>
     <button class="linkbtn back-cmp" id="btn-back-cmp" type="button" data-i18n="btnBackCmp">← Compare again</button>
 
     <p class="viral-share" id="viral-share"><span class="viral-emoji" aria-hidden="true">💬</span><span data-i18n="viralShare">Tell a Korean friend your new name—watch their jaw drop. 😄</span></p>
@@ -1067,6 +1136,28 @@
       <div class="kws" id="arc-kws"></div>
       <div class="arcs" id="arcs"></div>
       <p class="arc-note" data-i18n="arcNote">원격 · 형격 · 이격 · 정격 are the four classical stroke counts. Each one is read on the 1–81 수리 scale, then coloured by the element of its last digit.</p>
+    </div>
+
+    <!-- Free 2-person element chemistry teaser -->
+    <div class="chem" id="chem">
+      <p class="eyebrow" data-i18n="chemEyebrow">Free bonus</p>
+      <h3 class="chem-title" data-i18n="chemTitle">Two-person element chemistry ✨</h3>
+      <p class="chem-sub" data-i18n="chemSub">Add a friend's, partner's or bias's birthday (date only) — see how your five elements fit.</p>
+      <div class="chem-row">
+        <label class="field" for="chem-dob" data-i18n="chemDobLabel">Their birthday</label>
+        <input type="date" id="chem-dob" min="1930-01-01" max="2026-12-31" />
+        <button class="btn btn-primary btn-sm" id="btn-chem" type="button" data-i18n="chemBtn">Check chemistry</button>
+      </div>
+      <p class="chem-err" id="chem-err" role="alert"></p>
+      <div class="chem-out hidden" id="chem-out" aria-live="polite">
+        <div class="chem-score">
+          <span class="chem-pct" id="chem-pct"></span>
+          <span class="chem-mood" id="chem-mood"></span>
+        </div>
+        <div class="chem-bar"><i id="chem-fill"></i></div>
+        <p class="chem-line" id="chem-line"></p>
+        <div class="tags chem-tags" id="chem-tags"></div>
+      </div>
     </div>
   </section>
 
@@ -1152,8 +1243,9 @@
     <p class="note" data-i18n="noJs">This page needs JavaScript to build names. Please turn it on — nothing else is collected.</p>
   </noscript>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=18"></script>
+<script src="i18n.js?v=19"></script>
 <script>
 (function () {
   "use strict";
@@ -1374,6 +1466,8 @@
     switchTrack(keepTrack);
     fbSetStatus("", false);
     fbLoad();
+    if (sharedPayload) { renderShared(); }
+    if (state.chemIso) { renderChem(); }
   }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
@@ -1884,7 +1978,8 @@
     final: null,
     font: 0,
     pureCat: "all",
-    purePage: 0
+    purePage: 0,
+    chemIso: null
   };
 
   /* ================= helpers ================= */
@@ -3347,6 +3442,634 @@
     fbLoad();
   }
 
+  /* ================= viral extras: story card, ask friend, share link, example, chemistry ================= */
+  var BASE_URL = "https://timorboo-web.github.io/k-naming-studio/";
+  var CONTROLS = { wood: "earth", earth: "water", water: "fire", fire: "metal", metal: "wood" };
+  var EXAMPLE = { surname: 0, dob: "1995-07-15", pure: 0 };
+  var sharedPayload = null;
+  var lastAskText = "";
+  var lastLinkText = "";
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var t = $("toast");
+    if (!t) { return; }
+    t.textContent = msg;
+    t.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text, onDone, onFail) {
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { if (onDone) { onDone(); } } else if (onFail) { onFail(); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (onDone) { onDone(); } }, fallback);
+    } else { fallback(); }
+  }
+
+  function b64urlEncode(str) {
+    var u = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (m, p) { return String.fromCharCode(parseInt(p, 16)); });
+    return btoa(u).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function b64urlDecode(str) {
+    var s = String(str).replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) { s += "="; }
+    var bin = atob(s);
+    var pct = "";
+    for (var i = 0; i < bin.length; i++) { pct += "%" + ("00" + bin.charCodeAt(i).toString(16)).slice(-2); }
+    return decodeURIComponent(pct);
+  }
+
+  function slugify(s) {
+    var t = String(s || "").toLowerCase();
+    if (t.normalize) { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    return t.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  /* ---------- one description of the name currently shown on the result card ---------- */
+  function currentResult() {
+    if (state.final === "saju") {
+      var c = pickedSaju();
+      if (!c) { return null; }
+      var sur = SURNAMES[state.surname];
+      var badgeKey = c.goodN >= 4 ? "badge4" : (c.goodN === 3 ? "badge3" : "badgeMixed");
+      return {
+        track: "saju",
+        ko: sur.ko + c.hangul,
+        ro: sur.ro + " " + c.roman,
+        surKo: sur.ko, surRo: sur.ro, surShare: sur.share, surHan: sur.han, surS: sur.s,
+        hj: c.hanja,
+        hanLine: sur.han + " " + sur.s + " · " + c.hanja.charAt(0) + " " + c.a.s + " · " + c.hanja.charAt(1) + " " + c.b.s + "  = " + c.g.jeong,
+        meaning: hanjaMeaning(c.hanja.charAt(0)) + T("meanJoin") + hanjaMeaning(c.hanja.charAt(1)),
+        gender: c.gender, elA: c.elA, elB: c.elB,
+        goodN: c.goodN, badgeText: T(badgeKey), badgeTone: c.goodN >= 4 ? "good" : "half",
+        score: [c.g.won, c.g.hyeong, c.g.i, c.g.jeong],
+        summary: T("srcSaju", { sur: sur.ko, pct: sur.share }) + " · " + T(badgeKey)
+      };
+    }
+    if (state.final === "pure" && state.pure) {
+      var pw = fullPure();
+      if (!pw) { return null; }
+      var w = pw.word;
+      var idx = state.pure.index;
+      var src = w[4] ? T("srcPureRank", { n: idx + 1 }) : T("srcPureWord", { n: idx + 1 });
+      return {
+        track: "pure",
+        ko: pw.ko, ro: pw.ro,
+        hj: "", hanLine: T("noHanja"),
+        meaning: pureMeaning(idx),
+        gender: w[5], elA: "", elB: "",
+        pi: idx,
+        summary: src + " · " + (w[4] ? T("tagBirths", { n: w[4].toLocaleString("en-US") }) : T("tagOutside"))
+      };
+    }
+    return null;
+  }
+
+  function resultTags(info) {
+    var out = [];
+    var gcolors = { M: ["#E7EFF6", "#3F6685"], F: ["#F8E7E1", "#9A4530"], U: ["#EEF1E2", "#5E6B3E"] };
+    var gc = gcolors[info.gender] || gcolors.U;
+    out.push({ text: (GENDER_SYM[info.gender] || "") + " " + genderLabel(info.gender), bg: gc[0], fg: gc[1] });
+    if (info.track === "saju") {
+      out.push({ text: elemName(info.elA) + T("plusJoin") + elemName(info.elB), bg: "#F8E7E1", fg: "#9A4530" });
+      out.push({ text: info.badgeText, bg: info.badgeTone === "good" ? "#E6F1E9" : "#F7EFDC", fg: info.badgeTone === "good" ? "#2F6A47" : "#8A6A2C" });
+    } else {
+      out.push({ text: "#" + (info.pi + 1), bg: "#EDF2F7", fg: "#4C6683" });
+      var w = PURE[info.pi];
+      out.push({ text: w[4] ? T("tagBirths", { n: w[4].toLocaleString("en-US") }) : T("tagOutside"), bg: "#EDF2F7", fg: "#4C6683" });
+    }
+    return out;
+  }
+
+  /* ---------- ?n= share link ---------- */
+  function buildSharePayload(info) {
+    var p = { v: 1, t: info.track, k: info.ko, r: info.ro, g: info.gender, l: LANG };
+    if (info.track === "saju") {
+      p.si = state.surname;
+      p.hj = info.hj;
+      p.e = [info.elA, info.elB];
+      p.sc = info.score;
+      p.gn = info.goodN;
+    } else {
+      p.pi = info.pi;
+    }
+    return p;
+  }
+
+  function buildShareUrl() {
+    var info = currentResult();
+    if (!info) { return ""; }
+    var enc = b64urlEncode(JSON.stringify(buildSharePayload(info)));
+    return BASE_URL + "?n=" + enc + (LANG !== "en" ? "&lang=" + LANG : "");
+  }
+
+  function parseShared() {
+    var m = String(location.search || "").match(/[?&]n=([^&#]+)/);
+    if (!m) { return null; }
+    var raw;
+    try { raw = decodeURIComponent(m[1]); } catch (e) { raw = m[1]; }
+    var p;
+    try { p = JSON.parse(b64urlDecode(raw)); } catch (e2) { return null; }
+    if (!p || typeof p !== "object" || p.v !== 1) { return null; }
+    if (p.t !== "saju" && p.t !== "pure") { return null; }
+    if (typeof p.k !== "string" || !p.k || p.k.length > 8) { return null; }
+    if (typeof p.r !== "string" || p.r.length > 40) { return null; }
+    if (p.t === "saju") {
+      if (typeof p.si !== "number" || p.si < 0 || p.si >= SURNAMES.length || Math.floor(p.si) !== p.si) { return null; }
+      if (typeof p.hj !== "string" || p.hj.length !== 2) { return null; }
+      if (!HANJA[p.hj.charAt(0)] || !HANJA[p.hj.charAt(1)]) { return null; }
+      if (!Array.isArray(p.e) || p.e.length !== 2 || !ELEM[p.e[0]] || !ELEM[p.e[1]]) { return null; }
+      if (typeof p.gn !== "number") { p.gn = 0; }
+    } else {
+      if (typeof p.pi !== "number" || p.pi < 0 || p.pi >= PURE.length || Math.floor(p.pi) !== p.pi) { return null; }
+    }
+    if (["M", "F", "U"].indexOf(p.g) < 0) { p.g = "U"; }
+    return p;
+  }
+
+  function renderShared() {
+    var card = $("shared-card");
+    if (!card || !sharedPayload) { return; }
+    var p = sharedPayload;
+    $("shared-ko").textContent = p.k;
+    $("shared-ro").textContent = p.r;
+    $("shared-stamp").textContent = p.k.slice(-1);
+    var tags = $("shared-tags");
+    tags.innerHTML = "";
+    var han = $("shared-han");
+    var mean = $("shared-meaning");
+    if (p.t === "saju") {
+      var sur = SURNAMES[p.si];
+      var a = HANJA[p.hj.charAt(0)];
+      var b = HANJA[p.hj.charAt(1)];
+      han.innerHTML = "";
+      han.appendChild(document.createTextNode(sur.han + " " + sur.s + " · " + p.hj.charAt(0) + " " + a.s + " · " + p.hj.charAt(1) + " " + b.s));
+      han.appendChild(el("em", null, T("totalTpl", { n: Number(p.sc && p.sc[3]) || (sur.s + a.s + b.s) })));
+      mean.textContent = hanjaMeaning(p.hj.charAt(0)) + T("meanJoin") + hanjaMeaning(p.hj.charAt(1)) + T("sentenceEnd");
+      tags.appendChild(genderBadge(p.g));
+      tags.appendChild(el("span", "warm", elemName(p.e[0]) + T("plusJoin") + elemName(p.e[1])));
+      var bk = p.gn >= 4 ? "badge4" : (p.gn === 3 ? "badge3" : "badgeMixed");
+      tags.appendChild(el("span", p.gn >= 4 ? "good" : "half", T(bk)));
+    } else {
+      var w = PURE[p.pi];
+      han.textContent = T("noHanja");
+      mean.textContent = pureMeaning(p.pi) + T("sentenceEnd");
+      tags.appendChild(genderBadge(w[5]));
+      tags.appendChild(el("span", null, "#" + (p.pi + 1)));
+      tags.appendChild(el("span", null, w[4] ? T("tagBirths", { n: w[4].toLocaleString("en-US") }) : T("tagOutside")));
+    }
+    card.classList.remove("hidden");
+  }
+
+  /* ---------- 9:16 story card drawn on a 1080x1920 canvas ---------- */
+  function rrect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function canvasLines(g, text, maxWidth) {
+    var words = String(text || "").split(/\s+/);
+    var lines = [];
+    var line = "";
+    words.forEach(function (word) {
+      if (!word) { return; }
+      var test = line ? line + " " + word : word;
+      if (g.measureText(test).width <= maxWidth) { line = test; return; }
+      if (line) { lines.push(line); line = ""; }
+      if (g.measureText(word).width <= maxWidth) { line = word; return; }
+      for (var i = 0; i < word.length; i++) {
+        var t2 = line + word.charAt(i);
+        if (g.measureText(t2).width > maxWidth && line) { lines.push(line); line = word.charAt(i); }
+        else { line = t2; }
+      }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+
+  function spacedText(g, text, cx, y, spacing) {
+    var chars = String(text).split("");
+    var total = 0;
+    var widths = chars.map(function (ch) { var w = g.measureText(ch).width; total += w; return w; });
+    total += spacing * Math.max(0, chars.length - 1);
+    var x = cx - total / 2;
+    var prevAlign = g.textAlign;
+    g.textAlign = "left";
+    chars.forEach(function (ch, i) {
+      g.fillText(ch, x, y);
+      x += widths[i] + spacing;
+    });
+    g.textAlign = prevAlign;
+  }
+
+  function storyFontSpec() {
+    var f = FONTS[state.font] || FONTS[0];
+    var map = {
+      noto: ["Noto Sans KR", 800],
+      gowun: ["Gowun Batang", 700],
+      dohyeon: ["Do Hyeon", 400],
+      pen: ["Nanum Pen Script", 400],
+      black: ["Black Han Sans", 400]
+    };
+    var s = map[f.key] || map.noto;
+    return { fam: s[0], weight: s[1], key: f.key };
+  }
+
+  function drawPills(g, tags, cx, top, h) {
+    g.font = "800 30px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    g.textBaseline = "middle";
+    g.textAlign = "center";
+    var padX = 26, gap = 14;
+    var items = tags.map(function (t) {
+      return { text: t.text, bg: t.bg, fg: t.fg, w: Math.ceil(g.measureText(t.text).width) + padX * 2 };
+    });
+    var rows = [];
+    var cur = [];
+    var curW = 0;
+    var maxW = 880;
+    items.forEach(function (it) {
+      var add = (cur.length ? gap : 0) + it.w;
+      if (cur.length && curW + add > maxW) { rows.push({ items: cur, w: curW }); cur = []; curW = 0; add = it.w; }
+      cur.push(it);
+      curW += add;
+    });
+    if (cur.length) { rows.push({ items: cur, w: curW }); }
+    rows.forEach(function (row, ri) {
+      var x = cx - row.w / 2;
+      var y = top + ri * (h + 14);
+      row.items.forEach(function (it) {
+        rrect(g, x, y, it.w, h, h / 2);
+        g.fillStyle = it.bg; g.fill();
+        g.fillStyle = it.fg;
+        g.fillText(it.text, x + it.w / 2, y + h / 2 + 1);
+        x += it.w + gap;
+      });
+    });
+    return top + rows.length * (h + 14);
+  }
+
+  function drawStoryCanvas(info) {
+    var W = 1080, H = 1920;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+
+    /* hanji background */
+    var grd = g.createRadialGradient(W / 2, H * 0.3, 60, W / 2, H * 0.45, H * 0.85);
+    grd.addColorStop(0, "#FCFAF5");
+    grd.addColorStop(0.55, "#F7F4EE");
+    grd.addColorStop(1, "#EDE5D6");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, W, H);
+
+    /* washi fibres */
+    var seed = 20261218;
+    var rnd = function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    for (var i = 0; i < 240; i++) {
+      var fx = rnd() * W, fy = rnd() * H, fl = 18 + rnd() * 70, fa = rnd() * Math.PI;
+      g.strokeStyle = "rgba(140,116,84," + (0.03 + rnd() * 0.045).toFixed(3) + ")";
+      g.lineWidth = 1 + rnd() * 1.6;
+      g.beginPath();
+      g.moveTo(fx, fy);
+      g.lineTo(fx + Math.cos(fa) * fl, fy + Math.sin(fa) * fl);
+      g.stroke();
+    }
+
+    /* double frame */
+    g.strokeStyle = "rgba(200,75,49,.42)";
+    g.lineWidth = 4;
+    rrect(g, 54, 54, W - 108, H - 108, 36); g.stroke();
+    g.strokeStyle = "rgba(200,75,49,.15)";
+    g.lineWidth = 2;
+    rrect(g, 78, 78, W - 156, H - 156, 24); g.stroke();
+
+    /* brand row */
+    g.save();
+    g.translate(150, 150);
+    g.rotate(-4 * Math.PI / 180);
+    rrect(g, -32, -32, 64, 64, 12);
+    g.fillStyle = "#C84B31"; g.fill();
+    g.fillStyle = "#F7F4EE";
+    g.font = "34px 'Gowun Batang', serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("名", 0, 4);
+    g.restore();
+
+    g.textAlign = "left"; g.textBaseline = "middle";
+    g.fillStyle = "#1E1E24";
+    g.font = "700 30px 'Noto Sans KR', sans-serif";
+    g.fillText("KOREAN NAME STUDIO", 206, 150);
+
+    g.textAlign = "right";
+    g.fillStyle = "#7A93AC";
+    g.font = "800 26px 'Noto Sans KR', sans-serif";
+    g.fillText(T("freeBadge"), W - 130, 150);
+
+    /* eyebrow */
+    g.textAlign = "center";
+    g.fillStyle = "#6E6A5F";
+    g.font = "800 30px 'Noto Sans KR', sans-serif";
+    spacedText(g, (info.track === "saju" ? T("cmpTagSaju") : T("cmpTagPure")).toUpperCase(), W / 2, 420, 5);
+
+    /* big Korean name in the chosen typeface */
+    var spec = storyFontSpec();
+    var len = info.ko.length;
+    var size = len <= 2 ? 300 : (len === 3 ? 250 : (len === 4 ? 196 : 156));
+    if (spec.key === "pen") { size = Math.round(size * 1.18); }
+    if (spec.key === "gowun") { size = Math.round(size * 0.94); }
+    var fontStr = function (sz) { return spec.weight + " " + sz + "px '" + spec.fam + "', 'Noto Sans KR', 'Noto Sans JP', serif"; };
+    g.font = fontStr(size);
+    var mw = g.measureText(info.ko).width;
+    if (mw > 860) { size = Math.max(90, Math.floor(size * 860 / mw)); g.font = fontStr(size); }
+    g.fillStyle = "#1E1E24";
+    g.fillText(info.ko, W / 2, 650);
+
+    /* red seal */
+    g.save();
+    g.translate(W - 196, 512);
+    g.rotate(-4 * Math.PI / 180);
+    rrect(g, -54, -54, 108, 108, 18);
+    g.fillStyle = "#C84B31"; g.fill();
+    g.fillStyle = "#F7F4EE";
+    g.font = "58px 'Gowun Batang', serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(info.ko.slice(-1), 0, 5);
+    g.restore();
+
+    /* romanisation */
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#6E6A5F";
+    g.font = "700 44px 'Noto Sans KR', sans-serif";
+    spacedText(g, String(info.ro).toUpperCase(), W / 2, 840, 4);
+
+    /* divider with a small lozenge */
+    g.strokeStyle = "rgba(30,30,36,.18)";
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(W / 2 - 170, 912); g.lineTo(W / 2 - 26, 912); g.stroke();
+    g.beginPath(); g.moveTo(W / 2 + 26, 912); g.lineTo(W / 2 + 170, 912); g.stroke();
+    g.save(); g.translate(W / 2, 912); g.rotate(Math.PI / 4);
+    g.fillStyle = "#C84B31"; g.fillRect(-7, -7, 14, 14); g.restore();
+
+    /* hanja line (or "no hanja") */
+    g.fillStyle = "#4B4740";
+    g.font = "700 40px 'Gowun Batang', 'Noto Sans KR', serif";
+    g.fillText(info.hanLine, W / 2, 984);
+
+    /* meaning */
+    g.fillStyle = "#1E1E24";
+    g.font = "500 46px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    var mlines = canvasLines(g, info.meaning, 860);
+    if (mlines.length > 3) {
+      mlines = mlines.slice(0, 3);
+      mlines[2] = mlines[2].replace(/\s+\S*$/, "") + "…";
+    }
+    var my = 1066 + (3 - mlines.length) * 30;
+    mlines.forEach(function (ln) { g.fillText(ln, W / 2, my); my += 62; });
+
+    /* badges */
+    drawPills(g, resultTags(info), W / 2, 1288, 62);
+
+    /* one-line summary panel */
+    rrect(g, 130, 1462, W - 260, 196, 26);
+    g.fillStyle = "rgba(255,255,255,.72)";
+    g.fill();
+    g.strokeStyle = "rgba(200,75,49,.22)";
+    g.lineWidth = 2;
+    g.stroke();
+    g.fillStyle = "#3F3B35";
+    g.font = "600 34px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    var slines = canvasLines(g, info.summary, W - 260 - 76);
+    if (slines.length > 3) { slines = slines.slice(0, 3); slines[2] = slines[2].replace(/\s+\S*$/, "") + "…"; }
+    var sy = 1462 + 98 - (slines.length - 1) * 24;
+    slines.forEach(function (ln, i) { g.fillText(ln, W / 2, sy + i * 48); });
+
+    /* watermark */
+    g.textAlign = "center";
+    g.fillStyle = "#C84B31";
+    g.font = "800 44px 'Noto Sans KR', sans-serif";
+    g.fillText("k.naming.studio", W / 2, 1734);
+    g.fillStyle = "#8B8578";
+    g.font = "600 26px 'Noto Sans KR', sans-serif";
+    g.fillText("Korean Name Studio · Made in Jeju", W / 2, 1786);
+    g.font = "500 24px 'Noto Sans KR', sans-serif";
+    g.fillText("timorboo-web.github.io/k-naming-studio", W / 2, 1824);
+    return c;
+  }
+
+  function ensureStoryFonts(text) {
+    if (!document.fonts || !document.fonts.load) { return Promise.resolve(); }
+    var reqs = [
+      "800 120px 'Noto Sans KR'", "700 44px 'Noto Sans KR'", "500 46px 'Noto Sans KR'",
+      "700 40px 'Gowun Batang'", "700 200px 'Gowun Batang'", "400 200px 'Do Hyeon'",
+      "400 240px 'Nanum Pen Script'", "400 200px 'Black Han Sans'",
+      "500 46px 'Noto Sans JP'", "800 30px 'Noto Sans JP'"
+    ];
+    var jobs = reqs.map(function (f) {
+      try { return document.fonts.load(f, text || "가"); } catch (e) { return Promise.resolve(); }
+    });
+    return Promise.race([
+      Promise.all(jobs),
+      new Promise(function (res) { window.setTimeout(res, 3000); })
+    ]);
+  }
+
+  function saveStoryCard() {
+    var info = currentResult();
+    if (!info) { return; }
+    var fname = "knaming-story-" + (slugify(info.ro) || "name") + ".png";
+    ensureStoryFonts(info.ko + " " + info.meaning + " " + info.summary).then(function () {
+      var canvas = drawStoryCanvas(info);
+      var finish = function (href, revoke) {
+        var a = document.createElement("a");
+        a.href = href;
+        a.download = fname;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (revoke) { window.setTimeout(function () { URL.revokeObjectURL(href); }, 4000); }
+        showToast(T("storySaved"));
+        trackEvent("save-story-card", "Save story card");
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { finish(canvas.toDataURL("image/png"), false); return; }
+          finish(URL.createObjectURL(blob), true);
+        }, "image/png");
+      } else {
+        finish(canvas.toDataURL("image/png"), false);
+      }
+    });
+  }
+
+  /* ---------- ask a Korean friend ---------- */
+  function askFriendText() {
+    var info = currentResult();
+    if (!info) { return ""; }
+    var meaning = String(info.meaning).replace(/[.。]+$/, "");
+    return T("askMsg", { ko: info.ko, ro: info.ro, meaning: meaning });
+  }
+
+  function askFriend() {
+    var text = askFriendText();
+    if (!text) { return; }
+    lastAskText = text;
+    trackEvent("ask-korean-friend", "Ask a Korean friend");
+    copyText(text, function () { showToast(T("askCopied")); }, function () { showToast(T("copyManual")); });
+  }
+
+  function copyShareLink() {
+    var url = buildShareUrl();
+    if (!url) { return; }
+    lastLinkText = url;
+    trackEvent("copy-share-link", "Copy share link");
+    copyText(url, function () { showToast(T("linkCopied")); }, function () { showToast(T("copyManual")); });
+  }
+
+  /* ---------- 1-tap example ---------- */
+  function clearChem() {
+    state.chemIso = null;
+    var out = $("chem-out");
+    if (out) { out.classList.add("hidden"); }
+    var err = $("chem-err");
+    if (err) { err.textContent = ""; }
+  }
+
+  function tryExample() {
+    state.surname = EXAMPLE.surname;
+    syncSurnames();
+    var dob = $("dob");
+    dob.value = EXAMPLE.dob;
+    state.dob = EXAMPLE.dob;
+    state.mood = "any";
+    state.gender = "all";
+    Array.prototype.forEach.call($("mood-chips").children, function (x, i) {
+      x.setAttribute("aria-pressed", MOODS[i].key === "any" ? "true" : "false");
+    });
+    Array.prototype.forEach.call($("gender-bar").children, function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-gender") === "all" ? "true" : "false");
+    });
+    clearChem();
+    rebuildCands();
+    if (state.cands.length) {
+      state.pick = 0;
+      renderCands(buildChart(state.dob));
+    }
+    state.pureCat = "all";
+    state.purePage = 0;
+    Array.prototype.forEach.call($("pure-chips").children, function (x, i) {
+      x.setAttribute("aria-pressed", PURE_CATS[i].key === "all" ? "true" : "false");
+    });
+    state.pure = { index: EXAMPLE.pure, births: PURE[EXAMPLE.pure][4] };
+    renderWords();
+    if (state.cands.length) { state.final = "saju"; }
+    else { state.final = "pure"; }
+    renderTray();
+    renderCompare();
+    renderResult(buildChart(state.dob));
+    trackEvent("try-example", "Try example");
+    scrollTo("compare");
+  }
+
+  /* ---------- free 2-person element chemistry ---------- */
+  function chemAnalyze(userIso, otherIso) {
+    var A = buildChart(userIso);
+    var B = buildChart(otherIso);
+    var a = A.dayEl, b = B.dayEl;
+    var rel, dir = "";
+    if (a === b) { rel = "same"; }
+    else if (PRODUCES[a] === b) { rel = "saeng"; dir = "a2b"; }
+    else if (PRODUCES[b] === a) { rel = "saeng"; dir = "b2a"; }
+    else if (CONTROLS[a] === b) { rel = "geuk"; dir = "a2b"; }
+    else { rel = "geuk"; dir = "b2a"; }
+    var overlap = 0;
+    ORDER.forEach(function (k) { overlap += Math.min(A.share[k], B.share[k]); });
+    var base = rel === "saeng" ? 88 : (rel === "same" ? 80 : 66);
+    var bonus = Math.round((overlap - 35) / 6);
+    if (bonus > 8) { bonus = 8; }
+    if (bonus < -8) { bonus = -8; }
+    var score = Math.max(52, Math.min(97, base + bonus));
+    return { rel: rel, dir: dir, a: a, b: b, score: score, overlap: Math.round(overlap) };
+  }
+
+  function renderChem() {
+    if (!state.chemIso) { return; }
+    var r = chemAnalyze(state.dob, state.chemIso);
+    $("chem-pct").textContent = r.score + "%";
+    $("chem-mood").textContent = T(r.rel === "saeng" ? "chemMoodSaeng" : (r.rel === "same" ? "chemMoodSame" : "chemMoodGeuk"));
+    $("chem-fill").style.width = r.score + "%";
+    var key;
+    if (r.rel === "same") { key = "chemLineSame"; }
+    else if (r.rel === "saeng") { key = r.dir === "a2b" ? "chemLineSaengA2B" : "chemLineSaengB2A"; }
+    else { key = r.dir === "a2b" ? "chemLineGeukA2B" : "chemLineGeukB2A"; }
+    $("chem-line").textContent = capFirst(T(key, { a: elemName(r.a), b: elemName(r.b) }));
+    var tags = $("chem-tags");
+    tags.innerHTML = "";
+    tags.appendChild(el("span", null, T("chemPairTag", { a: elemName(r.a), b: elemName(r.b) })));
+    var relKey = r.rel === "saeng" ? "chemRelSaeng" : (r.rel === "same" ? "chemRelSame" : "chemRelGeuk");
+    tags.appendChild(el("span", r.rel === "saeng" ? "good" : (r.rel === "geuk" ? "half" : "warm"), T(relKey)));
+    $("chem-out").classList.remove("hidden");
+  }
+
+  function checkChem() {
+    var iso = $("chem-dob").value;
+    var err = $("chem-err");
+    if (!iso) {
+      err.textContent = T("chemErrEmpty");
+      return;
+    }
+    err.textContent = "";
+    state.chemIso = iso;
+    renderChem();
+    trackEvent("check-chemistry", "Check chemistry");
+  }
+
+  function initExtras() {
+    var ex = $("btn-example");
+    if (ex) { ex.addEventListener("click", tryExample); }
+    var st = $("btn-story");
+    if (st) { st.addEventListener("click", saveStoryCard); }
+    var ak = $("btn-ask");
+    if (ak) { ak.addEventListener("click", askFriend); }
+    var sl = $("btn-share-link");
+    if (sl) { sl.addEventListener("click", copyShareLink); }
+    var chb = $("btn-chem");
+    if (chb) { chb.addEventListener("click", checkChem); }
+    var cta = $("shared-cta");
+    if (cta) {
+      cta.addEventListener("click", function () {
+        trackEvent("shared-cta", "Shared landing CTA");
+        scrollTo("card-surname");
+      });
+    }
+    sharedPayload = parseShared();
+    if (sharedPayload) {
+      renderShared();
+      trackEvent("shared-landing", "Shared name landing");
+    }
+    if (state.chemIso) { renderChem(); }
+  }
+
   /* ================= init ================= */
   function init() {
     renderSurnames();
@@ -3372,12 +4095,14 @@
     }
     $("dob").addEventListener("change", function () {
       state.dob = $("dob").value;
+      clearChem();
       rebuildCands();
       noteSajuGenerated();
     });
     $("dob").addEventListener("input", function () {
       if (!$("dob").value) { return; }
       state.dob = $("dob").value;
+      clearChem();
       rebuildCands();
       noteSajuGenerated();
     });
@@ -3456,6 +4181,7 @@
       setLang("en");
     }
     initFeedback();
+    initExtras();
   }
 
   if (document.readyState === "loading") {
@@ -3478,7 +4204,17 @@
     },
     errors: ERRORS,
     state: state,
-    feedback: { blockReason: fbBlockReason, detect: fbDetectLang, load: fbLoad, rows: function () { return FB_ROWS.slice(); } }
+    feedback: { blockReason: fbBlockReason, detect: fbDetectLang, load: fbLoad, rows: function () { return FB_ROWS.slice(); } },
+    extras: {
+      shareUrl: buildShareUrl,
+      sharedPayload: function () { return sharedPayload; },
+      askText: askFriendText,
+      lastAsk: function () { return lastAskText; },
+      lastLink: function () { return lastLinkText; },
+      storyCanvas: function () { var info = currentResult(); return info ? drawStoryCanvas(info) : null; },
+      chemAnalyze: chemAnalyze,
+      currentResult: currentResult
+    }
   };
 })();
 </script>
