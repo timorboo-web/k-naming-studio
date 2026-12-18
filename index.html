@@ -241,6 +241,35 @@
   }
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
 
+  /* ---------- gender filter & badge ---------- */
+  .gender-bar{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    background:var(--card-soft);border:1px solid var(--line-soft);
+    padding:3px;border-radius:11px;margin:0 0 12px;
+  }
+  .gbtn{
+    appearance:none;border:0;background:transparent;cursor:pointer;font-family:inherit;
+    padding:7px 1px;border-radius:8px;line-height:1.2;white-space:nowrap;
+    font-size:11px;font-weight:800;color:var(--muted);
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .gbtn[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(30,30,36,.07);}
+  .gbtn:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;}
+  .gbtn .gs{margin-right:2px;font-weight:700;}
+  .g-badge{
+    display:inline-flex;align-items:center;gap:2px;
+    font-size:8.5px;font-weight:800;letter-spacing:.01em;line-height:1.15;
+    padding:2px 6px;border-radius:999px;white-space:nowrap;vertical-align:middle;
+    border:1px solid transparent;
+  }
+  .g-badge.is-M{color:#3F6685;background:#E7EFF6;border-color:#D5E3EF;}
+  .g-badge.is-F{color:#9A4530;background:var(--terra-soft);border-color:#F0D6CC;}
+  .g-badge.is-U{color:#5E6B3E;background:#EEF1E2;border-color:#E0E6CE;}
+  .g-badge .gs{font-size:9px;line-height:1;}
+  .cand-ko .g-badge{margin-left:6px;letter-spacing:.01em;vertical-align:middle;}
+  .word .g-badge{display:inline-flex;margin-top:5px;}
+  .tags span.g-badge{padding:2px 7px;font-size:9px;}
+
   /* ---------- buttons ---------- */
   .btn{
     display:flex;align-items:center;justify-content:center;gap:6px;
@@ -599,6 +628,8 @@
       </div>
     </div>
 
+    <div class="gender-bar" id="gender-bar" role="group" aria-label="Filter by gender" data-i18n-aria="ariaGender"></div>
+
     <div class="tabs in-card" role="tablist" aria-label="Name tracks" data-i18n-aria="tabsAria">
       <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" type="button" data-i18n="tab1">
         <span class="num">A</span>5 saju names
@@ -733,6 +764,7 @@
       <li data-i18n="how7"><b>The five fonts</b> are free Google Fonts (OFL). You are previewing a typeface, not downloading a font file — the cover picture you screenshot is yours to post.</li>
       <li data-i18n="how8"><b>Uniqueness is yours to check.</b> Before you claim a handle, search it in the Instagram and TikTok apps — we never promise an ID will be free.</li>
       <li data-i18n="how9"><b>The 100 pure Korean words</b> are names Koreans actually give. Ranks 1–50 carry the number of registered births for that name from 2008 to 2019 (대법원 전자가족관계등록시스템, two- and three-syllable names with 30 or more registrations). 51–100 sit outside that published list, so no figure is shown; they are old words and coined names still used today. Meanings follow 표준국어대사전, and a pure Korean name has no hanja.</li>
+      <li data-i18n="how10"><b>Gender badges</b> (♂ Male · ♀ Female · ✦ Unisex) follow how each name is actually used in Korea. A name is marked <b>Unisex</b> when both boys and girls receive it — about a quarter or more of registered births for each gender in the 2008–2026 Supreme Court birth-name data — and older names are judged by common usage. <b>Male</b> and <b>Female</b> show that gender together with unisex names.</li>
     </ul>
   </details>
 
@@ -748,7 +780,7 @@
   </noscript>
 </div>
 
-<script src="i18n.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
 <script>
 (function () {
   "use strict";
@@ -942,6 +974,8 @@
     syncSurnames();
     $("mood-chips").innerHTML = "";
     renderMoods();
+    $("gender-bar").innerHTML = "";
+    renderGenderBar();
     $("pure-chips").innerHTML = "";
     renderPureChips();
     renderWords();
@@ -1069,100 +1103,100 @@
 
   /* ================= data: given names (real, with hanja) ================= */
   var NAMES = [
-    ["서준", "Seojun", "瑞俊"], ["민준", "Minjun", "敏俊"], ["도윤", "Doyun", "度允"],
-    ["예준", "Yejun", "睿俊"], ["시우", "Siwoo", "時祐"], ["주원", "Juwon", "周元"],
-    ["하준", "Hajun", "河俊"], ["지호", "Jiho", "智浩"], ["준우", "Junwoo", "俊宇"],
-    ["준서", "Junseo", "俊瑞"], ["건우", "Gunwoo", "建宇"], ["현우", "Hyunwoo", "賢宇"],
-    ["우진", "Woojin", "宇珍"], ["지훈", "Jihoon", "智訓"], ["유준", "Yujun", "有俊"],
-    ["선우", "Sunwoo", "宣宇"], ["서진", "Seojin", "瑞進"], ["은우", "Eunwoo", "恩宇"],
-    ["민재", "Minjae", "敏才"], ["현준", "Hyunjun", "賢俊"], ["준혁", "Junhyuk", "俊赫"],
-    ["태윤", "Taeyun", "泰允"], ["성민", "Sungmin", "成敏"], ["정우", "Jungwoo", "貞宇"],
-    ["승우", "Seungwoo", "承宇"], ["재원", "Jaewon", "才元"], ["동현", "Donghyun", "東賢"],
-    ["태준", "Taejun", "泰俊"], ["승현", "Seunghyun", "承賢"], ["재현", "Jaehyun", "才賢"],
-    ["경수", "Kyungsoo", "景秀"], ["민규", "Mingyu", "敏奎"], ["태민", "Taemin", "泰敏"],
-    ["성진", "Sungjin", "成進"], ["진우", "Jinwoo", "珍宇"], ["승민", "Seungmin", "承敏"],
-    ["상우", "Sangwoo", "相宇"], ["윤호", "Yunho", "允浩"], ["시원", "Siwon", "時元"],
-    ["주호", "Juho", "周浩"], ["동욱", "Dongwook", "東旭"], ["정민", "Jungmin", "貞敏"],
-    ["영수", "Youngsoo", "永秀"], ["영호", "Youngho", "永浩"], ["광수", "Kwangsoo", "光秀"],
-    ["상현", "Sanghyun", "相賢"], ["하율", "Hayul", "河律"], ["지환", "Jihwan", "智煥"],
-    ["지성", "Jisung", "智成"], ["민혁", "Minhyuk", "敏赫"], ["유진", "Yujin", "柔珍"],
-    ["강민", "Kangmin", "剛敏"], ["건호", "Gunho", "建浩"], ["규민", "Kyumin", "奎敏"],
-    ["기현", "Kihyun", "基賢"], ["남준", "Namjun", "南俊"], ["대현", "Daehyun", "大賢"],
-    ["동민", "Dongmin", "東敏"], ["명수", "Myungsoo", "明秀"], ["문수", "Moonsu", "文秀"],
-    ["범수", "Bumsoo", "凡秀"], ["상민", "Sangmin", "相敏"], ["상준", "Sangjun", "相俊"],
-    ["석현", "Seokhyun", "石賢"], ["세준", "Sejun", "世俊"], ["승준", "Seungjun", "承俊"],
-    ["영민", "Youngmin", "永敏"], ["용준", "Yongjun", "龍俊"], ["원준", "Wonjun", "元俊"],
-    ["은호", "Eunho", "恩浩"], ["재민", "Jaemin", "才敏"], ["재준", "Jaejun", "才俊"],
-    ["정현", "Junghyun", "貞賢"], ["주안", "Juan", "周安"], ["준호", "Junho", "俊浩"],
-    ["진호", "Jinho", "珍浩"], ["찬우", "Chanwoo", "燦宇"], ["창민", "Changmin", "昌敏"],
-    ["태현", "Taehyun", "泰賢"], ["태호", "Taeho", "泰浩"], ["현민", "Hyunmin", "賢敏"],
-    ["희준", "Heejun", "熙俊"], ["희수", "Heesoo", "熙秀"], ["강우", "Kangwoo", "江宇"],
-    ["강준", "Kangjun", "剛俊"], ["도훈", "Dohoon", "度訓"], ["무영", "Mooyoung", "茂英"],
-    ["백호", "Baekho", "白浩"], ["봉준", "Bongjun", "奉俊"], ["상훈", "Sanghoon", "相訓"],
-    ["석준", "Seokjun", "錫俊"], ["승원", "Seungwon", "承元"], ["영준", "Youngjun", "永俊"],
-    ["원우", "Wonwoo", "元宇"], ["윤성", "Yunseong", "允成"], ["은석", "Eunseok", "恩錫"],
-    ["재영", "Jaeyoung", "才英"], ["재호", "Jaeho", "才浩"], ["정호", "Jungho", "貞浩"],
-    ["준수", "Junsoo", "俊秀"], ["지운", "Jiwoon", "智雲"], ["지후", "Jihoo", "智厚"],
-    ["진영", "Jinyoung", "珍英"], ["찬호", "Chanho", "燦浩"], ["태영", "Taeyoung", "泰英"],
-    ["하진", "Hajin", "河珍"], ["현수", "Hyunsoo", "賢秀"], ["혜인", "Hyein", "惠仁"],
-    ["희원", "Heewon", "熙元"], ["다희", "Dahee", "多熙"], ["나희", "Nahee", "娜熙"],
-    ["미희", "Mihee", "美熙"], ["서희", "Seohee", "瑞熙"], ["소희", "Sohee", "素熙"],
-    ["연희", "Yeonhee", "然熙"], ["은희", "Eunhee", "恩熙"], ["정희", "Junghee", "貞熙"],
-    ["주희", "Juhee", "珠熙"], ["진희", "Jinhee", "珍熙"], ["수희", "Soohee", "秀熙"],
-    ["태희", "Taehee", "泰熙"], ["미주", "Miju", "美珠"], ["연주", "Yeonju", "然珠"],
-    ["유주", "Yuju", "柔珠"], ["은주", "Eunju", "恩珠"], ["진주", "Jinju", "珍珠"],
-    ["혜주", "Hyeju", "惠珠"], ["지주", "Jiju", "智珠"], ["서연", "Seoyeon", "瑞然"],
-    ["민서", "Minseo", "旻瑞"], ["하은", "Haeun", "河恩"], ["윤서", "Yunseo", "允瑞"],
-    ["지율", "Jiyul", "智律"], ["예은", "Yeeun", "睿恩"], ["소민", "Somin", "素敏"],
-    ["다연", "Dayeon", "多然"], ["연우", "Yeonwoo", "然宇"], ["준영", "Junyoung", "俊英"],
-    ["유나", "Yuna", "柔娜"], ["지유", "Jiyu", "智柔"], ["다은", "Daeun", "多恩"],
-    ["채원", "Chaewon", "采元"], ["지안", "Jian", "智安"], ["수아", "Sua", "秀雅"],
-    ["하윤", "Hayun", "河允"], ["서아", "Seoa", "瑞雅"], ["나윤", "Nayun", "娜允"],
-    ["다인", "Dain", "多仁"], ["소율", "Soyul", "素律"], ["수빈", "Subin", "秀彬"],
-    ["지아", "Jia", "智雅"], ["서현", "Seohyun", "瑞賢"], ["가은", "Gaeun", "佳恩"],
-    ["나은", "Naeun", "娜恩"], ["서우", "Seowoo", "瑞雨"], ["지우", "Jiwoo", "智雨"],
-    ["수연", "Suyeon", "秀然"], ["혜연", "Hyeyeon", "惠然"], ["지연", "Jiyeon", "智然"],
-    ["세연", "Seyeon", "世然"], ["소연", "Soyeon", "素然"], ["아연", "Ayeon", "雅然"],
-    ["은서", "Eunseo", "恩瑞"], ["다현", "Dahyun", "多賢"], ["채은", "Chaeeun", "采恩"],
-    ["하원", "Hawon", "河元"], ["시은", "Sieun", "時恩"], ["지은", "Jieun", "智恩"],
-    ["소은", "Soeun", "素恩"], ["예진", "Yejin", "睿珍"], ["혜진", "Hyejin", "惠珍"],
-    ["수진", "Sujin", "秀珍"], ["은진", "Eunjin", "恩珍"], ["유빈", "Yubin", "柔彬"],
-    ["해인", "Haein", "惠仁"], ["가인", "Gain", "佳仁"], ["태인", "Taein", "泰仁"],
-    ["연서", "Yeonseo", "然瑞"], ["하연", "Hayeon", "河然"], ["수현", "Suhyun", "秀賢"],
-    ["지현", "Jihyun", "智賢"], ["미나", "Mina", "美娜"], ["나영", "Nayoung", "娜英"],
-    ["미영", "Miyoung", "美英"], ["은영", "Eunyoung", "恩英"], ["지영", "Jiyoung", "智英"],
-    ["혜영", "Hyeyoung", "惠英"], ["수영", "Sooyoung", "秀英"], ["정아", "Junga", "貞雅"],
-    ["미정", "Mijeong", "美貞"], ["혜정", "Hyejung", "惠貞"], ["은정", "Eunjeong", "恩貞"],
-    ["유정", "Yujeong", "柔貞"], ["소정", "Sojung", "素貞"], ["다정", "Dajeong", "多情"],
-    ["지혜", "Jihye", "智惠"], ["은혜", "Eunhye", "恩惠"], ["혜원", "Hyewon", "惠元"],
-    ["서원", "Seowon", "瑞元"], ["지선", "Jisun", "智宣"],
-    ["강현", "Kanghyun", "江賢"], ["강윤", "Kangyun", "江允"], ["건율", "Gunyul", "建律"],
-    ["경민", "Kyungmin", "景敏"], ["경원", "Kyungwon", "景元"], ["경호", "Kyungho", "景浩"],
-    ["경도", "Kyungdo", "景度"], ["규호", "Kyuhyo", "奎浩"], ["규원", "Kyuwon", "奎元"],
-    ["규태", "Kyutae", "奎泰"], ["규범", "Kyubum", "奎凡"], ["기범", "Kibum", "基凡"],
-    ["기석", "Kiseok", "基石"], ["기안", "Kian", "基安"], ["기은", "Kieun", "基恩"],
-    ["기주", "Kiju", "基珠"], ["기태", "Kitae", "基泰"], ["건태", "Guntae", "建泰"],
-    ["건희", "Gunhee", "建熙"], ["가현", "Gahyun", "佳賢"], ["가연", "Gayeon", "佳然"],
-    ["가영", "Gayoung", "佳英"], ["가희", "Gahee", "佳熙"], ["광민", "Kwangmin", "光敏"],
-    ["광현", "Kwanghyun", "光賢"], ["고은", "Goeun", "高恩"],
-    ["단우", "Danwoo", "丹宇"], ["도경", "Dokyung", "度景"], ["도연", "Doyeon", "度然"],
-    ["도영", "Doyoung", "度英"], ["도진", "Dojin", "度珍"], ["도하", "Doha", "度河"],
-    ["도희", "Dohee", "度熙"], ["동규", "Dongyu", "東奎"], ["동주", "Dongju", "東珠"],
-    ["동하", "Dongha", "東河"], ["동희", "Donghee", "東熙"], ["다율", "Dayul", "多律"],
-    ["다안", "Daan", "多安"], ["나연", "Nayeon", "娜然"], ["나경", "Nakyung", "娜景"],
-    ["리안", "Rian", "利安"], ["리원", "Riwon", "利元"], ["남우", "Namwoo", "南宇"],
-    ["남희", "Namhee", "南熙"],
-    ["태성", "Taesung", "泰成"], ["태수", "Taesoo", "泰秀"], ["태진", "Taejin", "泰珍"],
-    ["태규", "Taegyu", "泰奎"], ["태욱", "Taeuk", "泰旭"], ["태원", "Taewon", "泰元"],
-    ["태주", "Taeju", "泰珠"],
-    ["민아", "Mina", "敏雅"], ["민지", "Minji", "敏智"], ["민하", "Minha", "敏河"],
-    ["민호", "Minho", "敏浩"], ["민수", "Minsoo", "敏秀"], ["민성", "Minsung", "敏成"],
-    ["민우", "Minwoo", "敏宇"], ["민정", "Minjung", "敏貞"], ["미소", "Miso", "美素"],
-    ["미연", "Miyeon", "美然"], ["미경", "Mikyung", "美景"], ["미서", "Miseo", "美瑞"],
-    ["명진", "Myungjin", "明珍"], ["백현", "Baekhyun", "白賢"], ["백규", "Baekgyu", "白奎"],
-    ["보현", "Bohyun", "普賢"], ["문영", "Moonyoung", "文英"], ["문정", "Moonjung", "文貞"],
-    ["문희", "Moonhee", "文熙"], ["문규", "Moongyu", "文奎"], ["범준", "Bumjun", "凡俊"],
-    ["봉우", "Bongwoo", "奉宇"], ["봉규", "Bonggyu", "奉奎"], ["종현", "Jonghyun", "宗賢"]
+    ["서준", "Seojun", "瑞俊", "M"], ["민준", "Minjun", "敏俊", "M"], ["도윤", "Doyun", "度允", "M"],
+    ["예준", "Yejun", "睿俊", "M"], ["시우", "Siwoo", "時祐", "M"], ["주원", "Juwon", "周元", "M"],
+    ["하준", "Hajun", "河俊", "M"], ["지호", "Jiho", "智浩", "M"], ["준우", "Junwoo", "俊宇", "M"],
+    ["준서", "Junseo", "俊瑞", "M"], ["건우", "Gunwoo", "建宇", "M"], ["현우", "Hyunwoo", "賢宇", "M"],
+    ["우진", "Woojin", "宇珍", "M"], ["지훈", "Jihoon", "智訓", "M"], ["유준", "Yujun", "有俊", "M"],
+    ["선우", "Sunwoo", "宣宇", "M"], ["서진", "Seojin", "瑞進", "U"], ["은우", "Eunwoo", "恩宇", "M"],
+    ["민재", "Minjae", "敏才", "M"], ["현준", "Hyunjun", "賢俊", "M"], ["준혁", "Junhyuk", "俊赫", "M"],
+    ["태윤", "Taeyun", "泰允", "M"], ["성민", "Sungmin", "成敏", "M"], ["정우", "Jungwoo", "貞宇", "M"],
+    ["승우", "Seungwoo", "承宇", "M"], ["재원", "Jaewon", "才元", "M"], ["동현", "Donghyun", "東賢", "M"],
+    ["태준", "Taejun", "泰俊", "M"], ["승현", "Seunghyun", "承賢", "M"], ["재현", "Jaehyun", "才賢", "M"],
+    ["경수", "Kyungsoo", "景秀", "M"], ["민규", "Mingyu", "敏奎", "M"], ["태민", "Taemin", "泰敏", "M"],
+    ["성진", "Sungjin", "成進", "M"], ["진우", "Jinwoo", "珍宇", "M"], ["승민", "Seungmin", "承敏", "M"],
+    ["상우", "Sangwoo", "相宇", "M"], ["윤호", "Yunho", "允浩", "M"], ["시원", "Siwon", "時元", "M"],
+    ["주호", "Juho", "周浩", "M"], ["동욱", "Dongwook", "東旭", "M"], ["정민", "Jungmin", "貞敏", "U"],
+    ["영수", "Youngsoo", "永秀", "M"], ["영호", "Youngho", "永浩", "M"], ["광수", "Kwangsoo", "光秀", "M"],
+    ["상현", "Sanghyun", "相賢", "M"], ["하율", "Hayul", "河律", "U"], ["지환", "Jihwan", "智煥", "M"],
+    ["지성", "Jisung", "智成", "M"], ["민혁", "Minhyuk", "敏赫", "M"], ["유진", "Yujin", "柔珍", "F"],
+    ["강민", "Kangmin", "剛敏", "M"], ["건호", "Gunho", "建浩", "M"], ["규민", "Kyumin", "奎敏", "M"],
+    ["기현", "Kihyun", "基賢", "M"], ["남준", "Namjun", "南俊", "M"], ["대현", "Daehyun", "大賢", "M"],
+    ["동민", "Dongmin", "東敏", "M"], ["명수", "Myungsoo", "明秀", "M"], ["문수", "Moonsu", "文秀", "M"],
+    ["범수", "Bumsoo", "凡秀", "M"], ["상민", "Sangmin", "相敏", "M"], ["상준", "Sangjun", "相俊", "M"],
+    ["석현", "Seokhyun", "石賢", "M"], ["세준", "Sejun", "世俊", "M"], ["승준", "Seungjun", "承俊", "M"],
+    ["영민", "Youngmin", "永敏", "M"], ["용준", "Yongjun", "龍俊", "M"], ["원준", "Wonjun", "元俊", "M"],
+    ["은호", "Eunho", "恩浩", "M"], ["재민", "Jaemin", "才敏", "M"], ["재준", "Jaejun", "才俊", "M"],
+    ["정현", "Junghyun", "貞賢", "U"], ["주안", "Juan", "周安", "M"], ["준호", "Junho", "俊浩", "M"],
+    ["진호", "Jinho", "珍浩", "M"], ["찬우", "Chanwoo", "燦宇", "M"], ["창민", "Changmin", "昌敏", "M"],
+    ["태현", "Taehyun", "泰賢", "M"], ["태호", "Taeho", "泰浩", "M"], ["현민", "Hyunmin", "賢敏", "M"],
+    ["희준", "Heejun", "熙俊", "M"], ["희수", "Heesoo", "熙秀", "U"], ["강우", "Kangwoo", "江宇", "M"],
+    ["강준", "Kangjun", "剛俊", "M"], ["도훈", "Dohoon", "度訓", "M"], ["무영", "Mooyoung", "茂英", "M"],
+    ["백호", "Baekho", "白浩", "M"], ["봉준", "Bongjun", "奉俊", "M"], ["상훈", "Sanghoon", "相訓", "M"],
+    ["석준", "Seokjun", "錫俊", "M"], ["승원", "Seungwon", "承元", "M"], ["영준", "Youngjun", "永俊", "M"],
+    ["원우", "Wonwoo", "元宇", "M"], ["윤성", "Yunseong", "允成", "M"], ["은석", "Eunseok", "恩錫", "M"],
+    ["재영", "Jaeyoung", "才英", "M"], ["재호", "Jaeho", "才浩", "M"], ["정호", "Jungho", "貞浩", "M"],
+    ["준수", "Junsoo", "俊秀", "M"], ["지운", "Jiwoon", "智雲", "M"], ["지후", "Jihoo", "智厚", "M"],
+    ["진영", "Jinyoung", "珍英", "U"], ["찬호", "Chanho", "燦浩", "M"], ["태영", "Taeyoung", "泰英", "M"],
+    ["하진", "Hajin", "河珍", "U"], ["현수", "Hyunsoo", "賢秀", "M"], ["혜인", "Hyein", "惠仁", "F"],
+    ["희원", "Heewon", "熙元", "U"], ["다희", "Dahee", "多熙", "F"], ["나희", "Nahee", "娜熙", "F"],
+    ["미희", "Mihee", "美熙", "F"], ["서희", "Seohee", "瑞熙", "F"], ["소희", "Sohee", "素熙", "F"],
+    ["연희", "Yeonhee", "然熙", "F"], ["은희", "Eunhee", "恩熙", "F"], ["정희", "Junghee", "貞熙", "F"],
+    ["주희", "Juhee", "珠熙", "F"], ["진희", "Jinhee", "珍熙", "F"], ["수희", "Soohee", "秀熙", "F"],
+    ["태희", "Taehee", "泰熙", "F"], ["미주", "Miju", "美珠", "F"], ["연주", "Yeonju", "然珠", "F"],
+    ["유주", "Yuju", "柔珠", "F"], ["은주", "Eunju", "恩珠", "F"], ["진주", "Jinju", "珍珠", "F"],
+    ["혜주", "Hyeju", "惠珠", "F"], ["지주", "Jiju", "智珠", "F"], ["서연", "Seoyeon", "瑞然", "F"],
+    ["민서", "Minseo", "旻瑞", "F"], ["하은", "Haeun", "河恩", "F"], ["윤서", "Yunseo", "允瑞", "F"],
+    ["지율", "Jiyul", "智律", "U"], ["예은", "Yeeun", "睿恩", "F"], ["소민", "Somin", "素敏", "F"],
+    ["다연", "Dayeon", "多然", "F"], ["연우", "Yeonwoo", "然宇", "U"], ["준영", "Junyoung", "俊英", "M"],
+    ["유나", "Yuna", "柔娜", "F"], ["지유", "Jiyu", "智柔", "F"], ["다은", "Daeun", "多恩", "F"],
+    ["채원", "Chaewon", "采元", "F"], ["지안", "Jian", "智安", "U"], ["수아", "Sua", "秀雅", "F"],
+    ["하윤", "Hayun", "河允", "F"], ["서아", "Seoa", "瑞雅", "F"], ["나윤", "Nayun", "娜允", "F"],
+    ["다인", "Dain", "多仁", "F"], ["소율", "Soyul", "素律", "F"], ["수빈", "Subin", "秀彬", "F"],
+    ["지아", "Jia", "智雅", "F"], ["서현", "Seohyun", "瑞賢", "F"], ["가은", "Gaeun", "佳恩", "F"],
+    ["나은", "Naeun", "娜恩", "F"], ["서우", "Seowoo", "瑞雨", "U"], ["지우", "Jiwoo", "智雨", "U"],
+    ["수연", "Suyeon", "秀然", "F"], ["혜연", "Hyeyeon", "惠然", "F"], ["지연", "Jiyeon", "智然", "F"],
+    ["세연", "Seyeon", "世然", "F"], ["소연", "Soyeon", "素然", "F"], ["아연", "Ayeon", "雅然", "F"],
+    ["은서", "Eunseo", "恩瑞", "F"], ["다현", "Dahyun", "多賢", "F"], ["채은", "Chaeeun", "采恩", "F"],
+    ["하원", "Hawon", "河元", "U"], ["시은", "Sieun", "時恩", "F"], ["지은", "Jieun", "智恩", "F"],
+    ["소은", "Soeun", "素恩", "F"], ["예진", "Yejin", "睿珍", "F"], ["혜진", "Hyejin", "惠珍", "F"],
+    ["수진", "Sujin", "秀珍", "F"], ["은진", "Eunjin", "恩珍", "F"], ["유빈", "Yubin", "柔彬", "F"],
+    ["해인", "Haein", "惠仁", "U"], ["가인", "Gain", "佳仁", "F"], ["태인", "Taein", "泰仁", "M"],
+    ["연서", "Yeonseo", "然瑞", "F"], ["하연", "Hayeon", "河然", "F"], ["수현", "Suhyun", "秀賢", "U"],
+    ["지현", "Jihyun", "智賢", "F"], ["미나", "Mina", "美娜", "F"], ["나영", "Nayoung", "娜英", "F"],
+    ["미영", "Miyoung", "美英", "F"], ["은영", "Eunyoung", "恩英", "F"], ["지영", "Jiyoung", "智英", "F"],
+    ["혜영", "Hyeyoung", "惠英", "F"], ["수영", "Sooyoung", "秀英", "U"], ["정아", "Junga", "貞雅", "F"],
+    ["미정", "Mijeong", "美貞", "F"], ["혜정", "Hyejung", "惠貞", "F"], ["은정", "Eunjeong", "恩貞", "F"],
+    ["유정", "Yujeong", "柔貞", "F"], ["소정", "Sojung", "素貞", "F"], ["다정", "Dajeong", "多情", "F"],
+    ["지혜", "Jihye", "智惠", "F"], ["은혜", "Eunhye", "恩惠", "F"], ["혜원", "Hyewon", "惠元", "F"],
+    ["서원", "Seowon", "瑞元", "U"], ["지선", "Jisun", "智宣", "F"],
+    ["강현", "Kanghyun", "江賢", "M"], ["강윤", "Kangyun", "江允", "M"], ["건율", "Gunyul", "建律", "M"],
+    ["경민", "Kyungmin", "景敏", "M"], ["경원", "Kyungwon", "景元", "M"], ["경호", "Kyungho", "景浩", "M"],
+    ["경도", "Kyungdo", "景度", "M"], ["규호", "Kyuhyo", "奎浩", "M"], ["규원", "Kyuwon", "奎元", "M"],
+    ["규태", "Kyutae", "奎泰", "M"], ["규범", "Kyubum", "奎凡", "M"], ["기범", "Kibum", "基凡", "M"],
+    ["기석", "Kiseok", "基石", "M"], ["기안", "Kian", "基安", "M"], ["기은", "Kieun", "基恩", "U"],
+    ["기주", "Kiju", "基珠", "M"], ["기태", "Kitae", "基泰", "M"], ["건태", "Guntae", "建泰", "M"],
+    ["건희", "Gunhee", "建熙", "M"], ["가현", "Gahyun", "佳賢", "F"], ["가연", "Gayeon", "佳然", "F"],
+    ["가영", "Gayoung", "佳英", "F"], ["가희", "Gahee", "佳熙", "F"], ["광민", "Kwangmin", "光敏", "M"],
+    ["광현", "Kwanghyun", "光賢", "M"], ["고은", "Goeun", "高恩", "F"],
+    ["단우", "Danwoo", "丹宇", "M"], ["도경", "Dokyung", "度景", "U"], ["도연", "Doyeon", "度然", "U"],
+    ["도영", "Doyoung", "度英", "M"], ["도진", "Dojin", "度珍", "M"], ["도하", "Doha", "度河", "M"],
+    ["도희", "Dohee", "度熙", "F"], ["동규", "Dongyu", "東奎", "M"], ["동주", "Dongju", "東珠", "M"],
+    ["동하", "Dongha", "東河", "M"], ["동희", "Donghee", "東熙", "U"], ["다율", "Dayul", "多律", "F"],
+    ["다안", "Daan", "多安", "U"], ["나연", "Nayeon", "娜然", "F"], ["나경", "Nakyung", "娜景", "F"],
+    ["리안", "Rian", "利安", "U"], ["리원", "Riwon", "利元", "F"], ["남우", "Namwoo", "南宇", "M"],
+    ["남희", "Namhee", "南熙", "F"],
+    ["태성", "Taesung", "泰成", "M"], ["태수", "Taesoo", "泰秀", "M"], ["태진", "Taejin", "泰珍", "M"],
+    ["태규", "Taegyu", "泰奎", "M"], ["태욱", "Taeuk", "泰旭", "M"], ["태원", "Taewon", "泰元", "M"],
+    ["태주", "Taeju", "泰珠", "M"],
+    ["민아", "Mina", "敏雅", "F"], ["민지", "Minji", "敏智", "F"], ["민하", "Minha", "敏河", "F"],
+    ["민호", "Minho", "敏浩", "M"], ["민수", "Minsoo", "敏秀", "M"], ["민성", "Minsung", "敏成", "M"],
+    ["민우", "Minwoo", "敏宇", "M"], ["민정", "Minjung", "敏貞", "F"], ["미소", "Miso", "美素", "F"],
+    ["미연", "Miyeon", "美然", "F"], ["미경", "Mikyung", "美景", "F"], ["미서", "Miseo", "美瑞", "F"],
+    ["명진", "Myungjin", "明珍", "M"], ["백현", "Baekhyun", "白賢", "M"], ["백규", "Baekgyu", "白奎", "M"],
+    ["보현", "Bohyun", "普賢", "U"], ["문영", "Moonyoung", "文英", "U"], ["문정", "Moonjung", "文貞", "F"],
+    ["문희", "Moonhee", "文熙", "F"], ["문규", "Moongyu", "文奎", "M"], ["범준", "Bumjun", "凡俊", "M"],
+    ["봉우", "Bongwoo", "奉宇", "M"], ["봉규", "Bonggyu", "奉奎", "M"], ["종현", "Jonghyun", "宗賢", "M"]
   ];
 
   /* ================= data: 81수리 ================= */
@@ -1254,107 +1288,107 @@
 
   /* ================= data: 100 pure Korean words ================= */
   var PURE = [
-    ["다온", "Daon", "Good things all arriving", "warm", 10291],
-    ["가온", "Gaon", "The centre of the world", "light", 9207],
-    ["한결", "Hangyeol", "Steady and unchanging", "warm", 8963],
-    ["하늘", "Haneul", "Sky", "nature", 7547],
-    ["라온", "Raon", "Joyful", "light", 6421],
-    ["한별", "Hanbyeol", "One big bright star", "light", 6365],
-    ["윤슬", "Yunsul", "Sunlight on rippling water", "nature", 4408],
-    ["다솜", "Dasom", "Love, in old Korean", "warm", 4085],
-    ["가람", "Garam", "River, in old Korean", "nature", 3976],
-    ["아라", "Ara", "Sea, in old Korean", "nature", 3698],
-    ["은별", "Eunbyeol", "Silver star", "light", 3644],
-    ["이든", "Iden", "Kind and good-hearted", "warm", 3290],
-    ["해솔", "Haesol", "Bright as the sun, straight as a pine", "light", 2755],
-    ["아름", "Areum", "Beauty", "warm", 2526],
-    ["가을", "Gaeul", "Autumn", "nature", 2513],
-    ["단비", "Danbi", "Rain that comes just in time", "nature", 2460],
-    ["한솔", "Hansol", "A great pine tree", "nature", 2190],
-    ["한울", "Hanul", "Wide, full sky", "nature", 2140],
-    ["나린", "Narin", "Sent down from the sky", "light", 2061],
-    ["우리", "Uri", "Us, together", "everyday", 1943],
-    ["해나", "Haena", "Born bright as the sun", "light", 1875],
-    ["소담", "Sodam", "Plump and lovely", "warm", 1824],
-    ["다솔", "Dasol", "Evergreen like a pine", "nature", 1564],
-    ["별하", "Byeolha", "A sky full of stars", "light", 1540],
-    ["새봄", "Saebom", "A new spring", "nature", 1501],
-    ["누리", "Nuri", "The world", "everyday", 1472],
-    ["도담", "Dodam", "Growing up sound and well", "warm", 1272],
-    ["빛나", "Bitna", "Shining brightly", "light", 1149],
-    ["미르", "Mireu", "Dragon, in old Korean", "nature", 1014],
-    ["아리", "Ari", "Graceful and fair", "warm", 970],
-    ["나래", "Narae", "Wings", "nature", 957],
-    ["여름", "Yeoreum", "Summer", "nature", 955],
-    ["한빛", "Hanbit", "A light that fills the room", "light", 910],
-    ["이삭", "Isak", "A ripened ear of grain", "nature", 850],
-    ["해찬", "Haechan", "Bright as the sun", "light", 742],
-    ["세찬", "Sechan", "Strong and vigorous", "warm", 720],
-    ["해담", "Haedam", "Holding the warmth of the sun", "warm", 568],
-    ["푸름", "Pureum", "Growing green", "nature", 501],
-    ["마루", "Maru", "The highest point of a roof or ridge", "nature", 498],
-    ["이룸", "Ireum", "Making it come true", "warm", 459],
-    ["다올", "Daol", "Everything coming true", "warm", 458],
-    ["바다", "Bada", "Sea", "nature", 456],
-    ["노을", "Noeul", "The red of a setting sun", "nature", 365],
-    ["우람", "Uram", "Big and generous", "warm", 327],
-    ["새벽", "Saebyeok", "The blue of first light", "light", 222],
-    ["푸른", "Pureun", "Blue-green and fresh", "nature", 214],
-    ["힘찬", "Himchan", "Full of strength", "warm", 191],
-    ["다함", "Daham", "All of us together", "warm", 185],
-    ["솔찬", "Solchan", "Straight like a pine, bright", "warm", 139],
-    ["한샘", "Hansaem", "A spring that keeps filling", "nature", 136],
+    ["다온", "Daon", "Good things all arriving", "warm", 10291, "U"],
+    ["가온", "Gaon", "The centre of the world", "light", 9207, "U"],
+    ["한결", "Hangyeol", "Steady and unchanging", "warm", 8963, "M"],
+    ["하늘", "Haneul", "Sky", "nature", 7547, "U"],
+    ["라온", "Raon", "Joyful", "light", 6421, "U"],
+    ["한별", "Hanbyeol", "One big bright star", "light", 6365, "U"],
+    ["윤슬", "Yunsul", "Sunlight on rippling water", "nature", 4408, "F"],
+    ["다솜", "Dasom", "Love, in old Korean", "warm", 4085, "F"],
+    ["가람", "Garam", "River, in old Korean", "nature", 3976, "U"],
+    ["아라", "Ara", "Sea, in old Korean", "nature", 3698, "F"],
+    ["은별", "Eunbyeol", "Silver star", "light", 3644, "F"],
+    ["이든", "Iden", "Kind and good-hearted", "warm", 3290, "M"],
+    ["해솔", "Haesol", "Bright as the sun, straight as a pine", "light", 2755, "U"],
+    ["아름", "Areum", "Beauty", "warm", 2526, "F"],
+    ["가을", "Gaeul", "Autumn", "nature", 2513, "F"],
+    ["단비", "Danbi", "Rain that comes just in time", "nature", 2460, "F"],
+    ["한솔", "Hansol", "A great pine tree", "nature", 2190, "U"],
+    ["한울", "Hanul", "Wide, full sky", "nature", 2140, "M"],
+    ["나린", "Narin", "Sent down from the sky", "light", 2061, "F"],
+    ["우리", "Uri", "Us, together", "everyday", 1943, "U"],
+    ["해나", "Haena", "Born bright as the sun", "light", 1875, "F"],
+    ["소담", "Sodam", "Plump and lovely", "warm", 1824, "F"],
+    ["다솔", "Dasol", "Evergreen like a pine", "nature", 1564, "F"],
+    ["별하", "Byeolha", "A sky full of stars", "light", 1540, "F"],
+    ["새봄", "Saebom", "A new spring", "nature", 1501, "F"],
+    ["누리", "Nuri", "The world", "everyday", 1472, "U"],
+    ["도담", "Dodam", "Growing up sound and well", "warm", 1272, "U"],
+    ["빛나", "Bitna", "Shining brightly", "light", 1149, "F"],
+    ["미르", "Mireu", "Dragon, in old Korean", "nature", 1014, "M"],
+    ["아리", "Ari", "Graceful and fair", "warm", 970, "F"],
+    ["나래", "Narae", "Wings", "nature", 957, "F"],
+    ["여름", "Yeoreum", "Summer", "nature", 955, "F"],
+    ["한빛", "Hanbit", "A light that fills the room", "light", 910, "U"],
+    ["이삭", "Isak", "A ripened ear of grain", "nature", 850, "M"],
+    ["해찬", "Haechan", "Bright as the sun", "light", 742, "M"],
+    ["세찬", "Sechan", "Strong and vigorous", "warm", 720, "M"],
+    ["해담", "Haedam", "Holding the warmth of the sun", "warm", 568, "U"],
+    ["푸름", "Pureum", "Growing green", "nature", 501, "U"],
+    ["마루", "Maru", "The highest point of a roof or ridge", "nature", 498, "M"],
+    ["이룸", "Ireum", "Making it come true", "warm", 459, "U"],
+    ["다올", "Daol", "Everything coming true", "warm", 458, "U"],
+    ["바다", "Bada", "Sea", "nature", 456, "U"],
+    ["노을", "Noeul", "The red of a setting sun", "nature", 365, "U"],
+    ["우람", "Uram", "Big and generous", "warm", 327, "M"],
+    ["새벽", "Saebyeok", "The blue of first light", "light", 222, "U"],
+    ["푸른", "Pureun", "Blue-green and fresh", "nature", 214, "U"],
+    ["힘찬", "Himchan", "Full of strength", "warm", 191, "M"],
+    ["다함", "Daham", "All of us together", "warm", 185, "U"],
+    ["솔찬", "Solchan", "Straight like a pine, bright", "warm", 139, "M"],
+    ["한샘", "Hansaem", "A spring that keeps filling", "nature", 136, "U"],
     /* 51-100: words still used as names; the published birth list does not rank them */
-    ["하얀", "Hayan", "Pure white", "light", null],
-    ["나라", "Nara", "A country, a kingdom", "everyday", null],
-    ["한들", "Handeul", "A wide, open field", "nature", null],
-    ["보람", "Boram", "Fulfilment, worth", "everyday", null],
-    ["사랑", "Sarang", "Love", "warm", null],
-    ["하나", "Hana", "One, the first", "everyday", null],
-    ["이슬", "Iseul", "Clear morning dew", "nature", null],
-    ["하람", "Haram", "Sent down from heaven", "light", null],
-    ["나리", "Nari", "A lily", "nature", null],
-    ["하루", "Haru", "A day", "everyday", null],
-    ["슬기", "Seulgi", "Wisdom", "everyday", null],
-    ["봄", "Bom", "Spring", "nature", null],
-    ["햇살", "Haetsal", "Sunlight", "light", null],
-    ["바람", "Baram", "Wind; a wish", "nature", null],
-    ["한길", "Hangil", "The one road everyone takes", "everyday", null],
-    ["새별", "Saebyeol", "A new star", "light", null],
-    ["샛별", "Saetbyeol", "The morning star", "light", null],
-    ["여울", "Yeoul", "Shallow rapids", "nature", null],
-    ["나루", "Naru", "A ferry landing", "nature", null],
-    ["오름", "Oreum", "A small round hill — Jeju's volcanic cones", "nature", null],
-    ["이랑", "Irang", "A furrow in a field", "nature", null],
-    ["초롱", "Chorong", "A lantern", "light", null],
-    ["구름", "Gureum", "Cloud", "nature", null],
-    ["보리", "Bori", "Barley", "nature", null],
-    ["벼리", "Byeori", "The line that holds a net together", "everyday", null],
-    ["결", "Gyeol", "The grain of wood or water", "nature", null],
-    ["미리내", "Mirinae", "The Milky Way, in old Korean", "light", null],
-    ["새온", "Saeon", "Fresh warmth arriving", "warm", null],
-    ["별아", "Byeora", "Star", "light", null],
-    ["겨울", "Gyeoul", "Winter", "nature", null],
-    ["다래", "Darae", "A wild kiwi vine", "nature", null],
-    ["다움", "Daum", "Being wholly yourself", "everyday", null],
-    ["새롬", "Saerom", "New and fair", "warm", null],
-    ["솔잎", "Solip", "A pine needle", "nature", null],
-    ["온누리", "Onnuri", "The whole world", "everyday", null],
-    ["하늬", "Haneui", "The west wind", "nature", null],
-    ["새힘", "Saehim", "New strength", "warm", null],
-    ["메아리", "Meari", "An echo", "everyday", null],
-    ["바름", "Bareum", "Right and true", "everyday", null],
-    ["다흰", "Dahuin", "All white", "light", null],
-    ["찬별", "Chanbyeol", "A bright star", "light", null],
-    ["윤별", "Yunbyeol", "A glossy star", "light", null],
-    ["예별", "Yebyeol", "A pretty star", "light", null],
-    ["별희", "Byeolhui", "Star-bright", "light", null],
-    ["솔하", "Solha", "A pine against the sky", "nature", null],
-    ["빛가람", "Bitgaram", "A bright river", "light", null],
-    ["차오름", "Chaoreum", "Rising, filling up", "warm", null],
-    ["솔내음", "Solnaeeum", "The scent of pine", "nature", null],
-    ["나봄", "Nabom", "Spring arrives", "nature", null],
-    ["온새미로", "Onsaemiro", "Whole and untouched, as it is", "nature", null]
+    ["하얀", "Hayan", "Pure white", "light", null, "F"],
+    ["나라", "Nara", "A country, a kingdom", "everyday", null, "F"],
+    ["한들", "Handeul", "A wide, open field", "nature", null, "U"],
+    ["보람", "Boram", "Fulfilment, worth", "everyday", null, "F"],
+    ["사랑", "Sarang", "Love", "warm", null, "F"],
+    ["하나", "Hana", "One, the first", "everyday", null, "F"],
+    ["이슬", "Iseul", "Clear morning dew", "nature", null, "F"],
+    ["하람", "Haram", "Sent down from heaven", "light", null, "U"],
+    ["나리", "Nari", "A lily", "nature", null, "F"],
+    ["하루", "Haru", "A day", "everyday", null, "U"],
+    ["슬기", "Seulgi", "Wisdom", "everyday", null, "F"],
+    ["봄", "Bom", "Spring", "nature", null, "F"],
+    ["햇살", "Haetsal", "Sunlight", "light", null, "F"],
+    ["바람", "Baram", "Wind; a wish", "nature", null, "U"],
+    ["한길", "Hangil", "The one road everyone takes", "everyday", null, "M"],
+    ["새별", "Saebyeol", "A new star", "light", null, "F"],
+    ["샛별", "Saetbyeol", "The morning star", "light", null, "F"],
+    ["여울", "Yeoul", "Shallow rapids", "nature", null, "F"],
+    ["나루", "Naru", "A ferry landing", "nature", null, "U"],
+    ["오름", "Oreum", "A small round hill — Jeju's volcanic cones", "nature", null, "U"],
+    ["이랑", "Irang", "A furrow in a field", "nature", null, "U"],
+    ["초롱", "Chorong", "A lantern", "light", null, "F"],
+    ["구름", "Gureum", "Cloud", "nature", null, "U"],
+    ["보리", "Bori", "Barley", "nature", null, "F"],
+    ["벼리", "Byeori", "The line that holds a net together", "everyday", null, "F"],
+    ["결", "Gyeol", "The grain of wood or water", "nature", null, "M"],
+    ["미리내", "Mirinae", "The Milky Way, in old Korean", "light", null, "F"],
+    ["새온", "Saeon", "Fresh warmth arriving", "warm", null, "U"],
+    ["별아", "Byeora", "Star", "light", null, "F"],
+    ["겨울", "Gyeoul", "Winter", "nature", null, "U"],
+    ["다래", "Darae", "A wild kiwi vine", "nature", null, "F"],
+    ["다움", "Daum", "Being wholly yourself", "everyday", null, "U"],
+    ["새롬", "Saerom", "New and fair", "warm", null, "F"],
+    ["솔잎", "Solip", "A pine needle", "nature", null, "F"],
+    ["온누리", "Onnuri", "The whole world", "everyday", null, "F"],
+    ["하늬", "Haneui", "The west wind", "nature", null, "F"],
+    ["새힘", "Saehim", "New strength", "warm", null, "U"],
+    ["메아리", "Meari", "An echo", "everyday", null, "F"],
+    ["바름", "Bareum", "Right and true", "everyday", null, "U"],
+    ["다흰", "Dahuin", "All white", "light", null, "F"],
+    ["찬별", "Chanbyeol", "A bright star", "light", null, "U"],
+    ["윤별", "Yunbyeol", "A glossy star", "light", null, "F"],
+    ["예별", "Yebyeol", "A pretty star", "light", null, "F"],
+    ["별희", "Byeolhui", "Star-bright", "light", null, "F"],
+    ["솔하", "Solha", "A pine against the sky", "nature", null, "F"],
+    ["빛가람", "Bitgaram", "A bright river", "light", null, "M"],
+    ["차오름", "Chaoreum", "Rising, filling up", "warm", null, "U"],
+    ["솔내음", "Solnaeeum", "The scent of pine", "nature", null, "U"],
+    ["나봄", "Nabom", "Spring arrives", "nature", null, "F"],
+    ["온새미로", "Onsaemiro", "Whole and untouched, as it is", "nature", null, "U"]
   ];
 
   var PURE_CATS = [
@@ -1460,6 +1494,7 @@
     surname: 0,
     dob: "2003-08-21",
     mood: "any",
+    gender: "all",
     cands: [],
     pick: -1,
     pure: null,
@@ -1623,6 +1658,62 @@
     };
   }
 
+  /* ================= gender filter & badges ================= */
+  var GENDERS = ["all", "M", "F", "U"];
+  var GENDER_SYM = { M: "♂", F: "♀", U: "✦" };
+  var GENDER_KEY = { all: "genderAll", M: "genderM", F: "genderF", U: "genderU" };
+
+  /* Male / Female show that gender plus unisex; Unisex shows unisex names only. */
+  function genderMatch(code, filter) {
+    if (filter === "all" || !filter) { return true; }
+    if (filter === "U") { return code === "U"; }
+    return code === filter || code === "U";
+  }
+
+  function genderLabel(code) {
+    return T(GENDER_KEY[code] || "genderAll");
+  }
+
+  function genderBadge(code) {
+    var b = el("span", "g-badge is-" + code);
+    b.appendChild(el("span", "gs", GENDER_SYM[code] || ""));
+    b.appendChild(document.createTextNode(" " + genderLabel(code)));
+    return b;
+  }
+
+  function renderGenderBar() {
+    var box = $("gender-bar");
+    GENDERS.forEach(function (code) {
+      var b = el("button", "gbtn");
+      b.type = "button";
+      b.setAttribute("data-gender", code);
+      b.setAttribute("aria-pressed", code === state.gender ? "true" : "false");
+      if (code !== "all") { b.appendChild(el("span", "gs", GENDER_SYM[code])); }
+      b.appendChild(document.createTextNode((code === "all" ? "" : " ") + genderLabel(code)));
+      b.addEventListener("click", function () {
+        if (state.gender === code) { return; }
+        state.gender = code;
+        Array.prototype.forEach.call(box.children, function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-gender") === code ? "true" : "false");
+        });
+        applyGenderFilter();
+        trackEvent("filter-gender", "Filter by gender");
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* a new gender filter re-cuts the pure list and regenerates the saju names */
+  function applyGenderFilter() {
+    state.purePage = 0;
+    if (state.pure && !genderMatch(PURE[state.pure.index][5], state.gender)) {
+      state.pure = null;
+      if (state.final === "pure") { state.final = null; }
+    }
+    renderWords();
+    rebuildCands();
+  }
+
   /* ================= generation ================= */
   function gradeOne(S, aS, bS) {
     return {
@@ -1660,6 +1751,7 @@
 
     var rows = [];
     NAMES.forEach(function (n, ni) {
+      if (!genderMatch(n[3], state.gender)) { return; }
       var a = HANJA[n[2].charAt(0)];
       var b = HANJA[n[2].charAt(1)];
       if (!a || !b) { return; }
@@ -1678,7 +1770,7 @@
       var afterShare = sharesOf(weightsWith(ch, elA, elB, a.s, b.s), 12);
 
       rows.push({
-        hangul: n[0], roman: n[1], hanja: n[2],
+        hangul: n[0], roman: n[1], hanja: n[2], gender: n[3],
         a: a, b: b, elA: elA, elB: elB,
         g: g, grade: grade, goodN: goodN, cov: cov,
         spread: spreadOf(afterShare),
@@ -1909,9 +2001,11 @@
       b.type = "button";
       b.className = "cand";
       b.setAttribute("aria-pressed", i === state.pick ? "true" : "false");
-      b.setAttribute("aria-label", sur.ko + c.hangul + ", " + sur.ro + " " + c.roman);
+      b.setAttribute("aria-label", sur.ko + c.hangul + ", " + sur.ro + " " + c.roman + ", " + genderLabel(c.gender));
 
-      b.appendChild(el("span", "cand-ko", sur.ko + c.hangul));
+      var ko = el("span", "cand-ko", sur.ko + c.hangul);
+      ko.appendChild(genderBadge(c.gender));
+      b.appendChild(ko);
       var badge = el("span", "cand-badge" + (c.goodN >= 4 ? " top" : ""),
         c.goodN >= 4 ? T("badge4") : (c.goodN === 3 ? T("badge3") : T("badgeMixed")));
       b.appendChild(badge);
@@ -1972,6 +2066,7 @@
       $("stamp").textContent = w[0].slice(-1);
       var tags = $("res-tags");
       tags.innerHTML = "";
+      tags.appendChild(genderBadge(w[5]));
       addTag(T("tagPureWord"));
       addTag(T("tagRank", { n: state.pure.index + 1 }));
       if (w[4]) {
@@ -2002,6 +2097,7 @@
     $("res-source").textContent = T("srcSaju", { sur: sur.ko, pct: sur.share });
     $("stamp").textContent = c.hangul.slice(-1);
     $("res-tags").innerHTML = "";
+    $("res-tags").appendChild(genderBadge(c.gender));
     addTag(elemName(c.elA) + T("plusJoin") + elemName(c.elB), "warm");
     addTag(c.g.won + " · " + c.g.hyeong + " · " + c.g.i + " · " + c.g.jeong);
     addTag(c.goodN >= 4 ? T("badge4") : (c.goodN === 3 ? T("badge3") : T("badgeMixed")),
@@ -2199,7 +2295,9 @@
   function pureIndexes() {
     var out = [];
     PURE.forEach(function (w, i) {
-      if (state.pureCat === "all" || w[3] === state.pureCat) { out.push(i); }
+      if (state.pureCat !== "all" && w[3] !== state.pureCat) { return; }
+      if (!genderMatch(w[5], state.gender)) { return; }
+      out.push(i);
     });
     return out;
   }
@@ -2244,7 +2342,7 @@
       b.type = "button";
       b.className = "word";
       b.setAttribute("aria-pressed", state.pure && state.pure.index === idx ? "true" : "false");
-      b.setAttribute("aria-label", w[0] + ", " + w[1] + ", " + pureMeaning(idx));
+      b.setAttribute("aria-label", w[0] + ", " + w[1] + ", " + genderLabel(w[5]) + ", " + pureMeaning(idx));
 
       b.appendChild(el("span", "word-rank", "#" + (idx + 1)));
 
@@ -2253,6 +2351,7 @@
       b.appendChild(ko);
       b.appendChild(el("span", "word-ro", w[1]));
       b.appendChild(el("span", "word-m", pureMeaning(idx)));
+      b.appendChild(genderBadge(w[5]));
 
       b.addEventListener("click", function () {
         var wasMine = state.pure && state.pure.index === idx;
@@ -2266,11 +2365,15 @@
       grid.appendChild(b);
     });
 
-    $("pure-count").textContent = T("pureCount", {
-      a: list.length ? from + 1 : 0,
-      b: Math.min(list.length, from + PURE_PAGE),
-      n: list.length
-    });
+    if (!list.length) {
+      $("pure-count").textContent = T("pureEmpty");
+    } else {
+      $("pure-count").textContent = T("pureCount", {
+        a: from + 1,
+        b: Math.min(list.length, from + PURE_PAGE),
+        n: list.length
+      });
+    }
   }
 
   /* ================= picks, compare, final choice ================= */
@@ -2347,6 +2450,7 @@
         SURNAMES[state.surname].han + " " + c.hanja.charAt(0) + " " + c.hanja.charAt(1)));
       d.appendChild(el("p", "dcard-m",
         hanjaMeaning(c.hanja.charAt(0)) + T("meanJoin") + hanjaMeaning(c.hanja.charAt(1))));
+      tags.appendChild(genderBadge(c.gender));
       tags.appendChild(el("span", null, elemName(c.elA) + T("plusJoin") + elemName(c.elB)));
       tags.appendChild(el("span", null, c.g.won + "·" + c.g.hyeong + "·" + c.g.i + "·" + c.g.jeong));
       tags.appendChild(el("span", null, T(c.goodN >= 4 ? "badge4" : (c.goodN === 3 ? "badge3" : "badgeMixed"))));
@@ -2358,6 +2462,7 @@
       d.appendChild(el("p", "dcard-ro", w.ro));
       d.appendChild(el("p", "dcard-hj", T("noHanja")));
       d.appendChild(el("p", "dcard-m", pureMeaning(state.pure.index)));
+      tags.appendChild(genderBadge(w.word[5]));
       tags.appendChild(el("span", null, "#" + (state.pure.index + 1)));
       tags.appendChild(el("span", null, w.word[4]
         ? T("tagBirths", { n: w.word[4].toLocaleString("en-US") })
@@ -2493,6 +2598,7 @@
   function init() {
     renderSurnames();
     renderMoods();
+    renderGenderBar();
     renderPureChips();
     renderWords();
     renderFonts();
@@ -2548,10 +2654,12 @@
     $("btn-again").addEventListener("click", function () {
       var ch = buildChart($("dob").value);
       if (state.final === "pure" && state.pure) {
-        var next = (state.pure.index + 7) % PURE.length;
-        state.pure = { index: next, births: PURE[next][4] };
         state.pureCat = "all";
-        state.purePage = Math.floor(next / PURE_PAGE);
+        var list = pureIndexes();
+        var pos = list.indexOf(state.pure.index);
+        var next = list.length ? list[(pos + 7) % list.length] : (state.pure.index + 7) % PURE.length;
+        state.pure = { index: next, births: PURE[next][4] };
+        state.purePage = Math.floor(Math.max(0, list.indexOf(next)) / PURE_PAGE);
         Array.prototype.forEach.call($("pure-chips").children, function (x, i) {
           x.setAttribute("aria-pressed", PURE_CATS[i].key === "all" ? "true" : "false");
         });
@@ -2605,11 +2713,14 @@
   /* quiet QA hook — no user data, nothing sent anywhere */
   window.__knaming = {
     chart: buildChart,
-    generate: function (si, iso, mood) {
+    generate: function (si, iso, mood, gender) {
       var ch = buildChart(iso);
       if (mood) { state.mood = mood; }
+      var prevGender = state.gender;
+      if (gender) { state.gender = gender; }
       var list = generate(ch, SURNAMES[si].s, ch.targets);
-      return { surname: SURNAMES[si].ko, targets: ch.targets, count: list.length, names: list.map(function (r) { return r.hangul; }), spread: list.map(function (r) { return Math.round(r.spread * 10) / 10; }) };
+      state.gender = prevGender;
+      return { surname: SURNAMES[si].ko, targets: ch.targets, count: list.length, names: list.map(function (r) { return r.hangul; }), genders: list.map(function (r) { return r.gender; }), spread: list.map(function (r) { return Math.round(r.spread * 10) / 10; }) };
     },
     errors: ERRORS,
     state: state
