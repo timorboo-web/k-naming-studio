@@ -1307,7 +1307,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=20"></script>
+<script src="i18n.js?v=21"></script>
 <script>
 (function () {
   "use strict";
@@ -4159,20 +4159,20 @@
   function moodKeyFor(info) {
     if (info.track === "pure") {
       var cat = PURE[info.pi][3];
-      if (cat === "light") { return "moodBright"; }
-      if (cat === "warm") { return "moodWarm"; }
-      if (cat === "nature") { return "moodSoft"; }
-      return "moodMinimal";
+      if (cat === "light") { return "moodTagBright"; }
+      if (cat === "warm") { return "moodTagWarm"; }
+      if (cat === "nature") { return "moodTagSoft"; }
+      return "moodTagMinimal";
     }
     var e1 = info.elA, e2 = info.elB;
     var has = function (k) { return e1 === k || e2 === k; };
-    if (has("water") && (has("wood") || has("earth"))) { return "moodSoft"; }
-    if ((e1 === "metal" && e2 === "metal") || (has("water") && has("metal")) || (has("wood") && has("metal"))) { return "moodMinimal"; }
-    if (has("fire") && has("earth")) { return "moodWarm"; }
-    if (has("fire")) { return "moodKdrama"; }
-    if (has("earth")) { return "moodWarm"; }
-    if (has("wood")) { return "moodSoft"; }
-    return "moodMinimal";
+    if (has("water") && (has("wood") || has("earth"))) { return "moodTagSoft"; }
+    if ((e1 === "metal" && e2 === "metal") || (has("water") && has("metal")) || (has("wood") && has("metal"))) { return "moodTagMinimal"; }
+    if (has("fire") && has("earth")) { return "moodTagWarm"; }
+    if (has("fire")) { return "moodTagKdrama"; }
+    if (has("earth")) { return "moodTagWarm"; }
+    if (has("wood")) { return "moodTagSoft"; }
+    return "moodTagMinimal";
   }
 
   /* ---------- try another hanja (reroll the 5 saju names) ---------- */
