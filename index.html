@@ -4181,10 +4181,10 @@
     var S = SURNAMES[state.surname].s;
     var next = state.page + 1;
     var list = generate(ch, S, ch.targets, next);
-    if (!list.length) {
+    if (list.length < 5) {
       next = 1;
       list = generate(ch, S, ch.targets, next);
-      if (!list.length) { next = 0; list = generate(ch, S, ch.targets, 0); }
+      if (list.length < 5) { next = 0; list = generate(ch, S, ch.targets, 0); }
     }
     state.page = next;
     state.cands = list;
