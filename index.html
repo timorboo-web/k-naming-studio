@@ -695,8 +695,53 @@
   .btn-story:hover{background:#33333c;}
   .btn-ask{background:var(--terra-soft);color:var(--terra-deep);border:1px solid rgba(200,75,49,.25);}
   .btn-ask:hover{background:#F5DAD2;}
-  .btn-share-link{grid-column:1 / -1;background:var(--card-soft);color:var(--ink);border:1px solid var(--line);}
+  .btn-share-link{background:var(--card-soft);color:var(--ink);border:1px solid var(--line);}
   .btn-share-link:hover{background:#F3EDE1;}
+  .btn-wish{background:#FBF1F7;color:#7A3E6B;border:1px solid #EBD6E6;}
+  .btn-wish:hover{background:#F5E4EF;}
+  .btn-wish.is-saved{background:#B4578F;color:#fff;border-color:#B4578F;}
+
+  .bias-picks{margin:0 0 10px;padding:10px 11px;border-radius:13px;background:linear-gradient(180deg,#FBF1F7 0%,#F7EDF4 100%);border:1px solid #EBD6E6;}
+  .bias-label{margin:0 0 7px;font-size:11px;font-weight:800;color:#7A3E6B;letter-spacing:.01em;}
+  .bias-chips{display:flex;flex-wrap:wrap;gap:5px;}
+  .bias-chip{
+    appearance:none;cursor:pointer;font-family:inherit;padding:6px 10px;border-radius:999px;
+    background:#fff;border:1px solid #E3CCD9;color:#5B3550;font-size:11.5px;font-weight:800;
+    line-height:1.2;transition:all .15s ease;
+  }
+  .bias-chip small{font-weight:600;color:#9A6A8C;font-size:10px;margin-left:3px;}
+  .bias-chip[aria-pressed="true"]{background:#B4578F;border-color:#B4578F;color:#fff;}
+  .bias-chip[aria-pressed="true"] small{color:#F6DDEB;}
+  .bias-chip:hover{border-color:#B4578F;}
+  .bias-chip:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;}
+
+  .mood-line{
+    display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:999px;
+    background:#fff;border:1px dashed rgba(200,75,49,.35);
+    font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--terra-deep);
+  }
+  .reroll-btn{margin-top:10px;}
+
+  .wishlist{border-color:rgba(180,87,143,.3);}
+  .wish-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 9px;}
+  .wish-title{margin:0;font-size:13.5px;font-weight:800;}
+  .wish-count{font-size:10.5px;font-weight:700;color:var(--muted);}
+  .wish-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+  .wish-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border-radius:12px;background:var(--card-soft);border:1px solid var(--line-soft);}
+  .wish-body{min-width:0;}
+  .wish-ko{margin:0;font-size:18px;font-weight:800;line-height:1.25;}
+  .wish-ro{margin:1px 0 0;font-size:10.5px;font-weight:700;color:var(--muted);}
+  .wish-m{margin:3px 0 0;font-size:10.5px;line-height:1.4;color:#4B4740;}
+  .wish-mood{display:inline-block;margin-top:4px;font-size:9.5px;font-weight:800;color:var(--terra-deep);}
+  .wish-acts{flex:none;display:flex;flex-direction:column;gap:5px;}
+  .wish-btn{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:10px;font-weight:800;
+    padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);line-height:1.2;white-space:nowrap;
+  }
+  .wish-btn:hover{background:#F3EDE1;}
+  .wish-rm{color:var(--terra-deep);border-color:rgba(200,75,49,.25);}
+  .wish-note{margin:9px 0 0;font-size:10px;color:var(--muted);text-align:center;}
 
   .shared-card{border-color:rgba(200,75,49,.38);box-shadow:0 12px 28px -20px rgba(200,75,49,.7);}
   .shared-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
@@ -974,6 +1019,10 @@
         <p data-i18n="step1Sub">Top 20 surnames · tap one to start</p>
       </div>
     </div>
+    <div class="bias-picks" id="bias-picks">
+      <p class="bias-label" data-i18n="biasLabel">💜 Match my bias's surname</p>
+      <div class="bias-chips" id="bias-chips" role="group" aria-label="Quick pick a popular surname" data-i18n-aria="biasAria"></div>
+    </div>
     <div class="tip"><span class="tip-badge" data-i18n="tipBadge">TIP</span><span class="tip-text" data-i18n="surnameTip">Can't decide? ① Pick the surname of a Korean singer or actor you like · ② Go with the most common — Kim, Lee, Park · ③ Or just pick the one whose letter shape you like best!</span></div>
     <div class="surname-list" id="surname-bars" role="group" aria-label="Korean surnames, top 20 by share of population" data-i18n-aria="ariaSurnames"></div>
     <details class="more">
@@ -1028,6 +1077,7 @@
       <div class="chips" id="mood-chips" role="group" aria-label="Meaning preference" data-i18n-aria="ariaMoods"></div>
       <div class="tip"><span class="tip-badge" data-i18n="tipBadge">TIP</span><span class="tip-text" id="cand-note">Tap the name that sounds most like you ✨</span></div>
       <div class="cands" id="cands"></div>
+      <button class="btn btn-ghost btn-sm reroll-btn" id="btn-reroll" type="button" data-i18n="btnReroll">Try Another Hanja 🎲</button>
     </div>
 
     <div id="panel-pure" class="hidden" role="tabpanel" aria-labelledby="tab-pure">
@@ -1095,6 +1145,7 @@
       <p class="stage-han" id="res-han"></p>
       <p class="stage-meaning" id="res-meaning"></p>
       <div class="tags" id="res-tags"></div>
+      <p class="mood-line" id="res-mood"></p>
     </div>
 
     <div class="font-block">
@@ -1109,6 +1160,7 @@
     <div class="viral-actions">
       <button class="btn btn-story" id="btn-story" type="button" data-i18n="btnStory">📸 Save Story Card (9:16)</button>
       <button class="btn btn-ask" id="btn-ask" type="button" data-i18n="btnAskFriend">Ask a Korean Friend 👀</button>
+      <button class="btn btn-wish" id="btn-wish" type="button" aria-pressed="false" data-i18n="btnWish">♡ Save to My List</button>
       <button class="btn btn-share-link" id="btn-share-link" type="button" data-i18n="btnShareLink">🔗 Copy share link</button>
     </div>
     <button class="linkbtn back-cmp" id="btn-back-cmp" type="button" data-i18n="btnBackCmp">← Compare again</button>
@@ -1159,6 +1211,16 @@
         <div class="tags chem-tags" id="chem-tags"></div>
       </div>
     </div>
+  </section>
+
+  <!-- ============ MY LIST (localStorage wishlist) ============ -->
+  <section class="card wishlist hidden" id="wishlist" aria-labelledby="wish-title">
+    <div class="wish-head">
+      <h2 class="wish-title" id="wish-title" data-i18n="wishTitle">My Korean names ♡</h2>
+      <span class="wish-count" id="wish-count"></span>
+    </div>
+    <ul class="wish-list" id="wish-list" role="list"></ul>
+    <p class="wish-note" data-i18n="wishNote">Saved only in this browser — nothing leaves your device.</p>
   </section>
 
   <!-- ============ SHARE ============ -->
@@ -1245,7 +1307,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=19"></script>
+<script src="i18n.js?v=20"></script>
 <script>
 (function () {
   "use strict";
@@ -1441,6 +1503,7 @@
     var keepPick = state.pick;
     var keepFinal = state.final;
     var keepTrack = state.track;
+    var keepPage = state.page;
     $("surname-bars").innerHTML = "";
     surnameButtons = [];
     renderSurnames();
@@ -1455,7 +1518,7 @@
     $("font-pills").innerHTML = "";
     fontButtons = [];
     renderFonts();
-    rebuildCands();
+    rebuildCands(keepPage);
     state.final = keepFinal;
     if (keepPick >= 0 && state.cands[keepPick]) { state.pick = keepPick; }
     var ch = buildChart($("dob").value);
@@ -1468,6 +1531,7 @@
     fbLoad();
     if (sharedPayload) { renderShared(); }
     if (state.chemIso) { renderChem(); }
+    renderWishlist();
   }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
@@ -1979,6 +2043,7 @@
     font: 0,
     pureCat: "all",
     purePage: 0,
+    page: 0,
     chemIso: null
   };
 
@@ -2223,7 +2288,9 @@
     return Math.max.apply(null, vals) - Math.min.apply(null, vals);
   }
 
-  function generate(ch, S, targets) {
+  function generate(ch, S, targets, page) {
+    page = page || 0;
+    var wantTotal = 5 * (page + 1);
     var want = {};
     targets.forEach(function (t) { want[t.el] = 1; });
 
@@ -2262,7 +2329,7 @@
     var pairCount = {};
     var used = {};
 
-    for (var ti = 0; ti < thresholds.length && chosen.length < 5; ti++) {
+    for (var ti = 0; ti < thresholds.length && chosen.length < wantTotal; ti++) {
       var min = thresholds[ti];
       var pool = rows.filter(function (r) {
         return r.grade >= min && !used[r.hangul];
@@ -2278,7 +2345,7 @@
         if (y.pop !== x.pop) { return y.pop - x.pop; }
         return x.jitter - y.jitter;
       });
-      for (var k = 0; k < pool.length && chosen.length < 5; k++) {
+      for (var k = 0; k < pool.length && chosen.length < wantTotal; k++) {
         var r = pool[k];
         var pk = r.elA + "|" + r.elB;
         var pc = pairCount[pk] || 0;
@@ -2288,7 +2355,7 @@
         chosen.push(r);
       }
     }
-    return chosen;
+    return chosen.slice(page * 5, page * 5 + 5);
   }
 
   /* ================= render: surnames ================= */
@@ -2347,6 +2414,45 @@
   function syncSurnames() {
     surnameButtons.forEach(function (b, i) {
       b.setAttribute("aria-pressed", i === state.surname ? "true" : "false");
+    });
+    syncBiasChips();
+  }
+
+  /* quick-pick chips for K-pop / K-drama fans: the most common surnames */
+  var BIAS_PICKS = [0, 1, 2, 3, 4, 10, 7, 5];
+
+  function renderBiasChips() {
+    var box = $("bias-chips");
+    if (!box) { return; }
+    box.innerHTML = "";
+    BIAS_PICKS.forEach(function (i) {
+      var s = SURNAMES[i];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bias-chip";
+      b.setAttribute("data-si", String(i));
+      b.setAttribute("aria-pressed", i === state.surname ? "true" : "false");
+      b.setAttribute("aria-label", T("surnameAria", { ko: s.ko, ro: s.ro, pct: s.share, n: s.s }));
+      b.appendChild(document.createTextNode(s.ko));
+      b.appendChild(el("small", null, s.ro));
+      b.addEventListener("click", function () {
+        if (state.surname !== i) {
+          state.surname = i;
+          syncSurnames();
+          rebuildCands();
+          trackEvent("pick-bias-surname", "Bias surname quick pick");
+        }
+        scrollTo("card-chart");
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function syncBiasChips() {
+    var box = $("bias-chips");
+    if (!box) { return; }
+    Array.prototype.forEach.call(box.children, function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-si")) === state.surname ? "true" : "false");
     });
   }
 
@@ -2457,10 +2563,11 @@
     });
   }
 
-  function rebuildCands() {
+  function rebuildCands(page) {
     var ch = buildChart($("dob").value);
     var S = SURNAMES[state.surname].s;
-    state.cands = generate(ch, S, ch.targets);
+    state.page = page || 0;
+    state.cands = generate(ch, S, ch.targets, state.page);
     state.pick = -1;
     if (state.final === "saju") { state.final = null; }
     renderChart(ch);
@@ -2556,6 +2663,8 @@
       }
       $("shift").classList.add("hidden");
       $("arcwrap").classList.add("hidden");
+      $("res-mood").textContent = "✨ " + T(moodKeyFor({ track: "pure", pi: state.pure.index }));
+      syncWishButton();
       box.classList.remove("hidden");
       return;
     }
@@ -2585,6 +2694,8 @@
 
     renderShift(ch, c);
     renderArc(ch, c);
+    $("res-mood").textContent = "✨ " + T(moodKeyFor({ track: "saju", elA: c.elA, elB: c.elB }));
+    syncWishButton();
 
     box.classList.remove("hidden");
   }
@@ -4044,6 +4155,169 @@
     trackEvent("check-chemistry", "Check chemistry");
   }
 
+  /* ---------- mood tag for the result ---------- */
+  function moodKeyFor(info) {
+    if (info.track === "pure") {
+      var cat = PURE[info.pi][3];
+      if (cat === "light") { return "moodBright"; }
+      if (cat === "warm") { return "moodWarm"; }
+      if (cat === "nature") { return "moodSoft"; }
+      return "moodMinimal";
+    }
+    var e1 = info.elA, e2 = info.elB;
+    var has = function (k) { return e1 === k || e2 === k; };
+    if (has("water") && (has("wood") || has("earth"))) { return "moodSoft"; }
+    if ((e1 === "metal" && e2 === "metal") || (has("water") && has("metal")) || (has("wood") && has("metal"))) { return "moodMinimal"; }
+    if (has("fire") && has("earth")) { return "moodWarm"; }
+    if (has("fire")) { return "moodKdrama"; }
+    if (has("earth")) { return "moodWarm"; }
+    if (has("wood")) { return "moodSoft"; }
+    return "moodMinimal";
+  }
+
+  /* ---------- try another hanja (reroll the 5 saju names) ---------- */
+  function rerollHanja() {
+    var ch = buildChart($("dob").value);
+    var S = SURNAMES[state.surname].s;
+    var next = state.page + 1;
+    var list = generate(ch, S, ch.targets, next);
+    if (!list.length) {
+      next = 1;
+      list = generate(ch, S, ch.targets, next);
+      if (!list.length) { next = 0; list = generate(ch, S, ch.targets, 0); }
+    }
+    state.page = next;
+    state.cands = list;
+    state.pick = -1;
+    if (state.final === "saju") { state.final = null; }
+    renderCands(ch);
+    renderTray();
+    renderCompare();
+    renderResult(ch);
+    showToast(T("rerollDone"));
+    trackEvent("reroll-hanja", "Reroll hanja");
+    scrollTo("card-names");
+  }
+
+  /* ---------- wishlist in localStorage (no login, no server) ---------- */
+  var WISH_KEY = "knaming_wishlist_v1";
+  var WISH_MAX = 20;
+  var wishItems = [];
+
+  function wishKeyOf(p) {
+    var c = JSON.parse(JSON.stringify(p));
+    delete c.l;
+    return JSON.stringify(c);
+  }
+
+  function wishLoad() {
+    try {
+      var raw = window.localStorage.getItem(WISH_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      wishItems = Array.isArray(arr) ? arr.filter(function (it) { return it && it.p && it.p.v === 1; }) : [];
+    } catch (e) { wishItems = []; }
+    return wishItems;
+  }
+
+  function wishPersist() {
+    try { window.localStorage.setItem(WISH_KEY, JSON.stringify(wishItems)); return true; } catch (e) { return false; }
+  }
+
+  function wishIndexOf(p) {
+    var k = wishKeyOf(p);
+    for (var i = 0; i < wishItems.length; i++) {
+      if (wishKeyOf(wishItems[i].p) === k) { return i; }
+    }
+    return -1;
+  }
+
+  function syncWishButton() {
+    var btn = $("btn-wish");
+    if (!btn) { return; }
+    var info = currentResult();
+    var saved = false;
+    if (info) { saved = wishIndexOf(buildSharePayload(info)) >= 0; }
+    btn.classList.toggle("is-saved", saved);
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.textContent = saved ? T("btnWishSaved") : T("btnWish");
+  }
+
+  function toggleWish() {
+    var info = currentResult();
+    if (!info) { return; }
+    var p = buildSharePayload(info);
+    var idx = wishIndexOf(p);
+    if (idx >= 0) {
+      var removed = wishItems.splice(idx, 1)[0];
+      if (!wishPersist()) { wishItems.splice(idx, 0, removed); showToast(T("wishFail")); }
+      else { showToast(T("wishRemovedToast")); }
+    } else {
+      wishItems.unshift({ ts: Date.now(), p: p });
+      if (wishItems.length > WISH_MAX) { wishItems.length = WISH_MAX; }
+      if (!wishPersist()) { wishItems.shift(); showToast(T("wishFail")); }
+      else {
+        showToast(T("wishSavedToast"));
+        trackEvent("save-wishlist", "Save to wishlist");
+      }
+    }
+    renderWishlist();
+    syncWishButton();
+  }
+
+  function renderWishlist() {
+    var card = $("wishlist");
+    var list = $("wish-list");
+    if (!card || !list) { return; }
+    list.innerHTML = "";
+    if (!wishItems.length) { card.classList.add("hidden"); return; }
+    card.classList.remove("hidden");
+    $("wish-count").textContent = T("wishCount", { n: wishItems.length });
+    wishItems.forEach(function (item, idx) {
+      var p = item.p;
+      var li = el("li", "wish-item");
+      var body = el("div", "wish-body");
+      var ko = el("p", "wish-ko", p.k);
+      ko.lang = "ko";
+      body.appendChild(ko);
+      body.appendChild(el("p", "wish-ro", p.r));
+      var m;
+      if (p.t === "saju") {
+        m = hanjaMeaning(p.hj.charAt(0)) + T("meanJoin") + hanjaMeaning(p.hj.charAt(1));
+      } else {
+        m = pureMeaning(p.pi);
+      }
+      body.appendChild(el("p", "wish-m", m + T("sentenceEnd")));
+      var mk = p.t === "saju"
+        ? moodKeyFor({ track: "saju", elA: p.e[0], elB: p.e[1] })
+        : moodKeyFor({ track: "pure", pi: p.pi });
+      body.appendChild(el("span", "wish-mood", "✨ " + T(mk)));
+      li.appendChild(body);
+
+      var acts = el("div", "wish-acts");
+      var view = el("button", "wish-btn", T("wishView"));
+      view.type = "button";
+      view.addEventListener("click", function () {
+        sharedPayload = p;
+        renderShared();
+        scrollTo("shared-card");
+        trackEvent("view-wishlist", "View wishlist card");
+      });
+      var rm = el("button", "wish-btn wish-rm", T("wishRemove"));
+      rm.type = "button";
+      rm.addEventListener("click", function () {
+        wishItems.splice(idx, 1);
+        if (!wishPersist()) { showToast(T("wishFail")); }
+        renderWishlist();
+        syncWishButton();
+        showToast(T("wishRemovedToast"));
+      });
+      acts.appendChild(view);
+      acts.appendChild(rm);
+      li.appendChild(acts);
+      list.appendChild(li);
+    });
+  }
+
   function initExtras() {
     var ex = $("btn-example");
     if (ex) { ex.addEventListener("click", tryExample); }
@@ -4053,6 +4327,10 @@
     if (ak) { ak.addEventListener("click", askFriend); }
     var sl = $("btn-share-link");
     if (sl) { sl.addEventListener("click", copyShareLink); }
+    var wb = $("btn-wish");
+    if (wb) { wb.addEventListener("click", toggleWish); }
+    var rb = $("btn-reroll");
+    if (rb) { rb.addEventListener("click", rerollHanja); }
     var chb = $("btn-chem");
     if (chb) { chb.addEventListener("click", checkChem); }
     var cta = $("shared-cta");
@@ -4068,11 +4346,15 @@
       trackEvent("shared-landing", "Shared name landing");
     }
     if (state.chemIso) { renderChem(); }
+    wishLoad();
+    renderWishlist();
+    syncWishButton();
   }
 
   /* ================= init ================= */
   function init() {
     renderSurnames();
+    renderBiasChips();
     renderMoods();
     renderGenderBar();
     renderPureChips();
@@ -4213,7 +4495,10 @@
       lastLink: function () { return lastLinkText; },
       storyCanvas: function () { var info = currentResult(); return info ? drawStoryCanvas(info) : null; },
       chemAnalyze: chemAnalyze,
-      currentResult: currentResult
+      currentResult: currentResult,
+      moodKeyFor: moodKeyFor,
+      wishlist: function () { return wishItems.slice(); },
+      reroll: rerollHanja
     }
   };
 })();
