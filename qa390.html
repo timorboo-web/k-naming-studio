@@ -16,14 +16,20 @@
 <script>
   var q = location.search || "?lang=en";
   var f = document.getElementById("f");
-  f.src = "./index.html" + q;
-  f.addEventListener("load", function () {
+  function inject() {
     try {
-      var st = f.contentDocument.createElement("style");
+      var d = f.contentDocument;
+      if (!d || !d.head || d.getElementById("qa-noscroll")) { return; }
+      var st = d.createElement("style");
+      st.id = "qa-noscroll";
       st.textContent = "html{scrollbar-width:none;}::-webkit-scrollbar{display:none;width:0;height:0;}";
-      f.contentDocument.head.appendChild(st);
+      d.head.appendChild(st);
     } catch (e) {}
-  });
+  }
+  f.addEventListener("load", inject);
+  f.src = "./index.html" + q;
+  setTimeout(inject, 250);
+  setTimeout(inject, 900);
 </script>
 </body>
 </html>
