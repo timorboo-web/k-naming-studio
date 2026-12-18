@@ -977,7 +977,7 @@
   <!-- ============ SHARED NAME LANDING (?n=...) ============ -->
   <section class="card shared-card hidden" id="shared-card" aria-live="polite">
     <div class="shared-head">
-      <p class="eyebrow" data-i18n="sharedEyebrow">A friend's Korean name</p>
+      <p class="eyebrow" id="shared-eyebrow" data-i18n="sharedEyebrow">A friend's Korean name</p>
       <span class="badge-free" data-i18n="freeBadge">FREE</span>
     </div>
     <div class="stage" id="shared-stage">
@@ -3558,6 +3558,7 @@
   var CONTROLS = { wood: "earth", earth: "water", water: "fire", fire: "metal", metal: "wood" };
   var EXAMPLE = { surname: 0, dob: "1995-07-15", pure: 0 };
   var sharedPayload = null;
+  var sharedFromWish = false;
   var lastAskText = "";
   var lastLinkText = "";
   var toastTimer = null;
@@ -3717,6 +3718,8 @@
     var card = $("shared-card");
     if (!card || !sharedPayload) { return; }
     var p = sharedPayload;
+    var eb = $("shared-eyebrow");
+    if (eb) { eb.textContent = sharedFromWish ? T("sharedMineEyebrow") : T("sharedEyebrow"); }
     $("shared-ko").textContent = p.k;
     $("shared-ro").textContent = p.r;
     $("shared-stamp").textContent = p.k.slice(-1);
@@ -4298,6 +4301,7 @@
       view.type = "button";
       view.addEventListener("click", function () {
         sharedPayload = p;
+        sharedFromWish = true;
         renderShared();
         scrollTo("shared-card");
         trackEvent("view-wishlist", "View wishlist card");
@@ -4342,6 +4346,7 @@
     }
     sharedPayload = parseShared();
     if (sharedPayload) {
+      sharedFromWish = false;
       renderShared();
       trackEvent("shared-landing", "Shared name landing");
     }
