@@ -1199,7 +1199,8 @@
     renderCompare();
     renderResult(ch);
     switchTrack(keepTrack);
-    renderFeedbackList();
+    fbSetStatus("", false);
+    fbLoad();
   }
 
   /* ================= data: surnames (통계청 2015) + 원획 ================= */
@@ -2816,6 +2817,7 @@
   var FB_RATE = 5;
   var FB_SENDING = false;
   var FB_GEN = 0;
+  var FB_LOAD_SEQ = 0;
   var fbNameAuto = true;
 
   /* --- what language is this note written in? --- */
@@ -3043,20 +3045,24 @@
   }
 
   function fbLoad() {
+    var want = LANG;
+    var seq = ++FB_LOAD_SEQ;
     FB_LOADED = false;
     FB_LOAD_ERR = false;
     renderFeedbackList();
-    var url = FB_URL + "?lang=" + encodeURIComponent(LANG) + "&_=" + Date.now();
+    var url = FB_URL + "?lang=" + encodeURIComponent(want) + "&_=" + Date.now();
     fetch(url, { method: "GET", cache: "no-store" }).then(function (res) {
       if (!res.ok) { throw new Error("fb-http-" + res.status); }
       return res.json();
     }).then(function (data) {
+      if (seq !== FB_LOAD_SEQ) { return; }
       if (!data || !data.ok || !Array.isArray(data.items)) { throw new Error("fb-bad"); }
       FB_ROWS = data.items;
       FB_LOADED = true;
       FB_LOAD_ERR = false;
       renderFeedbackList();
     }).catch(function () {
+      if (seq !== FB_LOAD_SEQ) { return; }
       FB_LOAD_ERR = true;
       FB_LOADED = false;
       renderFeedbackList();
@@ -3153,6 +3159,11 @@
     form.addEventListener("submit", fbSubmit);
     $("fb-msg").addEventListener("input", fbUpdateCount);
     $("fb-msg").addEventListener("change", fbUpdateCount);
+    ["fb-nick", "fb-name", "fb-msg"].forEach(function (id) {
+      $(id).addEventListener("input", function () {
+        if ($("fb-status").textContent) { fbSetStatus("", false); }
+      });
+    });
     $("fb-name").addEventListener("input", function () {
       fbNameAuto = ($("fb-name").value === fbCurrentName());
     });
