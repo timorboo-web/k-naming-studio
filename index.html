@@ -515,6 +515,51 @@
   }
   .viral-share .viral-emoji{flex:none;font-size:14px;line-height:1.35;}
 
+  /* ---------- Korean name card builder (client-side canvas) ---------- */
+  .nc-builder{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);}
+  .nc-h3{margin:0;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
+  .nc-sub{margin:5px 0 0;font-size:11px;line-height:1.55;color:var(--muted);}
+  .nc-preview{margin-top:10px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EDE5D6;box-shadow:0 10px 22px -18px rgba(30,30,36,.55);}
+  .nc-canvas{display:block;width:100%;height:auto;aspect-ratio:1200 / 675;}
+  .nc-field{margin-top:11px;}
+  .nc-label{display:block;margin:0 0 6px;font-size:11.5px;font-weight:700;line-height:1.4;color:var(--muted);}
+  .nc-toggle{display:grid;grid-template-columns:1fr 1.35fr;gap:4px;background:var(--card-soft);border:1px solid var(--line-soft);padding:3px;border-radius:11px;}
+  .nc-seg{
+    appearance:none;border:0;background:transparent;cursor:pointer;font-family:inherit;
+    padding:8px 6px;border-radius:8px;line-height:1.25;font-size:11.5px;font-weight:700;color:var(--muted);
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .nc-seg[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 1px 4px rgba(30,30,36,.12);}
+  .nc-seg:focus-visible{outline:2px solid var(--celadon);outline-offset:2px;}
+  .nc-input{
+    width:100%;appearance:none;font-family:inherit;
+    padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card-soft);color:var(--ink);font-size:14px;font-weight:600;
+  }
+  .nc-input::placeholder{color:#A69E8E;font-weight:500;opacity:1;}
+  .nc-input:focus-visible{outline:2px solid var(--celadon);outline-offset:1px;}
+  .nc-input:disabled{opacity:.55;}
+  .nc-photo-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;}
+  .nc-upload{
+    position:relative;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+    background:var(--card-soft);font-size:12px;font-weight:700;color:var(--ink);text-align:center;line-height:1.3;
+  }
+  .nc-upload:hover{background:#F3EDE1;}
+  .nc-upload:focus-within{outline:2px solid var(--celadon);outline-offset:2px;}
+  .nc-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  .nc-remove{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;
+    padding:10px 12px;border-radius:11px;border:1px solid rgba(200,75,49,.25);
+    background:var(--card);color:var(--terra-deep);
+  }
+  .nc-remove:hover{background:var(--terra-soft);}
+  .nc-privacy{
+    margin:9px 0 0;padding:8px 10px;border-radius:10px;background:var(--celadon-soft);
+    font-size:10.5px;font-weight:600;line-height:1.5;color:#3F5B73;
+  }
+  #nc-save{width:100%;margin-top:10px;}
+
   /* ---------- before → after ---------- */
   .shift{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);}
   .shift-title{margin:3px 0 0;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;}
@@ -1188,6 +1233,40 @@
 
     <p class="viral-share" id="viral-share"><span class="viral-emoji" aria-hidden="true">💬</span><span data-i18n="viralShare">Tell a Korean friend your new name—watch their jaw drop. 😄</span></p>
 
+    <!-- Korean name card (client-side canvas, optional original name & photo) -->
+    <div class="nc-builder" id="name-card">
+      <h3 class="nc-h3" data-i18n="ncTitle">Your Korean name card</h3>
+      <p class="nc-sub" data-i18n="ncSub">A clean business card with your name, your typeface and an optional photo — save it as a PNG and share or print it.</p>
+
+      <div class="nc-preview">
+        <canvas id="nc-canvas" class="nc-canvas" width="1200" height="675" role="img" aria-label="Preview of your Korean name card" data-i18n-aria="ncPreviewAria"></canvas>
+      </div>
+
+      <div class="nc-field">
+        <p class="nc-label" id="nc-orig-label" data-i18n="ncOrigAsk">Add your original (native) name to the card?</p>
+        <div class="nc-toggle" id="nc-orig-toggle" role="group" aria-label="Include your original name on the card?" data-i18n-aria="ncToggleAria">
+          <button class="nc-seg" id="nc-orig-no" type="button" aria-pressed="true" data-i18n="ncOrigNo">Don't include</button>
+          <button class="nc-seg" id="nc-orig-yes" type="button" aria-pressed="false" data-i18n="ncOrigYes">Include my original name</button>
+        </div>
+      </div>
+
+      <div class="nc-field hidden" id="nc-native-field">
+        <label class="nc-label" for="nc-native" data-i18n="ncNativeFieldLabel">Your original name (as written in your language)</label>
+        <input class="nc-input" id="nc-native" type="text" maxlength="30" autocomplete="name" placeholder="e.g. María / 田中 太郎" data-i18n-ph="ncNativePh" disabled="disabled" />
+      </div>
+
+      <div class="nc-photo-row">
+        <label class="nc-upload" for="nc-photo">
+          <span id="nc-photo-text">📷 Add a photo (optional)</span>
+          <input class="nc-file" id="nc-photo" type="file" accept="image/*" />
+        </label>
+        <button class="nc-remove hidden" id="nc-photo-remove" type="button" data-i18n="ncPhotoRemove">Remove photo</button>
+      </div>
+
+      <p class="nc-privacy" data-i18n="ncPrivacy">🔒 Your photo and names stay on this device — they are never uploaded or saved to a server.</p>
+      <button class="btn btn-primary" id="nc-save" type="button" data-i18n="ncSave">⬇ Save name card (PNG)</button>
+    </div>
+
     <!-- Before → After -->
     <div class="shift hidden" id="shift">
       <p class="eyebrow" data-i18n="shiftEye">Before → After</p>
@@ -1329,7 +1408,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=24"></script>
+<script src="i18n.js?v=25"></script>
 <script>
 (function () {
   "use strict";
@@ -1548,6 +1627,7 @@
     renderTray();
     renderCompare();
     renderResult(ch);
+    syncNameCardUI();
     switchTrack(keepTrack);
     fbSetStatus("", false);
     fbLoad();
@@ -2066,7 +2146,10 @@
     pureCat: "all",
     purePage: 0,
     page: 0,
-    chemIso: null
+    chemIso: null,
+    ncOrig: false,
+    ncNative: "",
+    ncPhoto: null
   };
 
   /* ================= helpers ================= */
@@ -2688,6 +2771,7 @@
       $("res-mood").textContent = "✨ " + T(moodKeyFor({ track: "pure", pi: state.pure.index }));
       syncWishButton();
       box.classList.remove("hidden");
+      renderNameCard();
       return;
     }
 
@@ -2720,6 +2804,7 @@
     syncWishButton();
 
     box.classList.remove("hidden");
+    renderNameCard();
   }
 
   function renderShift(ch, c) {
@@ -3154,6 +3239,7 @@
         state.font = i;
         fontButtons.forEach(function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
         $("stage").setAttribute("data-font", FONTS[i].key);
+        renderNameCard();
       });
       fontButtons.push(b);
       box.appendChild(b);
@@ -4104,6 +4190,403 @@
     });
   }
 
+  /* ---------- Korean name card (1200x675 landscape, 100% client-side canvas) ---------- */
+  var NC_W = 1200, NC_H = 675;
+  var ncSeq = 0;
+
+  function ncMeasureSpaced(g, text, spacing) {
+    var chars = String(text).split("");
+    var w = 0;
+    for (var i = 0; i < chars.length; i++) {
+      w += g.measureText(chars[i]).width;
+      if (i) { w += spacing; }
+    }
+    return w;
+  }
+
+  function ncDrawSpaced(g, text, x, y, spacing) {
+    var chars = String(text).split("");
+    var prev = g.textAlign;
+    g.textAlign = "left";
+    for (var i = 0; i < chars.length; i++) {
+      g.fillText(chars[i], x, y);
+      x += g.measureText(chars[i]).width + spacing;
+    }
+    g.textAlign = prev;
+    return x;
+  }
+
+  function ncClipLines(g, text, maxWidth, maxLines) {
+    var all = canvasLines(g, text, maxWidth);
+    if (all.length <= maxLines) { return all; }
+    var out = all.slice(0, maxLines);
+    var last = out[maxLines - 1];
+    while (last.length && g.measureText(last + "…").width > maxWidth) { last = last.slice(0, -1); }
+    out[maxLines - 1] = last.replace(/\s+$/, "") + "…";
+    return out;
+  }
+
+  function ncFitText(g, text, maxWidth) {
+    var s = String(text || "");
+    if (g.measureText(s).width <= maxWidth) { return s; }
+    while (s.length > 1 && g.measureText(s + "…").width > maxWidth) { s = s.slice(0, -1); }
+    return s.replace(/\s+$/, "") + "…";
+  }
+
+  function ncDrawSpacedFit(g, text, x, y, baseSize, maxWidth, spacing, weight, fam, color) {
+    var s = String(text || "");
+    var sz = baseSize;
+    var sp = spacing;
+    var setFont = function () { g.font = weight + " " + sz + "px " + fam; };
+    setFont();
+    while (ncMeasureSpaced(g, s, sp) > maxWidth && sz > 11) {
+      sz -= 1;
+      sp = Math.max(0.5, spacing * sz / baseSize);
+      setFont();
+    }
+    g.fillStyle = color;
+    g.textBaseline = "middle";
+    g.textAlign = "left";
+    ncDrawSpaced(g, s, x, y, sp);
+  }
+
+  function ensureNcFonts(text) {
+    if (!document.fonts || !document.fonts.load) { return Promise.resolve(); }
+    var spec = storyFontSpec();
+    var reqs = [
+      spec.weight + " 120px '" + spec.fam + "'",
+      "400 84px 'Gowun Batang'", "700 25px 'Gowun Batang'", "16px 'Gowun Batang'",
+      "800 19px 'Noto Sans KR'", "800 14px 'Noto Sans KR'", "700 28px 'Noto Sans KR'",
+      "500 23px 'Noto Sans KR'", "700 21px 'Noto Sans KR'",
+      "500 23px 'Noto Sans JP'", "800 19px 'Noto Sans JP'", "700 28px 'Noto Sans JP'"
+    ];
+    var jobs = reqs.map(function (f) {
+      try { return document.fonts.load(f, text || "가"); } catch (e) { return Promise.resolve(); }
+    });
+    return Promise.race([
+      Promise.all(jobs),
+      new Promise(function (res) { window.setTimeout(res, 3000); })
+    ]);
+  }
+
+  function drawNameCardCanvas() {
+    var canvas = $("nc-canvas");
+    if (!canvas) { return; }
+    var W = NC_W, H = NC_H;
+    if (canvas.width !== W) { canvas.width = W; }
+    if (canvas.height !== H) { canvas.height = H; }
+    var g = canvas.getContext("2d");
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, W, H);
+
+    /* hanji background */
+    var grd = g.createRadialGradient(W * 0.32, H * 0.22, 40, W * 0.5, H * 0.5, W * 0.85);
+    grd.addColorStop(0, "#FCFAF5");
+    grd.addColorStop(0.55, "#F7F4EE");
+    grd.addColorStop(1, "#EDE5D6");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, W, H);
+
+    /* washi fibres */
+    var seed = 20261224;
+    var rnd = function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    for (var i = 0; i < 190; i++) {
+      var fx = rnd() * W, fy = rnd() * H, fl = 14 + rnd() * 56, fa = rnd() * Math.PI;
+      g.strokeStyle = "rgba(140,116,84," + (0.03 + rnd() * 0.045).toFixed(3) + ")";
+      g.lineWidth = 1 + rnd() * 1.4;
+      g.beginPath();
+      g.moveTo(fx, fy);
+      g.lineTo(fx + Math.cos(fa) * fl, fy + Math.sin(fa) * fl);
+      g.stroke();
+    }
+
+    /* double frame */
+    g.strokeStyle = "rgba(200,75,49,.42)";
+    g.lineWidth = 3;
+    rrect(g, 28, 28, W - 56, H - 56, 28); g.stroke();
+    g.strokeStyle = "rgba(200,75,49,.15)";
+    g.lineWidth = 1.5;
+    rrect(g, 42, 42, W - 84, H - 84, 19); g.stroke();
+
+    /* brand row */
+    g.save();
+    g.translate(96, 94);
+    g.rotate(-4 * Math.PI / 180);
+    rrect(g, -22, -22, 44, 44, 9);
+    g.fillStyle = "#C84B31"; g.fill();
+    g.fillStyle = "#F7F4EE";
+    g.font = "24px 'Gowun Batang', serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("名", 0, 3);
+    g.restore();
+
+    g.textBaseline = "middle";
+    g.fillStyle = "#1E1E24";
+    g.font = "700 21px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    ncDrawSpaced(g, "KOREAN NAME STUDIO", 134, 94, 2.4);
+
+    g.textAlign = "right";
+    g.fillStyle = "#7A93AC";
+    g.font = "800 19px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    g.fillText(T("freeBadge"), W - 96, 94);
+
+    /* vertical hairline between the name block and the medallion */
+    g.strokeStyle = "rgba(30,30,36,.08)";
+    g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(792, 164); g.lineTo(792, 574); g.stroke();
+
+    var info = currentResult();
+    if (!info) { return; }
+
+    /* left block: track eyebrow */
+    g.textBaseline = "middle";
+    g.fillStyle = "#6E6A5F";
+    g.font = "800 19px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    ncDrawSpaced(g, (info.track === "saju" ? T("cmpTagSaju") : T("cmpTagPure")).toUpperCase(), 92, 158, 2.4);
+
+    /* Korean name in the chosen typeface */
+    var spec = storyFontSpec();
+    var len = info.ko.length;
+    var size = len <= 2 ? 146 : (len === 3 ? 130 : (len === 4 ? 106 : 86));
+    if (spec.key === "pen") { size = Math.round(size * 1.14); }
+    if (spec.key === "gowun") { size = Math.round(size * 0.95); }
+    var fontStr = function (sz) { return spec.weight + " " + sz + "px '" + spec.fam + "', 'Noto Sans KR', 'Noto Sans JP', serif"; };
+    g.font = fontStr(size);
+    var maxNameW = 610;
+    var mw = g.measureText(info.ko).width;
+    if (mw > maxNameW) { size = Math.max(54, Math.floor(size * maxNameW / mw)); g.font = fontStr(size); }
+    g.fillStyle = "#1E1E24";
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    g.fillText(info.ko, 92, 252);
+
+    /* romanisation */
+    ncDrawSpacedFit(g, String(info.ro).toUpperCase(), 92, 344, 27, 610, 2.4, "700",
+      "'Noto Sans KR', 'Noto Sans JP', sans-serif", "#6E6A5F");
+
+    /* divider with a small lozenge */
+    g.strokeStyle = "rgba(30,30,36,.18)";
+    g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(92, 376); g.lineTo(208, 376); g.stroke();
+    g.beginPath(); g.moveTo(240, 376); g.lineTo(356, 376); g.stroke();
+    g.save(); g.translate(224, 376); g.rotate(Math.PI / 4);
+    g.fillStyle = "#C84B31"; g.fillRect(-5, -5, 10, 10); g.restore();
+
+    /* optional original (native) name pill */
+    var nativeText = String(state.ncNative || "").trim();
+    var hasNative = !!(state.ncOrig && nativeText.length);
+    var hanjaY, meanY;
+    if (hasNative) {
+      var label = String(T("ncNativeCardLabel"));
+      var labelSize = 14, labelSp = 1.4;
+      g.font = "800 " + labelSize + "px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+      var lw = ncMeasureSpaced(g, label, labelSp);
+      var maxValW = 610 - 40 - lw - 12;
+      var vsz = 26;
+      var valFont = function () { return "700 " + vsz + "px 'Noto Sans KR', 'Noto Sans JP', sans-serif"; };
+      g.font = valFont();
+      while (g.measureText(nativeText).width > maxValW && vsz > 14) { vsz -= 1; g.font = valFont(); }
+      var value = ncFitText(g, nativeText, maxValW);
+      var vw = g.measureText(value).width;
+      var pillW = 20 + lw + 12 + vw + 20;
+      var pillY = 396, pillH = 46;
+      rrect(g, 92, pillY, pillW, pillH, pillH / 2);
+      g.fillStyle = "rgba(255,255,255,.74)"; g.fill();
+      g.strokeStyle = "rgba(200,75,49,.28)"; g.lineWidth = 1.5; g.stroke();
+      g.fillStyle = "#C84B31";
+      g.font = "800 " + labelSize + "px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+      g.textBaseline = "middle";
+      ncDrawSpaced(g, label, 112, pillY + pillH / 2 + 1, labelSp);
+      g.fillStyle = "#1E1E24";
+      g.font = valFont();
+      g.fillText(value, 112 + lw + 12, pillY + pillH / 2 + 1);
+      hanjaY = pillY + pillH + 40;
+      meanY = hanjaY + 40;
+    } else {
+      hanjaY = 424;
+      meanY = 466;
+    }
+
+    /* hanja line (or "no hanja") */
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    g.fillStyle = "#4B4740";
+    var hsz = 25;
+    var hanFont = function () { return "700 " + hsz + "px 'Gowun Batang', 'Noto Sans JP', 'Noto Sans KR', serif"; };
+    g.font = hanFont();
+    while (g.measureText(info.hanLine).width > 610 && hsz > 14) { hsz -= 1; g.font = hanFont(); }
+    g.fillText(info.hanLine, 92, hanjaY);
+
+    /* meaning (up to 3 lines) */
+    g.fillStyle = "#1E1E24";
+    g.font = "500 23px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    var mlines = ncClipLines(g, info.meaning, 610, 3);
+    for (var mi = 0; mi < mlines.length; mi++) {
+      g.fillText(mlines[mi], 92, meanY + mi * 33);
+    }
+
+    /* right block: photo or monogram medallion */
+    var cx = 962, cy = 300, r = 110;
+    if (state.ncPhoto) {
+      var img = state.ncPhoto;
+      var d = r * 2;
+      var iw = img.naturalWidth || img.width || 1;
+      var ih = img.naturalHeight || img.height || 1;
+      var sc = Math.max(d / iw, d / ih);
+      var dw = iw * sc, dh = ih * sc;
+      g.save();
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.closePath(); g.clip();
+      g.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+      g.restore();
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.strokeStyle = "#FFFFFF"; g.lineWidth = 8; g.stroke();
+      g.beginPath(); g.arc(cx, cy, r + 6, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(200,75,49,.55)"; g.lineWidth = 2.5; g.stroke();
+      g.beginPath(); g.arc(cx, cy, r - 8, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1; g.stroke();
+    } else {
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255,.62)"; g.fill();
+      g.strokeStyle = "rgba(200,75,49,.55)"; g.lineWidth = 2.5; g.stroke();
+      g.save();
+      g.setLineDash([4, 7]);
+      g.beginPath(); g.arc(cx, cy, r - 15, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(200,75,49,.35)"; g.lineWidth = 1.5; g.stroke();
+      g.restore();
+      g.fillStyle = "#C84B31";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "400 84px 'Gowun Batang', 'Noto Sans JP', 'Noto Sans KR', serif";
+      g.fillText(info.ko.slice(-1), cx, cy + 4);
+      g.save();
+      g.translate(cx + r * 0.74, cy + r * 0.74);
+      g.rotate(-5 * Math.PI / 180);
+      rrect(g, -17, -17, 34, 34, 7);
+      g.fillStyle = "#C84B31"; g.fill();
+      g.fillStyle = "#F7F4EE";
+      g.font = "17px 'Gowun Batang', serif";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("名", 0, 2);
+      g.restore();
+    }
+
+    /* watermark */
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#C84B31";
+    g.font = "800 26px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    g.fillText("k.naming.studio", cx, 486);
+    g.fillStyle = "#8B8578";
+    g.font = "600 15px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    g.fillText("Korean Name Studio · Made in Jeju", cx, 520);
+    g.font = "500 13px 'Noto Sans KR', 'Noto Sans JP', sans-serif";
+    g.fillText("timorboo-web.github.io/k-naming-studio", cx, 544);
+  }
+
+  function syncNameCardUI() {
+    var no = $("nc-orig-no"), yes = $("nc-orig-yes");
+    if (no) { no.setAttribute("aria-pressed", state.ncOrig ? "false" : "true"); }
+    if (yes) { yes.setAttribute("aria-pressed", state.ncOrig ? "true" : "false"); }
+    var field = $("nc-native-field");
+    if (field) { field.classList.toggle("hidden", !state.ncOrig); }
+    var input = $("nc-native");
+    if (input) {
+      if (input.value !== state.ncNative) { input.value = state.ncNative; }
+      input.disabled = !state.ncOrig;
+    }
+    var pt = $("nc-photo-text");
+    if (pt) { pt.textContent = state.ncPhoto ? T("ncPhotoChange") : T("ncPhotoBtn"); }
+    var rm = $("nc-photo-remove");
+    if (rm) { rm.classList.toggle("hidden", !state.ncPhoto); }
+  }
+
+  function renderNameCard() {
+    var box = $("result");
+    if (!box || box.classList.contains("hidden")) { return; }
+    var info = currentResult();
+    if (!info) { return; }
+    var seq = ++ncSeq;
+    var text = info.ko + " " + info.ro + " " + info.meaning + " " + String(state.ncNative || "") + " " + T("ncNativeCardLabel");
+    ensureNcFonts(text).then(function () {
+      if (seq !== ncSeq) { return; }
+      drawNameCardCanvas();
+    });
+  }
+
+  function ncDownload(href, fname, revoke) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (revoke) { window.setTimeout(function () { URL.revokeObjectURL(href); }, 4000); }
+  }
+
+  function saveNameCard() {
+    var info = currentResult();
+    if (!info) { return; }
+    var fname = "knaming-card-" + (slugify(info.ro) || "name") + ".png";
+    var text = info.ko + " " + info.ro + " " + info.meaning + " " + String(state.ncNative || "") + " " + T("ncNativeCardLabel");
+    ensureNcFonts(text).then(function () {
+      drawNameCardCanvas();
+      var canvas = $("nc-canvas");
+      if (!canvas) { return; }
+      var finish = function (href, revoke) {
+        ncDownload(href, fname, revoke);
+        showToast(T("ncSaved"));
+        trackEvent("save-name-card", "Save name card");
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { finish(canvas.toDataURL("image/png"), false); return; }
+          finish(URL.createObjectURL(blob), true);
+        }, "image/png");
+      } else {
+        finish(canvas.toDataURL("image/png"), false);
+      }
+    });
+  }
+
+  function ncSetOrigInclude(on) {
+    state.ncOrig = !!on;
+    syncNameCardUI();
+    renderNameCard();
+    if (on) {
+      var inp = $("nc-native");
+      if (inp && !inp.disabled) { try { inp.focus(); } catch (e) {} }
+    }
+  }
+
+  function ncOnPhotoPick(e) {
+    var input = e.target;
+    var f = input.files && input.files[0];
+    if (!f) { return; }
+    if (f.type && !/^image\//.test(f.type)) { showToast(T("ncPhotoErr")); input.value = ""; return; }
+    var url = URL.createObjectURL(f);
+    var img = new Image();
+    img.onload = function () {
+      state.ncPhoto = img;
+      URL.revokeObjectURL(url);
+      input.value = "";
+      syncNameCardUI();
+      renderNameCard();
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      input.value = "";
+      showToast(T("ncPhotoErr"));
+    };
+    img.src = url;
+  }
+
+  function ncRemovePhoto() {
+    state.ncPhoto = null;
+    var input = $("nc-photo");
+    if (input) { input.value = ""; }
+    syncNameCardUI();
+    renderNameCard();
+  }
+
   /* ---------- ask a Korean friend ---------- */
   function askFriendText() {
     var info = currentResult();
@@ -4395,6 +4878,24 @@
     if (ex) { ex.addEventListener("click", tryExample); }
     var st = $("btn-story");
     if (st) { st.addEventListener("click", saveStoryCard); }
+    var ncNo = $("nc-orig-no");
+    if (ncNo) { ncNo.addEventListener("click", function () { ncSetOrigInclude(false); }); }
+    var ncYes = $("nc-orig-yes");
+    if (ncYes) { ncYes.addEventListener("click", function () { ncSetOrigInclude(true); }); }
+    var ncInput = $("nc-native");
+    if (ncInput) {
+      ncInput.addEventListener("input", function () {
+        state.ncNative = ncInput.value;
+        renderNameCard();
+      });
+    }
+    var ncPhoto = $("nc-photo");
+    if (ncPhoto) { ncPhoto.addEventListener("change", ncOnPhotoPick); }
+    var ncRemove = $("nc-photo-remove");
+    if (ncRemove) { ncRemove.addEventListener("click", ncRemovePhoto); }
+    var ncSave = $("nc-save");
+    if (ncSave) { ncSave.addEventListener("click", saveNameCard); }
+    syncNameCardUI();
     var ak = $("btn-ask");
     if (ak) { ak.addEventListener("click", askFriend); }
     var sl = $("btn-share-link");
@@ -4567,6 +5068,8 @@
       lastAsk: function () { return lastAskText; },
       lastLink: function () { return lastLinkText; },
       storyCanvas: function () { var info = currentResult(); return info ? drawStoryCanvas(info) : null; },
+      nameCardCanvas: function () { return $("nc-canvas"); },
+      renderNameCard: renderNameCard,
       chemAnalyze: chemAnalyze,
       currentResult: currentResult,
       moodKeyFor: moodKeyFor,

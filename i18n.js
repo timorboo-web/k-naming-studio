@@ -282,7 +282,25 @@ window.KN_I18N = {
       wishRemove: '削除',
       wishSavedToast: 'マイリストに保存しました ♡',
       wishRemovedToast: 'マイリストから削除しました',
-      wishFail: '保存できませんでした——このブラウザはローカル保存をブロックしています。'
+      wishFail: '保存できませんでした——このブラウザはローカル保存をブロックしています。',
+
+      ncTitle: '韓国名の名刺をつくる',
+      ncSub: '選んだ書体・名前・写真（任意）を入れた名刺をPNGで保存。SNSに投稿したり印刷したりできます。',
+      ncPrivacy: '🔒 写真と名前はこの端末の中だけで処理されます。サーバーには送信・保存されません。',
+      ncOrigAsk: '本来の名前（母語の名前）も入れますか？',
+      ncOrigNo: '入れない',
+      ncOrigYes: '本来の名前を入れる',
+      ncNativeFieldLabel: '本来の名前（母語の表記で）',
+      ncNativePh: '例：田中 太郎 / María',
+      ncNativeCardLabel: '本来の名前',
+      ncPhotoBtn: '📷 写真を追加（任意）',
+      ncPhotoChange: '📷 写真を変更',
+      ncPhotoRemove: '写真を削除',
+      ncSave: '⬇ 名刺を保存（PNG）',
+      ncSaved: '名刺を保存しました — どこにでもシェアしてね！🪪',
+      ncPhotoErr: 'この写真を開けませんでした。別の画像でお試しください。',
+      ncPreviewAria: '韓国名の名刺プレビュー',
+      ncToggleAria: '本来の名前を名刺に入れますか？'
     },
     es: {
       h1: 'Tu nombre coreano,<br /><span class="hl">escrito para tu energía</span>',
@@ -562,7 +580,25 @@ window.KN_I18N = {
       wishRemove: 'Quitar',
       wishSavedToast: 'Guardado en mi lista ♡',
       wishRemovedToast: 'Quitado de mi lista',
-      wishFail: 'No se pudo guardar: este navegador bloquea el almacenamiento local.'
+      wishFail: 'No se pudo guardar: este navegador bloquea el almacenamiento local.',
+
+      ncTitle: 'Tu tarjeta de nombre coreano',
+      ncSub: 'Una tarjeta limpia con tu nombre, tu tipografía y una foto opcional: guárdala en PNG para compartir o imprimir.',
+      ncPrivacy: '🔒 Tu foto y tus nombres se procesan solo en este dispositivo: nunca se suben ni se guardan en un servidor.',
+      ncOrigAsk: '¿Añadir tu nombre original (en tu idioma) a la tarjeta?',
+      ncOrigNo: 'No incluir',
+      ncOrigYes: 'Incluir mi nombre original',
+      ncNativeFieldLabel: 'Tu nombre original (en tu idioma)',
+      ncNativePh: 'p. ej. María / 田中 太郎',
+      ncNativeCardLabel: 'NOMBRE ORIGINAL',
+      ncPhotoBtn: '📷 Añadir una foto (opcional)',
+      ncPhotoChange: '📷 Cambiar foto',
+      ncPhotoRemove: 'Quitar foto',
+      ncSave: '⬇ Guardar tarjeta (PNG)',
+      ncSaved: 'Tarjeta guardada — ¡compártela donde quieras! 🪪',
+      ncPhotoErr: 'No se pudo abrir esa foto; prueba con otra imagen.',
+      ncPreviewAria: 'Vista previa de tu tarjeta de nombre coreano',
+      ncToggleAria: '¿Incluir tu nombre original en la tarjeta?'
     },
     pt: {
       h1: 'Seu nome coreano,<br /><span class="hl">escrito para a sua energia</span>',
@@ -842,7 +878,25 @@ window.KN_I18N = {
       wishRemove: 'Remover',
       wishSavedToast: 'Salvo na minha lista ♡',
       wishRemovedToast: 'Removido da minha lista',
-      wishFail: 'Não foi possível salvar — este navegador está bloqueando o armazenamento local.'
+      wishFail: 'Não foi possível salvar — este navegador está bloqueando o armazenamento local.',
+
+      ncTitle: 'Seu cartão de nome coreano',
+      ncSub: 'Um cartão limpo com seu nome, sua fonte e uma foto opcional — salve em PNG para compartilhar ou imprimir.',
+      ncPrivacy: '🔒 Sua foto e seus nomes ficam só neste dispositivo — nunca são enviados nem salvos em um servidor.',
+      ncOrigAsk: 'Adicionar seu nome original (no seu idioma) ao cartão?',
+      ncOrigNo: 'Não incluir',
+      ncOrigYes: 'Incluir meu nome original',
+      ncNativeFieldLabel: 'Seu nome original (no seu idioma)',
+      ncNativePh: 'ex.: Maria / 田中 太郎',
+      ncNativeCardLabel: 'NOME ORIGINAL',
+      ncPhotoBtn: '📷 Adicionar uma foto (opcional)',
+      ncPhotoChange: '📷 Trocar foto',
+      ncPhotoRemove: 'Remover foto',
+      ncSave: '⬇ Salvar cartão (PNG)',
+      ncSaved: 'Cartão salvo — compartilhe onde quiser! 🪪',
+      ncPhotoErr: 'Não foi possível abrir essa foto — tente outra imagem.',
+      ncPreviewAria: 'Prévia do seu cartão de nome coreano',
+      ncToggleAria: 'Incluir seu nome original no cartão?'
     }
   },
   /* English copies of the strings the page script builds in JavaScript.
@@ -1035,7 +1089,24 @@ window.KN_I18N = {
     wishRemove: 'Remove',
     wishSavedToast: 'Saved to My List ♡',
     wishRemovedToast: 'Removed from My List',
-    wishFail: 'Couldn\'t save — this browser is blocking local storage.'
+    wishFail: 'Couldn\'t save — this browser is blocking local storage.',
+    ncTitle: 'Your Korean name card',
+    ncSub: 'A clean business card with your name, your typeface and an optional photo — save it as a PNG and share or print it.',
+    ncPrivacy: '🔒 Your photo and names stay on this device — they are never uploaded or saved to a server.',
+    ncOrigAsk: 'Add your original (native) name to the card?',
+    ncOrigNo: 'Don\'t include',
+    ncOrigYes: 'Include my original name',
+    ncNativeFieldLabel: 'Your original name (as written in your language)',
+    ncNativePh: 'e.g. María / 田中 太郎',
+    ncNativeCardLabel: 'ORIGINAL NAME',
+    ncPhotoBtn: '📷 Add a photo (optional)',
+    ncPhotoChange: '📷 Change photo',
+    ncPhotoRemove: 'Remove photo',
+    ncSave: '⬇ Save name card (PNG)',
+    ncSaved: 'Name card saved — share it anywhere! 🪪',
+    ncPhotoErr: 'Couldn\'t open that photo — please try another image.',
+    ncPreviewAria: 'Preview of your Korean name card',
+    ncToggleAria: 'Include your original name on the card?'
   },
 
   /* element names and the phrases built from them */
